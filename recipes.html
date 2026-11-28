@@ -274,6 +274,41 @@
     .menu-planner-hint { font-size: .79rem; color: var(--muted); margin: 0 0 .7rem; line-height: 1.45; }
     .menu-duplicate-status { font-size: .72rem; color: var(--muted); min-height: 1.1rem; margin: 0 0 .75rem; }
     .menu-weekly-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: .6rem; margin-bottom: .85rem; }
+      .water-minder-card { border: 1px solid var(--border); border-radius: 10px; background: #f7fff8; padding: .75rem .8rem; margin: 0 0 1rem; }
+      .water-minder-head { font-size: .82rem; color: var(--green-dark); font-weight: 800; margin-bottom: .25rem; }
+      .water-minder-sub { font-size: .74rem; color: var(--muted); line-height: 1.4; margin-bottom: .55rem; }
+      .water-minder-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: .45rem .6rem; align-items: end; }
+      .water-minder-actions { display: flex; flex-wrap: wrap; gap: .38rem; margin-top: .55rem; }
+      .water-minder-btn { border: 1.5px solid var(--green-mid); background: #fff; color: var(--green-dark); border-radius: 8px; padding: .36rem .65rem; font-size: .74rem; font-weight: 700; cursor: pointer; }
+      .water-minder-btn:hover { background: var(--green-dark); color: #fff; }
+      .water-minder-btn.primary { background: var(--green-dark); color: #fff; border-color: var(--green-dark); }
+      .water-minder-btn.primary:hover { background: #1b4332; border-color: #1b4332; }
+      .water-minder-status { font-size: .73rem; color: var(--muted); margin-top: .5rem; min-height: 1.05rem; }
+      .water-minder-progress { font-size: .75rem; color: var(--text); margin-top: .22rem; font-weight: 700; }
+      .water-minder-day-types { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .3rem; }
+      .water-minder-day-btn { border: 1.5px solid var(--green-mid); background: #fff; color: var(--green-dark); border-radius: 999px; padding: .3rem .62rem; font-size: .71rem; font-weight: 700; cursor: pointer; }
+      .water-minder-day-btn:hover { background: var(--green-light); }
+      .water-minder-day-btn.active { background: var(--green-dark); color: #fff; border-color: var(--green-dark); }
+      .water-minder-day-description { margin-top: .45rem; font-size: .73rem; color: var(--text); line-height: 1.45; padding: .45rem .52rem; border: 1px solid #d8eadf; border-radius: 8px; background: #fff; }
+      .water-minder-interval-guide { margin-top: .4rem; font-size: .71rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: .38rem .5rem; }
+      .water-minder-interval-apply { margin-top: .34rem; border: 1.5px solid #2563eb; background: #fff; color: #1d4ed8; border-radius: 8px; padding: .28rem .5rem; font-size: .69rem; font-weight: 700; cursor: pointer; }
+      .water-minder-interval-apply:hover { background: #dbeafe; }
+      .water-minder-interval-apply:disabled { opacity: .55; cursor: not-allowed; }
+      .water-minder-intake-fab { width: 46px; height: 46px; border-radius: 999px; border: 2px solid #1d4ed8; background: radial-gradient(circle at 30% 25%, #60a5fa, #2563eb 62%, #1d4ed8); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 6px 14px rgba(37,99,235,.22); transition: transform .22s ease, box-shadow .22s ease; }
+      .water-minder-intake-fab:hover { box-shadow: 0 8px 18px rgba(37,99,235,.28); }
+      .water-minder-intake-fab.open { transform: rotate(90deg); }
+      .water-minder-intake-fab-icon { position: relative; width: 22px; height: 22px; display: inline-block; }
+      .water-minder-intake-fab-icon::before,
+      .water-minder-intake-fab-icon::after { content: ''; position: absolute; left: 50%; top: 50%; width: 18px; height: 3px; background: #fff; border-radius: 999px; transform: translate(-50%, -50%); }
+      .water-minder-intake-fab-icon::after { transform: translate(-50%, -50%) rotate(90deg); }
+      .water-minder-intake-panel { margin-top: .55rem; border: 1px solid #dbeafe; border-radius: 10px; background: linear-gradient(180deg, #f8fbff, #eef5ff); padding: .58rem .62rem; display: none; }
+      .water-minder-intake-panel.open { display: block; }
+      .water-minder-intake-row { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
+      .water-minder-intake-quick { border: 1.5px solid #60a5fa; background: #fff; color: #1d4ed8; border-radius: 999px; padding: .25rem .55rem; font-size: .71rem; font-weight: 700; cursor: pointer; }
+      .water-minder-intake-quick:hover { background: #eff6ff; }
+      .water-minder-intake-custom { width: 95px; border: 1.5px solid #93c5fd; border-radius: 8px; padding: .32rem .45rem; font-size: .76rem; background: #fff; color: #1f2937; }
+      .water-minder-intake-add { border: 1.5px solid #2563eb; background: #2563eb; color: #fff; border-radius: 8px; padding: .32rem .58rem; font-size: .74rem; font-weight: 700; cursor: pointer; }
+      .water-minder-intake-hint { margin-top: .38rem; font-size: .69rem; color: #334155; }
     .menu-weekly-card { border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1rem; background: linear-gradient(180deg, #f9fffa, #f2faf5); }
     .menu-weekly-card h4 { font-size: .8rem; color: var(--green-dark); margin-bottom: .25rem; }
     .menu-weekly-line { font-size: .75rem; color: var(--text); margin-bottom: 1rem; }
@@ -661,6 +696,51 @@
       </div>
       <p class="menu-planner-hint">Use the <strong>➕ Add to Day</strong> button on any recipe card. Phase 1 totals track choline and omega-3 from your selected recipe servings.</p>
       <div class="menu-duplicate-status" id="menu-duplicate-status">Tip: use Duplicate Day for repeat structures like weekday breakfasts.</div> 
+
+      <section class="water-minder-card" aria-label="Water Minder">
+        <div class="water-minder-head">Water Minder</div>
+        <p class="water-minder-sub">Browser alarms can play a sound after you click Start once. Optional desktop notifications can also pop up when it is time to drink.</p>
+        <div class="water-minder-grid">
+          <div class="menu-planner-field">
+            <label for="water-minder-interval">Interval (minutes)</label>
+            <input type="number" id="water-minder-interval" min="5" step="5" value="45" />
+          </div>
+          <div class="menu-planner-field" style="grid-column: 1 / -1; gap: .35rem;">
+            <label>Daily Target Scenario</label>
+            <div class="water-minder-day-types" id="water-minder-day-types" role="group" aria-label="Water target scenario">
+              <button type="button" class="water-minder-day-btn" data-water-day-type="sedentary">Totally Sedentary · 8 cups</button>
+              <button type="button" class="water-minder-day-btn" data-water-day-type="light">Light Activity · 9 cups</button>
+              <button type="button" class="water-minder-day-btn" data-water-day-type="resistance">Resistance Day · 12 cups</button>
+              <button type="button" class="water-minder-day-btn" data-water-day-type="cardio">Cardio Day · 15+ cups</button>
+            </div>
+            <div class="water-minder-day-description" id="water-minder-day-description">Select a day type to set today's hydration target and rationale.</div>
+            <div class="water-minder-interval-guide" id="water-minder-interval-guide">Bottle-based timing guide appears here after you choose a scenario.</div>
+            <button type="button" class="water-minder-interval-apply" id="water-minder-apply-interval" disabled>Apply Suggested Interval</button>
+          </div>
+        </div>
+        <div class="water-minder-actions">
+          <button type="button" class="water-minder-btn primary" id="water-minder-start">Start</button>
+          <button type="button" class="water-minder-btn" id="water-minder-stop">Stop</button>
+          <button type="button" class="water-minder-btn" id="water-minder-test">Test Sound</button>
+          <button type="button" class="water-minder-btn" id="water-minder-notifications">Enable Notifications</button>
+          <button type="button" class="water-minder-intake-fab" id="water-minder-intake-toggle" aria-expanded="false" aria-controls="water-minder-intake-panel" aria-label="Log water intake">
+            <span class="water-minder-intake-fab-icon" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="water-minder-btn" id="water-minder-reset">Reset Today</button>
+        </div>
+        <div class="water-minder-intake-panel" id="water-minder-intake-panel" aria-live="polite">
+          <div class="water-minder-intake-row">
+            <button type="button" class="water-minder-intake-quick" data-water-add-cups="1">Tea Cup (1 c)</button>
+            <button type="button" class="water-minder-intake-quick" data-water-add-cups="1.5">Cold/Hot Cup (1.5 c)</button>
+            <button type="button" class="water-minder-intake-quick" data-water-add-cups="2">Water Bottle (2 c)</button>
+            <input type="number" class="water-minder-intake-custom" id="water-minder-custom-cups" min="0.1" step="0.1" placeholder="custom" />
+            <button type="button" class="water-minder-intake-add" id="water-minder-add-custom">Add</button>
+          </div>
+          <div class="water-minder-intake-hint">Tap + to open intake logging. Tap it again to close.</div>
+        </div>
+        <div class="water-minder-status" id="water-minder-status">Water Minder is paused.</div>
+        <div class="water-minder-progress" id="water-minder-progress">Today: 0 / 9 cups</div>
+      </section>
 
       <!--             DAILY PLANNER             -->
       <!--             DAILY PLANNER             -->
@@ -7997,6 +8077,46 @@ const MENU_PLANNER_NUTRIENTS = [
 ];
 const MENU_PLANNER_CALORIE_TARGET_DEFAULT = 1800;
 const MENU_PLANNER_STORAGE_PREFIX = 'menuPlannerV1_';
+const WATER_MINDER_STORAGE_KEY = 'recipesWaterMinderV1';
+const WATER_MINDER_CUTOFF_HOUR = 20;
+const WATER_MINDER_ESTIMATE_CUPS_PER_LOG = 2;
+const WATER_MINDER_DAY_SCENARIOS = {
+  sedentary: {
+    label: 'Totally Sedentary',
+    targetCups: 8,
+    description: 'Baseline hydration for rest or injury-recovery days. This covers routine urine output and normal respiratory moisture loss while supporting kidney-stone prevention without over-diluting electrolytes.'
+  },
+  light: {
+    label: 'Light Activity',
+    targetCups: 9,
+    description: 'Best fit for housework, a short walk, and light maintenance lifting. One cup above sedentary offsets mild respiratory and skin moisture loss from low-to-moderate movement.'
+  },
+  resistance: {
+    label: 'Resistance Day',
+    targetCups: 12,
+    description: 'Designed for harder hypertrophy sessions with multiple exercises. This adds about three cups over baseline to support sweat losses, higher core temperature, and post-workout glycogen water demand.'
+  },
+  cardio: {
+    label: 'Cardio Day',
+    targetCups: 16,
+    description: 'Built for long Zone 2 sessions. Sustained cardio can drive substantial sweat and respiratory moisture loss, so this target starts at 15 cups and can be increased if sweat rate is high.'
+  }
+};
+
+let waterMinderTimerId = null;
+let waterMinderAudioContext = null;
+let waterMinderRefs = null;
+let waterMinderState = {
+  enabled: false,
+  intervalMinutes: 45,
+  cupsPerAlert: 1,
+  dayType: 'light',
+  targetCups: 9,
+  todayDate: '',
+  todayCups: 0,
+  pendingReminders: 0,
+  nextAlertAt: 0
+};
 
 let menuPlannerState = {
   weekStart: '',
@@ -8004,6 +8124,453 @@ let menuPlannerState = {
   calorieTarget: MENU_PLANNER_CALORIE_TARGET_DEFAULT
 };
 let menuPlannerEditingId = null;
+
+function getLocalIsoDate() {
+  const now = new Date();
+  const tzOffsetMs = now.getTimezoneOffset() * 60000;
+  return new Date(now.getTime() - tzOffsetMs).toISOString().slice(0, 10);
+}
+
+function getWaterMinderScenario(dayType) {
+  return WATER_MINDER_DAY_SCENARIOS[String(dayType || '').trim()] || WATER_MINDER_DAY_SCENARIOS.light;
+}
+
+function buildWaterMinderIntervalGuide() {
+  const cups = Number(waterMinderState.todayCups || 0);
+  const target = Number(waterMinderState.targetCups || 0);
+  const remainingCups = Math.max(0, Number((target - cups).toFixed(2)));
+  const logsNeeded = Math.ceil(remainingCups / WATER_MINDER_ESTIMATE_CUPS_PER_LOG);
+
+  if (remainingCups <= 0 || logsNeeded <= 0) {
+    return {
+      message: 'Target already met. No more reminders needed for today.',
+      suggestedInterval: null
+    };
+  }
+
+  const now = new Date();
+  const cutoff = new Date(now);
+  cutoff.setHours(WATER_MINDER_CUTOFF_HOUR, 0, 0, 0);
+  const minutesUntilCutoff = Math.floor((cutoff.getTime() - now.getTime()) / 60000);
+
+  if (minutesUntilCutoff <= 0) {
+    return {
+      message: `After 8:00 PM cutoff. Remaining ${remainingCups.toFixed(1)} cups (${logsNeeded} water bottle log${logsNeeded === 1 ? '' : 's'}) can roll to tomorrow.`,
+      suggestedInterval: null
+    };
+  }
+
+  const maxLogsAtMinInterval = Math.floor(minutesUntilCutoff / 5);
+  if (maxLogsAtMinInterval < logsNeeded) {
+    return {
+      message: `By 8:00 PM: ${remainingCups.toFixed(1)} cups left (${logsNeeded} bottle logs). Even at 5-minute intervals, only about ${maxLogsAtMinInterval} reminders fit today.`,
+      suggestedInterval: null
+    };
+  }
+
+  const rawInterval = minutesUntilCutoff / logsNeeded;
+  const suggestedInterval = Math.max(5, Math.floor(rawInterval / 5) * 5);
+
+  return {
+    message: `By 8:00 PM guide: ${remainingCups.toFixed(1)} cups left = ${logsNeeded} water bottle log${logsNeeded === 1 ? '' : 's'}. Suggested interval: ${suggestedInterval} minutes.`,
+    suggestedInterval
+  };
+}
+
+function normalizeWaterMinderState(raw) {
+  const safe = raw && typeof raw === 'object' ? raw : {};
+  const intervalMinutes = Number(safe.intervalMinutes);
+  const cupsPerAlert = Number(safe.cupsPerAlert);
+  const todayCups = Number(safe.todayCups);
+  const pendingReminders = Number(safe.pendingReminders);
+  const nextAlertAt = Number(safe.nextAlertAt);
+  const dayType = String(safe.dayType || '').trim();
+  const scenario = getWaterMinderScenario(dayType);
+
+  return {
+    enabled: Boolean(safe.enabled),
+    intervalMinutes: Number.isFinite(intervalMinutes) && intervalMinutes >= 5 ? intervalMinutes : 45,
+    cupsPerAlert: Number.isFinite(cupsPerAlert) && cupsPerAlert > 0 ? cupsPerAlert : 1,
+    dayType: WATER_MINDER_DAY_SCENARIOS[dayType] ? dayType : 'light',
+    targetCups: Number(scenario.targetCups),
+    todayDate: String(safe.todayDate || ''),
+    todayCups: Number.isFinite(todayCups) && todayCups >= 0 ? todayCups : 0,
+    pendingReminders: Number.isFinite(pendingReminders) && pendingReminders >= 0 ? Math.floor(pendingReminders) : 0,
+    nextAlertAt: Number.isFinite(nextAlertAt) && nextAlertAt > 0 ? nextAlertAt : 0
+  };
+}
+
+function applyWaterMinderScenario(dayType) {
+  const normalizedDayType = WATER_MINDER_DAY_SCENARIOS[String(dayType || '').trim()] ? String(dayType).trim() : 'light';
+  const scenario = getWaterMinderScenario(normalizedDayType);
+  waterMinderState.dayType = normalizedDayType;
+  waterMinderState.targetCups = Number(scenario.targetCups);
+}
+
+function loadWaterMinderState() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(WATER_MINDER_STORAGE_KEY) || '{}');
+    return normalizeWaterMinderState(parsed);
+  } catch {
+    return normalizeWaterMinderState({});
+  }
+}
+
+function saveWaterMinderState() {
+  localStorage.setItem(WATER_MINDER_STORAGE_KEY, JSON.stringify(waterMinderState));
+}
+
+function ensureWaterMinderDay() {
+  const today = getLocalIsoDate();
+  if (waterMinderState.todayDate !== today) {
+    waterMinderState.todayDate = today;
+    waterMinderState.todayCups = 0;
+    waterMinderState.pendingReminders = 0;
+    saveWaterMinderState();
+  }
+}
+
+function getWaterMinderRefs() {
+  if (waterMinderRefs) return waterMinderRefs;
+
+  const intervalInput = document.getElementById('water-minder-interval');
+  const dayButtons = Array.from(document.querySelectorAll('[data-water-day-type]'));
+  const dayDescriptionEl = document.getElementById('water-minder-day-description');
+  const intervalGuideEl = document.getElementById('water-minder-interval-guide');
+  const applyIntervalBtn = document.getElementById('water-minder-apply-interval');
+  const startBtn = document.getElementById('water-minder-start');
+  const stopBtn = document.getElementById('water-minder-stop');
+  const testBtn = document.getElementById('water-minder-test');
+  const notificationsBtn = document.getElementById('water-minder-notifications');
+  const intakeToggleBtn = document.getElementById('water-minder-intake-toggle');
+  const intakePanel = document.getElementById('water-minder-intake-panel');
+  const quickAddButtons = Array.from(document.querySelectorAll('[data-water-add-cups]'));
+  const customCupsInput = document.getElementById('water-minder-custom-cups');
+  const customAddBtn = document.getElementById('water-minder-add-custom');
+  const resetBtn = document.getElementById('water-minder-reset');
+  const statusEl = document.getElementById('water-minder-status');
+  const progressEl = document.getElementById('water-minder-progress');
+
+  if (!intervalInput || !dayButtons.length || !dayDescriptionEl || !intervalGuideEl || !applyIntervalBtn || !startBtn || !stopBtn || !testBtn || !notificationsBtn || !intakeToggleBtn || !intakePanel || !quickAddButtons.length || !customCupsInput || !customAddBtn || !resetBtn || !statusEl || !progressEl) {
+    return null;
+  }
+
+  waterMinderRefs = {
+    intervalInput,
+    dayButtons,
+    dayDescriptionEl,
+    intervalGuideEl,
+    applyIntervalBtn,
+    startBtn,
+    stopBtn,
+    testBtn,
+    notificationsBtn,
+    intakeToggleBtn,
+    intakePanel,
+    quickAddButtons,
+    customCupsInput,
+    customAddBtn,
+    resetBtn,
+    statusEl,
+    progressEl
+  };
+
+  return waterMinderRefs;
+}
+
+async function ensureWaterMinderAudioContext() {
+  if (!window.AudioContext && !window.webkitAudioContext) return null;
+  if (!waterMinderAudioContext) {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    waterMinderAudioContext = new Ctx();
+  }
+  if (waterMinderAudioContext.state === 'suspended') {
+    try {
+      await waterMinderAudioContext.resume();
+    } catch {
+      return null;
+    }
+  }
+  return waterMinderAudioContext;
+}
+
+async function playWaterMinderTone() {
+  const ctx = await ensureWaterMinderAudioContext();
+  if (!ctx) return false;
+
+  const now = ctx.currentTime;
+  const gain = ctx.createGain();
+  gain.connect(ctx.destination);
+  gain.gain.setValueAtTime(0.0001, now);
+
+  const beepPattern = [
+    { start: 0.0, freq: 880, dur: 0.14 },
+    { start: 0.2, freq: 1046.5, dur: 0.14 },
+    { start: 0.4, freq: 1318.5, dur: 0.2 }
+  ];
+
+  beepPattern.forEach((beep) => {
+    const osc = ctx.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(beep.freq, now + beep.start);
+    osc.connect(gain);
+    gain.gain.setValueAtTime(0.0001, now + beep.start);
+    gain.gain.exponentialRampToValueAtTime(0.22, now + beep.start + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + beep.start + beep.dur);
+    osc.start(now + beep.start);
+    osc.stop(now + beep.start + beep.dur + 0.02);
+  });
+
+  return true;
+}
+
+function showWaterMinderNotification() {
+  if (!('Notification' in window)) return;
+  if (Notification.permission !== 'granted') return;
+  try {
+    new Notification('Water reminder', {
+      body: 'Time for water. Log your drink from the + menu.'
+    });
+  } catch {
+    // Ignore notification failures on unsupported browsers.
+  }
+}
+
+function renderWaterMinder() {
+  const refs = getWaterMinderRefs();
+  if (!refs) return;
+
+  ensureWaterMinderDay();
+
+  refs.startBtn.disabled = waterMinderState.enabled;
+  refs.stopBtn.disabled = !waterMinderState.enabled;
+
+  const now = Date.now();
+  if (waterMinderState.enabled) {
+    const msUntil = Math.max(0, Number(waterMinderState.nextAlertAt || 0) - now);
+    const minutes = Math.ceil(msUntil / 60000);
+    const seconds = Math.floor((msUntil % 60000) / 1000);
+    refs.statusEl.textContent = `Water Minder is running. Next reminder in ${minutes}m ${String(seconds).padStart(2, '0')}s.`;
+  } else {
+    refs.statusEl.textContent = 'Water Minder is paused.';
+  }
+
+  const cups = Number(waterMinderState.todayCups || 0);
+  const target = Number(waterMinderState.targetCups || 0);
+  const pending = Number(waterMinderState.pendingReminders || 0);
+  const met = target > 0 && cups >= target;
+  const scenario = getWaterMinderScenario(waterMinderState.dayType);
+
+  refs.dayButtons.forEach((btn) => {
+    const btnType = String(btn.getAttribute('data-water-day-type') || '');
+    const isActive = btnType === waterMinderState.dayType;
+    btn.classList.toggle('active', isActive);
+    btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+  });
+
+  refs.dayDescriptionEl.textContent = `${scenario.label}: ${scenario.targetCups}+ cups/day. ${scenario.description}`;
+  const guide = buildWaterMinderIntervalGuide();
+  refs.intervalGuideEl.textContent = guide.message;
+  refs.applyIntervalBtn.disabled = !Number.isFinite(guide.suggestedInterval);
+  refs.applyIntervalBtn.setAttribute('aria-disabled', refs.applyIntervalBtn.disabled ? 'true' : 'false');
+  if (Number.isFinite(guide.suggestedInterval)) {
+    refs.applyIntervalBtn.setAttribute('data-suggested-interval', String(guide.suggestedInterval));
+  } else {
+    refs.applyIntervalBtn.removeAttribute('data-suggested-interval');
+  }
+  refs.progressEl.textContent = met
+    ? `Today: ${cups.toFixed(1)} / ${target.toFixed(1)} cups. Target met.${pending > 0 ? ` Pending reminders: ${pending}.` : ''}`
+    : `Today: ${cups.toFixed(1)} / ${target.toFixed(1)} cups.${pending > 0 ? ` Pending reminders: ${pending}.` : ''}`;
+
+  if (!('Notification' in window)) {
+    refs.notificationsBtn.disabled = true;
+    refs.notificationsBtn.textContent = 'Notifications Unavailable';
+  } else if (Notification.permission === 'granted') {
+    refs.notificationsBtn.disabled = true;
+    refs.notificationsBtn.textContent = 'Notifications Enabled';
+  }
+}
+
+function clearWaterMinderTimer() {
+  if (waterMinderTimerId) {
+    window.clearInterval(waterMinderTimerId);
+    waterMinderTimerId = null;
+  }
+}
+
+async function triggerWaterMinderAlert() {
+  ensureWaterMinderDay();
+  waterMinderState.pendingReminders = Number(waterMinderState.pendingReminders || 0) + 1;
+  waterMinderState.nextAlertAt = Date.now() + (Number(waterMinderState.intervalMinutes || 45) * 60000);
+  saveWaterMinderState();
+  await playWaterMinderTone();
+  showWaterMinderNotification();
+  renderWaterMinder();
+}
+
+function scheduleWaterMinder() {
+  clearWaterMinderTimer();
+  if (!waterMinderState.enabled) {
+    renderWaterMinder();
+    return;
+  }
+
+  if (!Number.isFinite(Number(waterMinderState.nextAlertAt)) || Number(waterMinderState.nextAlertAt) <= Date.now()) {
+    waterMinderState.nextAlertAt = Date.now() + (Number(waterMinderState.intervalMinutes || 45) * 60000);
+    saveWaterMinderState();
+  }
+
+  waterMinderTimerId = window.setInterval(async () => {
+    ensureWaterMinderDay();
+    if (!waterMinderState.enabled) {
+      clearWaterMinderTimer();
+      renderWaterMinder();
+      return;
+    }
+    if (Date.now() >= Number(waterMinderState.nextAlertAt || 0)) {
+      await triggerWaterMinderAlert();
+    } else {
+      renderWaterMinder();
+    }
+  }, 1000);
+
+  renderWaterMinder();
+}
+
+function updateWaterMinderSettingsFromInputs() {
+  const refs = getWaterMinderRefs();
+  if (!refs) return;
+
+  const intervalValue = Number(refs.intervalInput.value);
+
+  waterMinderState.intervalMinutes = Number.isFinite(intervalValue) && intervalValue >= 5 ? intervalValue : 45;
+
+  if (waterMinderState.enabled) {
+    waterMinderState.nextAlertAt = Date.now() + (waterMinderState.intervalMinutes * 60000);
+  }
+
+  saveWaterMinderState();
+  renderWaterMinder();
+}
+
+function bindWaterMinderEvents() {
+  const refs = getWaterMinderRefs();
+  if (!refs) return;
+
+  const addLoggedCups = (rawAmount) => {
+    const amount = Number(rawAmount);
+    if (!Number.isFinite(amount) || amount <= 0) {
+      return;
+    }
+    ensureWaterMinderDay();
+    waterMinderState.todayCups = Number((Number(waterMinderState.todayCups || 0) + amount).toFixed(2));
+    if (Number(waterMinderState.pendingReminders || 0) > 0) {
+      waterMinderState.pendingReminders = Number(waterMinderState.pendingReminders || 0) - 1;
+    }
+    saveWaterMinderState();
+    renderWaterMinder();
+  };
+
+  refs.intervalInput.addEventListener('change', updateWaterMinderSettingsFromInputs);
+  refs.applyIntervalBtn.addEventListener('click', () => {
+    const suggested = Number(refs.applyIntervalBtn.getAttribute('data-suggested-interval'));
+    if (!Number.isFinite(suggested) || suggested < 5) {
+      return;
+    }
+    refs.intervalInput.value = String(suggested);
+    updateWaterMinderSettingsFromInputs();
+  });
+  refs.dayButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const nextType = String(btn.getAttribute('data-water-day-type') || 'light');
+      applyWaterMinderScenario(nextType);
+      saveWaterMinderState();
+      renderWaterMinder();
+    });
+  });
+
+  refs.startBtn.addEventListener('click', async () => {
+    await ensureWaterMinderAudioContext();
+    waterMinderState.enabled = true;
+    waterMinderState.nextAlertAt = Date.now() + (Number(waterMinderState.intervalMinutes || 45) * 60000);
+    saveWaterMinderState();
+    scheduleWaterMinder();
+  });
+
+  refs.stopBtn.addEventListener('click', () => {
+    waterMinderState.enabled = false;
+    saveWaterMinderState();
+    scheduleWaterMinder();
+  });
+
+  refs.testBtn.addEventListener('click', async () => {
+    const played = await playWaterMinderTone();
+    if (!played) {
+      refs.statusEl.textContent = 'Sound test failed. Press Start once to unlock browser audio, then test again.';
+    }
+  });
+
+  refs.notificationsBtn.addEventListener('click', async () => {
+    if (!('Notification' in window)) return;
+    if (Notification.permission === 'granted') {
+      renderWaterMinder();
+      return;
+    }
+    try {
+      await Notification.requestPermission();
+    } catch {
+      // Ignore permission errors.
+    }
+    renderWaterMinder();
+  });
+
+  refs.intakeToggleBtn.addEventListener('click', () => {
+    const isOpen = refs.intakePanel.classList.toggle('open');
+    refs.intakeToggleBtn.classList.toggle('open', isOpen);
+    refs.intakeToggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+
+  refs.quickAddButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      addLoggedCups(btn.getAttribute('data-water-add-cups'));
+    });
+  });
+
+  refs.customAddBtn.addEventListener('click', () => {
+    addLoggedCups(refs.customCupsInput.value);
+    refs.customCupsInput.value = '';
+  });
+
+  refs.customCupsInput.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      addLoggedCups(refs.customCupsInput.value);
+      refs.customCupsInput.value = '';
+    }
+  });
+
+  refs.resetBtn.addEventListener('click', () => {
+    waterMinderState.todayDate = getLocalIsoDate();
+    waterMinderState.todayCups = 0;
+    waterMinderState.pendingReminders = 0;
+    saveWaterMinderState();
+    renderWaterMinder();
+  });
+}
+
+function initWaterMinder() {
+  const refs = getWaterMinderRefs();
+  if (!refs) return;
+
+  waterMinderState = loadWaterMinderState();
+  applyWaterMinderScenario(waterMinderState.dayType);
+  ensureWaterMinderDay();
+
+  refs.intervalInput.value = String(waterMinderState.intervalMinutes);
+
+  bindWaterMinderEvents();
+  scheduleWaterMinder();
+}
 
 function getPlannerNutrientMeta(key) {
   return MENU_PLANNER_NUTRIENTS.find((n) => n.key === key);
@@ -10687,6 +11254,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initMealboardToggles();
   addMissingMacroTriggers();
   addNutrientTargetBadges();
+  initWaterMinder();
   initMenuPlannerPhase1();
   addWaterOnlyWarnings();
   loadPantry();
