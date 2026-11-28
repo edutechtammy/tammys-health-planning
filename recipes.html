@@ -8318,17 +8318,26 @@ async function playWaterMinderTone() {
     { start: 0.4, freq: 1318.5, dur: 0.2 }
   ];
 
-  beepPattern.forEach((beep) => {
-    const osc = ctx.createOscillator();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(beep.freq, now + beep.start);
-    osc.connect(gain);
-    gain.gain.setValueAtTime(0.0001, now + beep.start);
-    gain.gain.exponentialRampToValueAtTime(0.22, now + beep.start + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + beep.start + beep.dur);
-    osc.start(now + beep.start);
-    osc.stop(now + beep.start + beep.dur + 0.02);
-  });
+  const sequenceDuration = beepPattern.reduce((maxEnd, beep) => {
+    return Math.max(maxEnd, beep.start + beep.dur + 0.02);
+  }, 0);
+  const repeatCount = 5;
+  const gapBetweenSequencesSeconds = 2;
+
+  for (let seq = 0; seq < repeatCount; seq += 1) {
+    const baseTime = now + seq * (sequenceDuration + gapBetweenSequencesSeconds);
+    beepPattern.forEach((beep) => {
+      const osc = ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(beep.freq, baseTime + beep.start);
+      osc.connect(gain);
+      gain.gain.setValueAtTime(0.0001, baseTime + beep.start);
+      gain.gain.exponentialRampToValueAtTime(0.22, baseTime + beep.start + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, baseTime + beep.start + beep.dur);
+      osc.start(baseTime + beep.start);
+      osc.stop(baseTime + beep.start + beep.dur + 0.02);
+    });
+  }
 
   return true;
 }
