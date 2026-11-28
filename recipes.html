@@ -283,6 +283,9 @@
       .water-minder-btn:hover { background: var(--green-dark); color: #fff; }
       .water-minder-btn.primary { background: var(--green-dark); color: #fff; border-color: var(--green-dark); }
       .water-minder-btn.primary:hover { background: #1b4332; border-color: #1b4332; }
+      .water-minder-countdown-wrap { margin-top: .55rem; padding: .5rem .6rem; border: 1px solid #bbf7d0; border-radius: 10px; background: linear-gradient(180deg, #ffffff, #f0fdf4); }
+      .water-minder-countdown-label { font-size: .67rem; text-transform: uppercase; letter-spacing: .06em; color: #166534; font-weight: 800; }
+      .water-minder-countdown { font-size: 2rem; line-height: 1; margin-top: .2rem; color: #14532d; font-weight: 900; font-variant-numeric: tabular-nums; }
       .water-minder-status { font-size: .73rem; color: var(--muted); margin-top: .5rem; min-height: 1.05rem; }
       .water-minder-progress { font-size: .75rem; color: var(--text); margin-top: .22rem; font-weight: 700; }
       .water-minder-day-types { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .3rem; }
@@ -737,6 +740,10 @@
             <button type="button" class="water-minder-intake-add" id="water-minder-add-custom">Add</button>
           </div>
           <div class="water-minder-intake-hint">Tap + to open intake logging. Tap it again to close.</div>
+        </div>
+        <div class="water-minder-countdown-wrap" aria-live="polite">
+          <div class="water-minder-countdown-label">Next Reminder</div>
+          <div class="water-minder-countdown" id="water-minder-countdown">--:--</div>
         </div>
         <div class="water-minder-status" id="water-minder-status">Water Minder is paused.</div>
         <div class="water-minder-progress" id="water-minder-progress">Today: 0 / 9 cups</div>
@@ -8248,10 +8255,11 @@ function getWaterMinderRefs() {
   const customCupsInput = document.getElementById('water-minder-custom-cups');
   const customAddBtn = document.getElementById('water-minder-add-custom');
   const resetBtn = document.getElementById('water-minder-reset');
+  const countdownEl = document.getElementById('water-minder-countdown');
   const statusEl = document.getElementById('water-minder-status');
   const progressEl = document.getElementById('water-minder-progress');
 
-  if (!intervalInput || !dayButtons.length || !dayDescriptionEl || !intervalGuideEl || !applyIntervalBtn || !startBtn || !stopBtn || !testBtn || !notificationsBtn || !intakeToggleBtn || !intakePanel || !quickAddButtons.length || !customCupsInput || !customAddBtn || !resetBtn || !statusEl || !progressEl) {
+  if (!intervalInput || !dayButtons.length || !dayDescriptionEl || !intervalGuideEl || !applyIntervalBtn || !startBtn || !stopBtn || !testBtn || !notificationsBtn || !intakeToggleBtn || !intakePanel || !quickAddButtons.length || !customCupsInput || !customAddBtn || !resetBtn || !countdownEl || !statusEl || !progressEl) {
     return null;
   }
 
@@ -8271,6 +8279,7 @@ function getWaterMinderRefs() {
     customCupsInput,
     customAddBtn,
     resetBtn,
+    countdownEl,
     statusEl,
     progressEl
   };
@@ -8349,9 +8358,13 @@ function renderWaterMinder() {
   if (waterMinderState.enabled) {
     const msUntil = Math.max(0, Number(waterMinderState.nextAlertAt || 0) - now);
     const minutes = Math.ceil(msUntil / 60000);
-    const seconds = Math.floor((msUntil % 60000) / 1000);
-    refs.statusEl.textContent = `Water Minder is running. Next reminder in ${minutes}m ${String(seconds).padStart(2, '0')}s.`;
+    const totalSeconds = Math.max(0, Math.floor(msUntil / 1000));
+    const mm = Math.floor(totalSeconds / 60);
+    const ss = totalSeconds % 60;
+    refs.countdownEl.textContent = `${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
+    refs.statusEl.textContent = `Water Minder is running. Next reminder in about ${minutes} minute${minutes === 1 ? '' : 's'}.`;
   } else {
+    refs.countdownEl.textContent = '--:--';
     refs.statusEl.textContent = 'Water Minder is paused.';
   }
 
