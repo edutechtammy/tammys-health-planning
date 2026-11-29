@@ -8142,6 +8142,21 @@ function getWaterMinderScenario(dayType) {
   return WATER_MINDER_DAY_SCENARIOS[String(dayType || '').trim()] || WATER_MINDER_DAY_SCENARIOS.light;
 }
 
+function getWaterMinderCutoffDate(baseDate = new Date()) {
+  const cutoff = new Date(baseDate);
+  cutoff.setHours(WATER_MINDER_CUTOFF_HOUR, 0, 0, 0);
+  return cutoff;
+}
+
+function shouldStopWaterMinderForNight(baseDate = new Date()) {
+  const cups = Number(waterMinderState.todayCups || 0);
+  const target = Number(waterMinderState.targetCups || 0);
+  if (target > 0 && cups >= target) {
+    return true;
+  }
+  return baseDate.getTime() >= getWaterMinderCutoffDate(baseDate).getTime();
+}
+
 function buildWaterMinderIntervalGuide() {
   const cups = Number(waterMinderState.todayCups || 0);
   const target = Number(waterMinderState.targetCups || 0);
@@ -8364,6 +8379,8 @@ function renderWaterMinder() {
   refs.stopBtn.disabled = !waterMinderState.enabled;
 
   const now = Date.now();
+  const nowDate = new Date(now);
+  const pastCutoff = nowDate.getTime() >= getWaterMinderCutoffDate(nowDate).getTime();
   if (waterMinderState.enabled) {
     const msUntil = Math.max(0, Number(waterMinderState.nextAlertAt || 0) - now);
     const minutes = Math.ceil(msUntil / 60000);
@@ -8374,7 +8391,11 @@ function renderWaterMinder() {
     refs.statusEl.textContent = `Water Minder is running. Next reminder in about ${minutes} minute${minutes === 1 ? '' : 's'}.`;
   } else {
     refs.countdownEl.textContent = '--:--';
-    refs.statusEl.textContent = 'Water Minder is paused.';
+    if (pastCutoff) {
+      refs.statusEl.textContent = 'Water Minder is paused for the night (after 8:00 PM).';
+    } else {
+      refs.statusEl.textContent = 'Water Minder is paused.';
+    }
   }
 
   const cups = Number(waterMinderState.todayCups || 0);
@@ -8437,6 +8458,15 @@ function scheduleWaterMinder() {
     return;
   }
 
+  if (shouldStopWaterMinderForNight()) {
+    waterMinderState.enabled = false;
+    waterMinderState.nextAlertAt = 0;
+    waterMinderState.pendingReminders = 0;
+    saveWaterMinderState();
+    renderWaterMinder();
+    return;
+  }
+
   if (!Number.isFinite(Number(waterMinderState.nextAlertAt)) || Number(waterMinderState.nextAlertAt) <= Date.now()) {
     waterMinderState.nextAlertAt = Date.now() + (Number(waterMinderState.intervalMinutes || 45) * 60000);
     saveWaterMinderState();
@@ -8467,8 +8497,12 @@ function updateWaterMinderSettingsFromInputs() {
 
   waterMinderState.intervalMinutes = Number.isFinite(intervalValue) && intervalValue >= 5 ? intervalValue : 45;
 
-  if (waterMinderState.enabled) {
+  if (waterMinderState.enabled && !shouldStopWaterMinderForNight()) {
     waterMinderState.nextAlertAt = Date.now() + (waterMinderState.intervalMinutes * 60000);
+  } else if (shouldStopWaterMinderForNight()) {
+    waterMinderState.enabled = false;
+    waterMinderState.nextAlertAt = 0;
+    waterMinderState.pendingReminders = 0;
   }
 
   saveWaterMinderState();
@@ -8512,6 +8546,14 @@ function bindWaterMinderEvents() {
   });
 
   refs.startBtn.addEventListener('click', async () => {
+    if (shouldStopWaterMinderForNight()) {
+      waterMinderState.enabled = false;
+      waterMinderState.nextAlertAt = 0;
+      waterMinderState.pendingReminders = 0;
+      saveWaterMinderState();
+      renderWaterMinder();
+      return;
+    }
     await ensureWaterMinderAudioContext();
     waterMinderState.enabled = true;
     waterMinderState.nextAlertAt = Date.now() + (Number(waterMinderState.intervalMinutes || 45) * 60000);
