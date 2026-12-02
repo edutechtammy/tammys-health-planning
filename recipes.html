@@ -6513,6 +6513,53 @@
     </div>
 
     <!-- ═══════════════════════════════════════════════
+         RECIPE 14Q2 — MARKETSIDE CHEDDAR & BACON ANGUS BEEF PATTY
+    ═══════════════════════════════════════════════ -->
+    <div class="recipe-card"
+      data-conditions="apoe4 celiac dp liver mthfr kidney"
+      data-oxalate="low"
+      data-satfat-g="13.0"
+      data-protein-g="28.0"
+      data-choline-mg="0"
+      data-omega3-mg="0"
+      data-mufa-g="0"
+      data-folate-mcg="0"
+      data-b12-mcg="0"
+      data-viscous-fiber-g="0">
+      <div class="recipe-card-img">🥩🧀🥓</div>
+      <div class="recipe-card-body">
+        <div class="recipe-card-title">Marketside Cheddar &amp; Bacon Angus Beef 1/3 lb Patty</div>
+        <div class="recipe-card-meta">
+          <span>📦 1 patty (label serving)</span>
+          <span>🥩 28 g protein</span>
+          <span>⚠ 13 g saturated fat</span>
+        </div>
+        <div class="badge-row">
+          <span class="badge badge-dp">DP / Blood Sugar</span>
+          <span class="badge badge-celiac">Celiac / GF</span>
+          <span class="badge badge-liver">Fatty Liver</span>
+          <span class="badge badge-kidney">Kidney Stone</span>
+          <span class="badge badge-mthfr">MTHFR</span>
+          <span class="badge badge-apoe4">APOE4</span>
+        </div>
+        <p class="recipe-card-ingredients">Marketside Cheddar &amp; Bacon Angus Beef 1/3 lb Patty</p>
+        <div class="recipe-card-trigger">
+          <span class="trigger-pill"><strong>Protein:</strong> 28 g/serving</span>
+          <span class="trigger-pill warning"><strong>Saturated fat:</strong> 13 g/serving</span>
+        </div>
+        <div class="drink-warning">Water only</div>
+        <div class="recipe-card-desc">
+          <p>Standalone packaged-food card using the nutrition label serving size of 1 patty. This card is mainly for logging and quick risk awareness.</p>
+          <p><span class="badge badge-liver">Fatty Liver</span> One serving alone reaches and exceeds the daily saturated-fat limit used in this plan.</p>
+          <p><span class="badge badge-apoe4">APOE4</span> Keep this as an occasional item and pair with low-saturated-fat meals the rest of the day.</p>
+        </div>
+      </div>
+      <div class="recipe-card-footer">
+        <a class="btn-recipe btn-test" href="food-response-testing.html">🍽 Log a Test</a>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════
          RECIPE 14Q — ROASTED CHICKEN BREAST (PLAIN)
     ═══════════════════════════════════════════════ -->
     <div class="recipe-card"
@@ -6680,7 +6727,7 @@ const PANTRY_GROUPS = {
       'salt','scallion','sesame oil','smoked oysters','smoked paprika','sorghum flour','steel-cut oats','sugar','sumac',
       'Sugar Shift probiotic','sunflower seeds','tapioca starch','thyme','tomato sauce','tomatoes','trail mix','turmeric',
       'everything bagel seasoning','water',
-      'vanilla extract','vegetable broth','walnuts','whole-grain bread','white beans','yeast','apricots','cherries','chickpeas','raspberries','strawberries','daisy pure and natural cottage cheese','daisy pure & natural cottage cheese','daisy pure and natural 4% cottage cheese','daisy pure & natural 4% cottage cheese','daisy cottage cheese','cottage cheese','soules kitchen fajita steak'
+      'vanilla extract','vegetable broth','walnuts','whole-grain bread','white beans','yeast','apricots','cherries','chickpeas','raspberries','strawberries','daisy pure and natural cottage cheese','daisy pure & natural cottage cheese','daisy pure and natural 4% cottage cheese','daisy pure & natural 4% cottage cheese','daisy cottage cheese','cottage cheese','soules kitchen fajita steak','marketside cheddar & bacon angus beef 1/3 lb patty','marketside cheddar and bacon angus beef 1/3 lb patty','marketside cheddar bacon angus beef patty'
     ]
   }
 };
@@ -6979,7 +7026,17 @@ const PANTRY_NORM = {
   'roasted chicken breast': 'chicken',
   'liquid egg whites': 'eggs',
   'egg whites': 'eggs',
-  'egg white': 'eggs'
+  'egg white': 'eggs',
+  'marketside cheddar & bacon angus beef 1/3 lb patty': 'marketside cheddar & bacon angus beef 1/3 lb patty',
+  'marketside cheddar and bacon angus beef 1/3 lb patty': 'marketside cheddar & bacon angus beef 1/3 lb patty',
+  'marketside cheddar bacon angus beef patty': 'marketside cheddar & bacon angus beef 1/3 lb patty',
+  'marketside cheddar bacon angus beef patties': 'marketside cheddar & bacon angus beef 1/3 lb patty',
+  'marketside angus beef patty': 'marketside cheddar & bacon angus beef 1/3 lb patty',
+  'marketside angus beef patties': 'marketside cheddar & bacon angus beef 1/3 lb patty',
+  'angus beef patty': 'marketside cheddar & bacon angus beef 1/3 lb patty',
+  'angus beef patties': 'marketside cheddar & bacon angus beef 1/3 lb patty',
+  'beef patty': 'marketside cheddar & bacon angus beef 1/3 lb patty',
+  'beef patties': 'marketside cheddar & bacon angus beef 1/3 lb patty'
 };
 
 const PANTRY_LS_KEY = 'pantry_v1';
@@ -7060,7 +7117,8 @@ const EXPLICIT_CATEGORY_TITLES = {
     'Lebanese-Style Kafta',
     'Turkey Meatloaf with Smoky-Sweet Tomato Glaze',
     'Garlic Beef & Broccoli Bowl',
-    'Soules Kitchen Fajita Steak'
+    'Soules Kitchen Fajita Steak',
+    'Marketside Cheddar & Bacon Angus Beef 1/3 lb Patty'
   ],
   chicken: [
     'Pan-Seared Chicken Livers with Onions & Herbs',
@@ -7435,6 +7493,9 @@ function normIng(raw) {
 
   // Normalize apostrophe variants so pantry aliases match reliably (e.g., za’atar -> za'atar)
   s = s.replace(/[’ʻʼ]/g, "'");
+  // Normalize Unicode fraction slash and strip leading quantities like "1/3", "1 1/2", "2.5", etc.
+  s = s.replace(/\u2044/g, '/');
+  s = s.replace(/^(?:\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:\.\d+)?)\s+/, '');
   s = s.replace(/^[\d\s]+/, '');
   // Strip leading measurement units that can remain after number removal (e.g., "1 lb beef" -> "beef", "907 g broth" -> "broth").
   s = s.replace(/^(?:kg|g|gram|grams|lb|lbs|pound|pounds|ml|l|liter|liters|litre|litres)\s+/i, '');
@@ -7802,7 +7863,7 @@ function getPantryMatch(card) {
 
   return groups.every(group => {
     const options = group
-      .split(/\s+or\s+|\//i)
+      .split(/\s+or\s+|\s+\/\s+/i)
       .map(part => normIng(part))
       .filter(Boolean);
 
