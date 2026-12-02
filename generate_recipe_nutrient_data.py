@@ -9,6 +9,7 @@ from card ingredients using the same heuristic profile used in recipes.html.
 from __future__ import annotations
 
 import json
+from html.parser import HTMLParser
 import re
 import subprocess
 from pathlib import Path
@@ -153,6 +154,12 @@ def estimate_targets_from_ingredients(ingredients_text: str) -> dict[str, float]
         "omega3Mg": 0.0,
         "folateMcg": 0.0,
         "b12Mcg": 0.0,
+        "proteinG": 0.0,
+        "fatG": 0.0,
+        "satfatG": 0.0,
+        "netcarbsG": 0.0,
+        "carbsG": 0.0,
+        "fiberG": 0.0,
     }
 
     def has(token: str, terms: list[str]) -> bool:
@@ -213,16 +220,94 @@ def estimate_targets_from_ingredients(ingredients_text: str) -> dict[str, float]
         elif has(token, ["yogurt", "kefir", "milk", "mozzarella", "feta", "parmesan"]):
             totals["b12Mcg"] += 0.4
 
+        # Protein (g)
+        if has(token, ["liver"]):
+            totals["proteinG"] += 18
+        elif has(token, ["salmon", "sardine", "mackerel", "shrimp", "crab", "oyster", "chicken", "turkey", "beef", "pork", "eggs", "egg"]):
+            totals["proteinG"] += 12
+        elif has(token, ["yogurt", "kefir", "milk", "mozzarella", "feta", "parmesan", "beans", "lentils"]):
+            totals["proteinG"] += 6
+        elif has(token, ["chia", "hemp", "flax"]):
+            totals["proteinG"] += 3
+
+        # Total fat + saturated fat (g)
+        if has(token, ["evoo", "olive oil", "almond oil", "avocado oil", "mct oil"]):
+            totals["fatG"] += 14
+            totals["satfatG"] += 2.0
+        elif has(token, ["butter", "heavy cream"]):
+            totals["fatG"] += 11
+            totals["satfatG"] += 7.0
+        elif has(token, ["almond", "walnut", "pecan", "macadamia", "sesame", "hemp", "chia", "flax", "pumpkin seeds"]):
+            totals["fatG"] += 8
+            totals["satfatG"] += 0.9
+        elif has(token, ["avocado", "olives"]):
+            totals["fatG"] += 10
+            totals["satfatG"] += 1.5
+        elif has(token, ["salmon", "sardine", "mackerel", "herring"]):
+            totals["fatG"] += 7
+            totals["satfatG"] += 1.7
+        elif has(token, ["beef", "pork"]):
+            totals["fatG"] += 7
+            totals["satfatG"] += 3.0
+        elif has(token, ["chicken", "turkey"]):
+            totals["fatG"] += 4
+            totals["satfatG"] += 1.1
+        elif has(token, ["eggs", "egg"]):
+            totals["fatG"] += 5
+            totals["satfatG"] += 1.6
+        elif has(token, ["mozzarella", "feta", "parmesan", "cheese", "yogurt", "kefir", "milk", "labneh", "cottage cheese"]):
+            totals["fatG"] += 4
+            totals["satfatG"] += 2.3
+
+        # Carbohydrates (g)
+        if has(token, ["sugar", "honey", "molasses"]):
+            totals["netcarbsG"] += 12
+            totals["carbsG"] += 12
+        elif has(token, ["potato", "sweet potato", "oats", "millet", "rice", "cassava", "flour", "pita", "bread", "cookie", "beans", "lentils", "chickpeas"]):
+            totals["netcarbsG"] += 12
+            totals["carbsG"] += 14
+            totals["fiberG"] += 2
+        elif has(token, ["berries", "blueberries", "blackberries", "raspberries", "strawberries", "cantaloupe", "apple", "apricot", "cherries"]):
+            totals["netcarbsG"] += 5
+            totals["carbsG"] += 6
+            totals["fiberG"] += 1
+        elif has(token, ["tomatoes", "onion", "carrot", "beet", "pepper"]):
+            totals["netcarbsG"] += 3
+            totals["carbsG"] += 4
+            totals["fiberG"] += 1
+        elif has(token, ["broccoli", "cabbage", "kale", "spinach", "zucchini", "cucumber", "mushroom", "asparagus", "artichoke"]):
+            totals["netcarbsG"] += 1.5
+            totals["carbsG"] += 2.5
+            totals["fiberG"] += 1
+        elif has(token, ["milk"]):
+            totals["netcarbsG"] += 6
+            totals["carbsG"] += 6
+
     totals["cholineMg"] = min(totals["cholineMg"], 420)
     totals["omega3Mg"] = min(totals["omega3Mg"], 2500)
     totals["folateMcg"] = min(totals["folateMcg"], 320)
     totals["b12Mcg"] = min(totals["b12Mcg"], 10)
+    totals["proteinG"] = min(totals["proteinG"], 60)
+    totals["fatG"] = min(totals["fatG"], 45)
+    totals["satfatG"] = min(totals["satfatG"], 18)
+    totals["netcarbsG"] = min(totals["netcarbsG"], 35)
+    totals["carbsG"] = min(totals["carbsG"], 45)
+    totals["fiberG"] = min(totals["fiberG"], 12)
+
+    estimated_calories = (totals["fatG"] * 9.0) + (totals["proteinG"] * 4.0) + (totals["netcarbsG"] * 4.0)
 
     return {
         "cholineMg": round(totals["cholineMg"]),
         "omega3Mg": round(totals["omega3Mg"]),
         "folateMcg": round(totals["folateMcg"]),
         "b12Mcg": round(totals["b12Mcg"], 1),
+        "proteinG": round(totals["proteinG"], 1),
+        "fatG": round(totals["fatG"], 1),
+        "satfatG": round(totals["satfatG"], 1),
+        "netcarbsG": round(totals["netcarbsG"], 1),
+        "carbsG": round(totals["carbsG"], 1),
+        "fiberG": round(totals["fiberG"], 1),
+        "calories": round(estimated_calories),
     }
 
 
@@ -251,11 +336,20 @@ def convert_to_canonical(value: float, from_unit: str | None, key: str) -> tuple
         if from_unit == "mg":
             return value * 1000.0, "mcg"
         return value, "mcg"
+    if key == "calories":
+        return value, "kcal"
+    if key in ("proteinG", "mufaG", "satfatG", "netcarbsG", "carbsG", "fiberG", "fatG", "viscousFiberG"):
+        if from_unit == "mg":
+            return value / 1000.0, "g"
+        if from_unit == "mcg":
+            return value / 1_000_000.0, "g"
+        return value, "g"
     return value, from_unit or ""
 
 
 def key_for_nutrient_name(name_text: str) -> str | None:
     lname = name_text.lower()
+    lname = lname.replace("μ", "u").replace("µ", "u")
     if "choline" in lname:
         return "choline"
     if "omega-3" in lname or "omega 3" in lname or "epa" in lname or "dha" in lname:
@@ -264,7 +358,107 @@ def key_for_nutrient_name(name_text: str) -> str | None:
         return "folate"
     if "b12" in lname or "vitamin b12" in lname:
         return "b12"
+    if "calorie" in lname or "kcal" in lname:
+        return "calories"
+    if "protein" in lname:
+        return "proteinG"
+    if "mufa" in lname or "monounsaturated" in lname:
+        return "mufaG"
+    if "saturated fat" in lname or "saturated fats" in lname:
+        return "satfatG"
+    if "net carb" in lname:
+        return "netcarbsG"
+    if "viscous" in lname and "fiber" in lname:
+        return "viscousFiberG"
+    if "fiber" in lname or "fibre" in lname:
+        return "fiberG"
+    if "total fat" in lname:
+        return "fatG"
+    if "carb" in lname:
+        return "carbsG"
     return None
+
+
+class RecipeCardParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.cards: list[dict[str, str]] = []
+        self._in_card = False
+        self._card_depth = 0
+        self._card: dict[str, str] | None = None
+        self._capture_title = False
+        self._capture_ingredients = False
+        self._title_parts: list[str] = []
+        self._ingredients_parts: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        attr = {k: (v or "") for k, v in attrs}
+        class_list = set(attr.get("class", "").split())
+
+        if tag == "div" and "recipe-card" in class_list and not self._in_card:
+            self._in_card = True
+            self._card_depth = 1
+            self._card = {"href": "", "file": "", "title": "", "ingredients": ""}
+            self._title_parts = []
+            self._ingredients_parts = []
+            return
+
+        if not self._in_card:
+            return
+
+        if tag == "div":
+            self._card_depth += 1
+            if "recipe-card-title" in class_list:
+                self._capture_title = True
+        elif tag == "p" and "recipe-card-ingredients" in class_list:
+            self._capture_ingredients = True
+        elif tag == "a":
+            href = attr.get("href", "")
+            if href.startswith("recipes/") and href.endswith(".html") and self._card is not None and not self._card["href"]:
+                self._card["href"] = href
+                self._card["file"] = href.split("/")[-1]
+
+    def handle_endtag(self, tag: str) -> None:
+        if not self._in_card:
+            return
+
+        if tag == "div" and self._capture_title:
+            self._capture_title = False
+
+        if tag == "p" and self._capture_ingredients:
+            self._capture_ingredients = False
+
+        if tag == "div":
+            self._card_depth -= 1
+            if self._card_depth == 0:
+                self._finalize_card()
+
+    def handle_data(self, data: str) -> None:
+        if not self._in_card:
+            return
+        if self._capture_title:
+            self._title_parts.append(data)
+        if self._capture_ingredients:
+            self._ingredients_parts.append(data)
+
+    def _finalize_card(self) -> None:
+        if not self._card:
+            self._in_card = False
+            return
+
+        self._card["title"] = " ".join("".join(self._title_parts).split())
+        self._card["ingredients"] = " ".join("".join(self._ingredients_parts).split())
+
+        if self._card.get("href"):
+            self.cards.append(self._card)
+
+        self._in_card = False
+        self._card_depth = 0
+        self._card = None
+        self._capture_title = False
+        self._capture_ingredients = False
+        self._title_parts = []
+        self._ingredients_parts = []
 
 
 def parse_panel_target_data(recipe_html: str) -> dict[str, dict[str, object]]:
@@ -301,29 +495,52 @@ def parse_panel_target_data(recipe_html: str) -> dict[str, dict[str, object]]:
 
 
 def parse_recipe_cards(recipes_html: str) -> list[dict[str, str]]:
-    cards = re.findall(
-        r"<div class=\"recipe-card\"[\s\S]*?<div class=\"recipe-card-footer\">[\s\S]*?</div>\s*</div>",
-        recipes_html,
+    parser = RecipeCardParser()
+    parser.feed(recipes_html)
+    parser.close()
+    return parser.cards
+
+
+def get_entry_numeric(entry: dict[str, dict[str, object]], key: str) -> float | None:
+    value = entry.get(key, {}).get("value") if isinstance(entry.get(key), dict) else None
+    try:
+        numeric = float(value)
+    except (TypeError, ValueError):
+        return None
+    if not (numeric == numeric):  # NaN guard
+        return None
+    return numeric
+
+
+def set_estimated_metric(entry: dict[str, dict[str, object]], key: str, value: float, unit: str, name: str, decimals: int = 1) -> None:
+    rounded = round(float(value), decimals)
+    if decimals == 0:
+        rounded = int(rounded)
+    entry[key] = {
+        "display": f"~{rounded} {unit} (estimated)",
+        "value": float(rounded),
+        "unit": unit,
+        "name": name,
+        "estimated": True,
+    }
+
+
+def is_macro_exception_card(card: dict[str, str]) -> bool:
+    title = (card.get("title") or "").lower()
+    file_name = (card.get("file") or "").lower()
+    return (
+        "therapeutic teas" in title
+        or "water bottle refill" in title
+        or "ceylon cinnamon" in title and "mints" in title
+        or file_name in {
+            "recipe-therapeutic-teas.html",
+            "recipe-water-bottle-refill.html",
+            "recipe-ceylon-cinnamon-psyllium-mints.html",
+        }
     )
-    parsed = []
-    for card in cards:
-        href_match = re.search(r'href=\"(recipes/[^\"]+\.html)\"', card)
-        ing_match = re.search(r"<p class=\"recipe-card-ingredients\">(.*?)</p>", card, flags=re.S)
-        title_match = re.search(r"<div class=\"recipe-card-title\">(.*?)</div>", card, flags=re.S)
-        if not href_match:
-            continue
-        parsed.append(
-            {
-                "href": href_match.group(1),
-                "file": href_match.group(1).split("/")[-1],
-                "ingredients": strip_html(ing_match.group(1)) if ing_match else "",
-                "title": strip_html(title_match.group(1)) if title_match else href_match.group(1),
-            }
-        )
-    return parsed
 
 
-def build_entry_with_backfill(panel_entry: dict[str, dict[str, object]], estimates: dict[str, float]) -> dict[str, dict[str, object]]:
+def build_entry_with_backfill(panel_entry: dict[str, dict[str, object]], estimates: dict[str, float], card: dict[str, str]) -> dict[str, dict[str, object]]:
     entry: dict[str, dict[str, object]] = dict(panel_entry)
 
     estimate_map = {
@@ -337,16 +554,53 @@ def build_entry_with_backfill(panel_entry: dict[str, dict[str, object]], estimat
         if key in entry and entry[key].get("value") is not None:
             continue
         decimals = 1 if key == "b12" else 0
-        rounded = round(float(value), decimals)
-        if decimals == 0:
-            rounded = int(rounded)
-        entry[key] = {
-            "display": f"~{rounded} {unit} (estimated)",
-            "value": float(rounded),
-            "unit": unit,
-            "name": name,
-            "estimated": True,
-        }
+        set_estimated_metric(entry, key, value, unit, name, decimals=decimals)
+
+    if not is_macro_exception_card(card):
+        satfat_val = get_entry_numeric(entry, "satfatG")
+        netcarbs_val = get_entry_numeric(entry, "netcarbsG")
+        carbs_val = get_entry_numeric(entry, "carbsG")
+        fiber_val = get_entry_numeric(entry, "fiberG")
+        calories_val = get_entry_numeric(entry, "calories")
+        protein_val = get_entry_numeric(entry, "proteinG")
+        fat_val = get_entry_numeric(entry, "fatG")
+        mufa_val = get_entry_numeric(entry, "mufaG")
+
+        if satfat_val is None:
+            set_estimated_metric(entry, "satfatG", estimates["satfatG"], "g", "grams — per serving", decimals=1)
+            satfat_val = estimates["satfatG"]
+
+        if netcarbs_val is None:
+            if carbs_val is not None and fiber_val is not None:
+                computed_net = max(carbs_val - fiber_val, 0.0)
+                set_estimated_metric(entry, "netcarbsG", computed_net, "g", "grams — per serving", decimals=1)
+                netcarbs_val = computed_net
+            else:
+                set_estimated_metric(entry, "netcarbsG", estimates["netcarbsG"], "g", "grams — per serving", decimals=1)
+                netcarbs_val = estimates["netcarbsG"]
+
+        if carbs_val is None:
+            if netcarbs_val is not None and fiber_val is not None:
+                computed_carbs = max(netcarbs_val + fiber_val, 0.0)
+                set_estimated_metric(entry, "carbsG", computed_carbs, "g", "grams — per serving", decimals=1)
+                carbs_val = computed_carbs
+            else:
+                set_estimated_metric(entry, "carbsG", estimates["carbsG"], "g", "grams — per serving", decimals=1)
+                carbs_val = estimates["carbsG"]
+
+        if fat_val is None:
+            computed_fat = None
+            if calories_val is not None and protein_val is not None and netcarbs_val is not None:
+                derived = (calories_val - (4.0 * protein_val) - (4.0 * netcarbs_val)) / 9.0
+                if derived > 0:
+                    computed_fat = derived
+            if computed_fat is None and mufa_val is not None and satfat_val is not None:
+                derived = mufa_val + satfat_val
+                if derived > 0:
+                    computed_fat = derived
+            if computed_fat is None:
+                computed_fat = estimates["fatG"]
+            set_estimated_metric(entry, "fatG", computed_fat, "g", "grams — per serving", decimals=1)
 
     return entry
 
@@ -389,7 +643,7 @@ def main() -> None:
         file_name = card["file"]
         base_panel = panel_map.get(file_name, {})
         est = estimate_targets_from_ingredients(card["ingredients"])
-        merged = build_entry_with_backfill(base_panel, est)
+        merged = build_entry_with_backfill(base_panel, est, card)
         existing_entry = existing_map.get(file_name)
         if isinstance(existing_entry, dict):
             for key, value in existing_entry.items():

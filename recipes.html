@@ -65,6 +65,7 @@
     .badge-liver   { background: #fef3c7; color: #78350f; }
     .badge-mthfr   { background: #f3e5f5; color: #6a1b9a; }
     .badge-kidney  { background: #fce4ec; color: #880e4f; }
+    .badge-keto    { background: #ecfdf3; color: #166534; border: 1px solid #86efac; }
 
     /* GLUCOSE INDICATOR */
     .glucose-row { display: flex; align-items: center; gap: .4rem; font-size: .78rem; font-weight: 600; }
@@ -991,6 +992,7 @@
         <option value="glp1">GLP-1</option>
         <option value="folate">Folate</option>
         <option value="smart-protein">Smart Protein</option>
+        <option value="strict-keto">Strict Keto</option>
         <option value="snacks">Snacks</option>
         <option value="beverages">Beverages</option>
         <option value="other">Other / Uncategorized</option>
@@ -6993,6 +6995,11 @@ const SMART_PROTEIN_MIN_PROTEIN_G = 8;
 const SMART_PROTEIN_MAX_SAT_FAT_G = 3;
 const SMART_PROTEIN_MIN_PROTEIN_TO_SAT_RATIO = 4;
 const HIGH_VISCOUS_FIBER_MIN_G = 2;
+const STRICT_KETO_MAX_NET_CARBS_G = 5;
+const STRICT_KETO_MAX_CARB_SHARE = 0.10;
+const STRICT_KETO_MIN_FAT_SHARE = 0.65;
+const STRICT_KETO_MIN_PROTEIN_SHARE = 0.15;
+const STRICT_KETO_MAX_PROTEIN_SHARE = 0.25;
 
 const MENU_SLIDES_MANIFEST = 'menu/index.json';
 const MENU_SLIDES_FOLDER = 'menu/';
@@ -7690,6 +7697,87 @@ function getSmartProteinMatch(card) {
   return (proteinG / satFatG) >= SMART_PROTEIN_MIN_PROTEIN_TO_SAT_RATIO;
 }
 
+function isStrictKetoExceptionCard(card) {
+  const title = normalizeRecipeTitle(getRecipeTitle(card));
+  const href = (getRecipeHref(card) || '').toLowerCase();
+  return (
+    title.includes('therapeutic teas') ||
+    title.includes('water bottle refill') ||
+    title.includes('ceylon cinnamon and psyllium mints') ||
+    href.includes('recipe-therapeutic-teas.html') ||
+    href.includes('recipe-water-bottle-refill.html') ||
+    href.includes('recipe-ceylon-cinnamon-psyllium-mints.html')
+  );
+}
+
+function getStrictKetoProfile(card) {
+  if (isStrictKetoExceptionCard(card)) return null;
+
+  let calories = Number(card.dataset.calories || 0);
+  let proteinG = Number(card.dataset.proteinG || 0);
+  let netcarbsG = Number(card.dataset.netcarbsG || 0);
+  let fatG = Number(card.dataset.fatG || 0);
+  const mufaG = Number(card.dataset.mufaG || 0);
+  const satfatG = Number(card.dataset.satfatG || 0);
+
+  const source = getRecipeNutrientSource(card);
+  if ((!Number.isFinite(calories) || calories <= 0) && Number.isFinite(Number(source?.calories?.value))) {
+    calories = Number(source.calories.value);
+  }
+  if ((!Number.isFinite(proteinG) || proteinG <= 0) && Number.isFinite(Number(source?.proteinG?.value))) {
+    proteinG = Number(source.proteinG.value);
+  }
+  if ((!Number.isFinite(netcarbsG) || netcarbsG < 0) && Number.isFinite(Number(source?.netcarbsG?.value))) {
+    netcarbsG = Number(source.netcarbsG.value);
+  }
+  if ((!Number.isFinite(fatG) || fatG <= 0) && Number.isFinite(Number(source?.fatG?.value))) {
+    fatG = Number(source.fatG.value);
+  }
+
+  if ((!Number.isFinite(fatG) || fatG <= 0) && Number.isFinite(mufaG) && Number.isFinite(satfatG)) {
+    fatG = mufaG + satfatG;
+  }
+
+  if ((!Number.isFinite(fatG) || fatG <= 0) && Number.isFinite(calories) && Number.isFinite(proteinG) && Number.isFinite(netcarbsG)) {
+    fatG = (calories - (4 * proteinG) - (4 * netcarbsG)) / 9;
+  }
+
+  if ((!Number.isFinite(calories) || calories <= 0) && Number.isFinite(fatG) && Number.isFinite(proteinG) && Number.isFinite(netcarbsG)) {
+    calories = (9 * fatG) + (4 * proteinG) + (4 * netcarbsG);
+  }
+
+  if (!Number.isFinite(calories) || calories <= 0 || !Number.isFinite(fatG) || fatG <= 0 || !Number.isFinite(proteinG) || proteinG < 0 || !Number.isFinite(netcarbsG) || netcarbsG < 0) {
+    return null;
+  }
+
+  const fatCalories = fatG * 9;
+  const proteinCalories = proteinG * 4;
+  const carbCalories = netcarbsG * 4;
+
+  return {
+    calories,
+    fatG,
+    proteinG,
+    netcarbsG,
+    fatShare: fatCalories / calories,
+    proteinShare: proteinCalories / calories,
+    carbShare: carbCalories / calories
+  };
+}
+
+function getStrictKetoMatch(card) {
+  const profile = getStrictKetoProfile(card);
+  if (!profile) return false;
+
+  return (
+    profile.netcarbsG <= STRICT_KETO_MAX_NET_CARBS_G &&
+    profile.carbShare <= STRICT_KETO_MAX_CARB_SHARE &&
+    profile.fatShare >= STRICT_KETO_MIN_FAT_SHARE &&
+    profile.proteinShare >= STRICT_KETO_MIN_PROTEIN_SHARE &&
+    profile.proteinShare <= STRICT_KETO_MAX_PROTEIN_SHARE
+  );
+}
+
 function getCategoryMatch(card) {
   if (activeRecipeCategory === 'all') return true;
   if (activeRecipeCategory === 'folate') return getRecipeFolateEstimate(card) >= 40;
@@ -7698,6 +7786,7 @@ function getCategoryMatch(card) {
   if (activeRecipeCategory === 'mufa') return getRecipeNutrientThresholdValue(card, 'mufaG') >= 7;
   if (activeRecipeCategory === 'high-viscous-fiber') return getRecipeNutrientThresholdValue(card, 'viscousFiberG') >= HIGH_VISCOUS_FIBER_MIN_G;
   if (activeRecipeCategory === 'smart-protein') return getSmartProteinMatch(card);
+  if (activeRecipeCategory === 'strict-keto') return getStrictKetoMatch(card);
   if (activeRecipeCategory === 'bread') return getRecipeCategories(card).includes('bread-baked') || getRecipeTitle(card).toLowerCase().includes('bread') || getRecipeTitle(card).toLowerCase().includes('flatbread') || getRecipeTitle(card).toLowerCase().includes('pita');
   return getRecipeCategories(card).includes(activeRecipeCategory);
 }
@@ -7780,6 +7869,11 @@ function estimateNutrientsPerServing(ingredientsText) {
     cholineMg: 0,
     omega3Mg: 0,
     proteinG: 0,
+    fatG: 0,
+    satfatG: 0,
+    netcarbsG: 0,
+    carbsG: 0,
+    fiberG: 0,
     mufaG: 0,
     folateMcg: 0,
     b12Mcg: 0,
@@ -7815,6 +7909,61 @@ function estimateNutrientsPerServing(ingredientsText) {
     else if (has(token, ['yogurt', 'kefir', 'milk', 'mozzarella', 'feta', 'parmesan', 'beans', 'lentils'])) totals.proteinG += 6;
     else if (has(token, ['chia', 'hemp', 'flax'])) totals.proteinG += 3;
 
+    // Total fat + saturated fat (g)
+    if (has(token, ['evoo', 'olive oil', 'almond oil', 'avocado oil', 'mct oil'])) {
+      totals.fatG += 14;
+      totals.satfatG += 2.0;
+    } else if (has(token, ['butter', 'heavy cream'])) {
+      totals.fatG += 11;
+      totals.satfatG += 7.0;
+    } else if (has(token, ['almond', 'walnut', 'pecan', 'macadamia', 'sesame', 'hemp', 'chia', 'flax', 'pumpkin seeds'])) {
+      totals.fatG += 8;
+      totals.satfatG += 0.9;
+    } else if (has(token, ['avocado', 'olives'])) {
+      totals.fatG += 10;
+      totals.satfatG += 1.5;
+    } else if (has(token, ['salmon', 'sardine', 'mackerel', 'herring'])) {
+      totals.fatG += 7;
+      totals.satfatG += 1.7;
+    } else if (has(token, ['beef', 'pork'])) {
+      totals.fatG += 7;
+      totals.satfatG += 3.0;
+    } else if (has(token, ['chicken', 'turkey'])) {
+      totals.fatG += 4;
+      totals.satfatG += 1.1;
+    } else if (has(token, ['eggs', 'egg'])) {
+      totals.fatG += 5;
+      totals.satfatG += 1.6;
+    } else if (has(token, ['mozzarella', 'feta', 'parmesan', 'cheese', 'yogurt', 'kefir', 'milk', 'labneh', 'cottage cheese'])) {
+      totals.fatG += 4;
+      totals.satfatG += 2.3;
+    }
+
+    // Carbohydrates (g)
+    if (has(token, ['sugar', 'honey', 'molasses'])) {
+      totals.netcarbsG += 12;
+      totals.carbsG += 12;
+    } else if (has(token, ['potato', 'sweet potato', 'oats', 'millet', 'rice', 'cassava', 'flour', 'pita', 'bread', 'cookie', 'beans', 'lentils', 'chickpeas'])) {
+      totals.netcarbsG += 12;
+      totals.carbsG += 14;
+      totals.fiberG += 2;
+    } else if (has(token, ['berries', 'blueberries', 'blackberries', 'raspberries', 'strawberries', 'cantaloupe', 'apple', 'apricot', 'cherries'])) {
+      totals.netcarbsG += 5;
+      totals.carbsG += 6;
+      totals.fiberG += 1;
+    } else if (has(token, ['tomatoes', 'onion', 'carrot', 'beet', 'pepper'])) {
+      totals.netcarbsG += 3;
+      totals.carbsG += 4;
+      totals.fiberG += 1;
+    } else if (has(token, ['broccoli', 'cabbage', 'kale', 'spinach', 'zucchini', 'cucumber', 'mushroom', 'asparagus', 'artichoke'])) {
+      totals.netcarbsG += 1.5;
+      totals.carbsG += 2.5;
+      totals.fiberG += 1;
+    } else if (has(token, ['milk'])) {
+      totals.netcarbsG += 6;
+      totals.carbsG += 6;
+    }
+
     // MUFAs (g)
     if (has(token, ['evoo', 'olive oil', 'olive', 'almond oil', 'avocado oil'])) totals.mufaG += 8;
     else if (has(token, ['eggs', 'egg'])) totals.mufaG += DEFAULT_EGG_PROFILE.mufaG;
@@ -7846,15 +7995,28 @@ function estimateNutrientsPerServing(ingredientsText) {
   totals.cholineMg = Math.min(totals.cholineMg, 420);
   totals.omega3Mg = Math.min(totals.omega3Mg, 2500);
   totals.proteinG = Math.min(totals.proteinG, 60);
+  totals.fatG = Math.min(totals.fatG, 45);
+  totals.satfatG = Math.min(totals.satfatG, 18);
+  totals.netcarbsG = Math.min(totals.netcarbsG, 35);
+  totals.carbsG = Math.min(totals.carbsG, 45);
+  totals.fiberG = Math.min(totals.fiberG, 12);
   totals.mufaG = Math.min(totals.mufaG, 24);
   totals.folateMcg = Math.min(totals.folateMcg, 320);
   totals.b12Mcg = Math.min(totals.b12Mcg, 10);
   totals.viscousFiberG = Math.min(totals.viscousFiberG, 12);
 
+  const estimatedCalories = (totals.fatG * 9) + (totals.proteinG * 4) + (totals.netcarbsG * 4);
+
   return {
     cholineMg: Math.round(totals.cholineMg),
     omega3Mg: Math.round(totals.omega3Mg),
     proteinG: Number(totals.proteinG.toFixed(1)),
+    fatG: Number(totals.fatG.toFixed(1)),
+    satfatG: Number(totals.satfatG.toFixed(1)),
+    netcarbsG: Number(totals.netcarbsG.toFixed(1)),
+    carbsG: Number(totals.carbsG.toFixed(1)),
+    fiberG: Number(totals.fiberG.toFixed(1)),
+    calories: Math.round(estimatedCalories),
     mufaG: Number(totals.mufaG.toFixed(1)),
     folateMcg: Math.round(totals.folateMcg),
     b12Mcg: Number(totals.b12Mcg.toFixed(1)),
@@ -7870,6 +8032,7 @@ function addNutrientTargetBadges() {
     if (body.querySelector('.recipe-card-targets')) return;
 
     const source = getRecipeNutrientSource(card);
+    const isMacroException = isStrictKetoExceptionCard(card);
     const est = estimateNutrientsPerServing(ingEl.textContent || '');
     const netCarbPill = Array.from(card.querySelectorAll('.trigger-pill'))
       .find((pill) => /net\s*carbs?/i.test(pill.textContent || ''));
@@ -7879,6 +8042,8 @@ function addNutrientTargetBadges() {
     const cholineEntry = resolveRecipeNutrientEntry(source, 'cholineMg', ['choline']);
     const omega3Entry = resolveRecipeNutrientEntry(source, 'omega3Mg', ['omega3']);
     const satFatEntry = resolveRecipeNutrientEntry(source, 'satfatG', ['satfat', 'saturatedfat']);
+    const fatEntry = resolveRecipeNutrientEntry(source, 'fatG', ['fat', 'totalfat']);
+    const carbsEntry = resolveRecipeNutrientEntry(source, 'carbsG', ['carbs', 'totalcarbs']);
     const netCarbsEntry = resolveRecipeNutrientEntry(source, 'netcarbsG', ['netcarbs', 'netcarb']);
     const folateEntry = resolveRecipeNutrientEntry(source, 'folateMcg', ['folate']);
     const b12Entry = resolveRecipeNutrientEntry(source, 'b12Mcg', ['b12']);
@@ -7891,6 +8056,8 @@ function addNutrientTargetBadges() {
     const explicitCholine = Number(card.dataset.cholineMg || 0);
     const explicitOmega3 = Number(card.dataset.omega3Mg || 0);
     const explicitSatFat = Number(card.dataset.satfatG || 0);
+    const explicitFat = Number(card.dataset.fatG || 0);
+    const explicitCarbs = Number(card.dataset.carbsG || 0);
     const explicitNetCarbs = Number(card.dataset.netcarbsG || 0);
     const explicitFolate = Number(card.dataset.folateMcg || 0);
     const explicitB12 = Number(card.dataset.b12Mcg || 0);
@@ -7909,19 +8076,31 @@ function addNutrientTargetBadges() {
       : Number(omega3Entry?.value ?? est.omega3Mg);
     const satFatValue = Number.isFinite(explicitSatFat) && explicitSatFat > 0
       ? explicitSatFat
-      : Number(satFatEntry?.value ?? 0);
+      : Number(satFatEntry?.value ?? (!isMacroException ? est.satfatG : 0));
     const netCarbsValue = Number.isFinite(explicitNetCarbs) && explicitNetCarbs > 0
       ? explicitNetCarbs
-      : Number(netCarbsEntry?.value ?? (Number.isFinite(triggerNetCarbsValue) ? triggerNetCarbsValue : 0));
+      : Number(netCarbsEntry?.value ?? (Number.isFinite(triggerNetCarbsValue) ? triggerNetCarbsValue : (!isMacroException ? est.netcarbsG : 0)));
+    const carbsValue = Number.isFinite(explicitCarbs) && explicitCarbs > 0
+      ? explicitCarbs
+      : Number(carbsEntry?.value ?? (Number.isFinite(netCarbsValue) ? netCarbsValue + Number(est.fiberG || 0) : (!isMacroException ? est.carbsG : 0)));
+    const defaultMufaValue = Number.isFinite(explicitMufa) && explicitMufa > 0
+      ? explicitMufa
+      : Number(mufaEntry?.value ?? est.mufaG);
+    const fatFromMacroMath = Number.isFinite(caloriesValue) && Number.isFinite(proteinValue) && Number.isFinite(netCarbsValue)
+      ? (caloriesValue - (4 * proteinValue) - (4 * netCarbsValue)) / 9
+      : NaN;
+    const fatFromMufaSat = Number.isFinite(defaultMufaValue) && Number.isFinite(satFatValue)
+      ? defaultMufaValue + satFatValue
+      : NaN;
+    const fatValue = Number.isFinite(explicitFat) && explicitFat > 0
+      ? explicitFat
+      : Number(fatEntry?.value ?? (Number.isFinite(fatFromMacroMath) && fatFromMacroMath > 0 ? fatFromMacroMath : (Number.isFinite(fatFromMufaSat) && fatFromMufaSat > 0 ? fatFromMufaSat : (!isMacroException ? est.fatG : 0))));
     const folateValue = Number.isFinite(explicitFolate) && explicitFolate > 0
       ? explicitFolate
       : Number(folateEntry?.value ?? est.folateMcg);
     const b12Value = Number.isFinite(explicitB12) && explicitB12 > 0
       ? explicitB12
       : Number(b12Entry?.value ?? est.b12Mcg);
-    const defaultMufaValue = Number.isFinite(explicitMufa) && explicitMufa > 0
-      ? explicitMufa
-      : Number(mufaEntry?.value ?? est.mufaG);
     const viscousFiberValue = Number.isFinite(explicitViscousFiber) && explicitViscousFiber > 0
       ? explicitViscousFiber
       : Number(viscousFiberEntry?.value ?? est.viscousFiberG);
@@ -7935,6 +8114,8 @@ function addNutrientTargetBadges() {
     const hasExplicitCholine = card.hasAttribute('data-choline-mg');
     const hasExplicitOmega3 = card.hasAttribute('data-omega3-mg');
     const hasExplicitSatFat = card.hasAttribute('data-satfat-g');
+    const hasExplicitFat = card.hasAttribute('data-fat-g');
+    const hasExplicitCarbs = card.hasAttribute('data-carbs-g');
     const hasExplicitNetCarbs = card.hasAttribute('data-netcarbs-g');
     const hasExplicitFolate = card.hasAttribute('data-folate-mcg');
     const hasExplicitB12 = card.hasAttribute('data-b12-mcg');
@@ -7946,6 +8127,8 @@ function addNutrientTargetBadges() {
     const hasCholineSource = Number.isFinite(Number(cholineEntry?.value));
     const hasOmega3Source = Number.isFinite(Number(omega3Entry?.value));
     const hasSatFatSource = Number.isFinite(Number(satFatEntry?.value));
+    const hasFatSource = Number.isFinite(Number(fatEntry?.value));
+    const hasCarbsSource = Number.isFinite(Number(carbsEntry?.value));
     const hasNetCarbsSource = Number.isFinite(Number(netCarbsEntry?.value)) || Number.isFinite(triggerNetCarbsValue);
     const hasFolateSource = Number.isFinite(Number(folateEntry?.value));
     const hasB12Source = Number.isFinite(Number(b12Entry?.value));
@@ -7955,6 +8138,10 @@ function addNutrientTargetBadges() {
     const hasProteinEstimate = Number.isFinite(Number(est.proteinG)) && Number(est.proteinG) > 0;
     const hasCholineEstimate = Number.isFinite(Number(est.cholineMg)) && Number(est.cholineMg) > 0;
     const hasOmega3Estimate = Number.isFinite(Number(est.omega3Mg)) && Number(est.omega3Mg) > 0;
+    const hasSatFatEstimate = Number.isFinite(Number(est.satfatG)) && Number(est.satfatG) > 0;
+    const hasFatEstimate = Number.isFinite(Number(est.fatG)) && Number(est.fatG) > 0;
+    const hasNetCarbsEstimate = Number.isFinite(Number(est.netcarbsG)) && Number(est.netcarbsG) >= 0;
+    const hasCarbsEstimate = Number.isFinite(Number(est.carbsG)) && Number(est.carbsG) >= 0;
     const hasFolateEstimate = Number.isFinite(Number(est.folateMcg)) && Number(est.folateMcg) > 0;
     const hasB12Estimate = Number.isFinite(Number(est.b12Mcg)) && Number(est.b12Mcg) > 0;
     const hasMufaEstimate = Number.isFinite(Number(est.mufaG)) && Number(est.mufaG) > 0;
@@ -7964,6 +8151,8 @@ function addNutrientTargetBadges() {
       card.dataset.calories = String(caloriesValue);
     }
     card.dataset.proteinG = String(Number.isFinite(proteinValue) ? proteinValue : est.proteinG);
+    card.dataset.fatG = String(Number.isFinite(fatValue) ? Number(fatValue.toFixed(1)) : 0);
+    card.dataset.carbsG = String(Number.isFinite(carbsValue) ? Number(carbsValue.toFixed(1)) : 0);
     card.dataset.cholineMg = String(Number.isFinite(cholineValue) ? cholineValue : est.cholineMg);
     card.dataset.omega3Mg = String(Number.isFinite(omega3Value) ? omega3Value : est.omega3Mg);
     card.dataset.mufaG = String(Number.isFinite(defaultMufaValue) ? defaultMufaValue : est.mufaG);
@@ -7974,7 +8163,10 @@ function addNutrientTargetBadges() {
     card.dataset.viscousFiberG = String(Number.isFinite(viscousFiberValue) ? viscousFiberValue : est.viscousFiberG);
     card.dataset.fluidsCups = String(Number.isFinite(fluidsValue) ? fluidsValue : 0);
     card.dataset.hasProteinData = String(hasExplicitProtein || hasProteinSource);
-    card.dataset.hasSatfatData = String(hasExplicitSatFat || hasSatFatSource);
+    card.dataset.hasSatfatData = String(hasExplicitSatFat || hasSatFatSource || (!isMacroException && hasSatFatEstimate));
+    card.dataset.hasFatData = String(hasExplicitFat || hasFatSource || (!isMacroException && hasFatEstimate));
+    card.dataset.hasNetcarbsData = String(hasExplicitNetCarbs || hasNetCarbsSource || (!isMacroException && hasNetCarbsEstimate));
+    card.dataset.hasCarbsData = String(hasExplicitCarbs || hasCarbsSource || (!isMacroException && hasCarbsEstimate));
 
     const goals = [
       {
@@ -8041,6 +8233,21 @@ function addNutrientTargetBadges() {
     } else {
       ingEl.insertAdjacentElement('afterend', targets);
     }
+  });
+}
+
+function addStrictKetoBadges() {
+  document.querySelectorAll('.recipe-card').forEach((card) => {
+    card.querySelectorAll('.badge-keto').forEach((badge) => badge.remove());
+    if (!getStrictKetoMatch(card)) return;
+
+    const badgeRow = card.querySelector('.badge-row');
+    if (!badgeRow) return;
+
+    const badge = document.createElement('span');
+    badge.className = 'badge badge-keto';
+    badge.textContent = 'Strict Keto';
+    badgeRow.appendChild(badge);
   });
 }
 
@@ -10433,6 +10640,11 @@ function getRecipeCardNutrientSortValue(card) {
     if (!Number.isFinite(satFatG) || satFatG <= 0) return proteinG;
     return proteinG / satFatG;
   }
+  if (category === 'strict-keto') {
+    const profile = getStrictKetoProfile(card);
+    if (!profile) return 0;
+    return (profile.fatShare * 1000) - (profile.netcarbsG * 10) - (profile.proteinShare * 100);
+  }
   return null;
 }
 
@@ -10443,7 +10655,7 @@ function sortRecipeCardsAlphabetically() {
   const parent = cards[0].parentElement;
   if (!parent) return;
 
-  const nutrientSortActive = ['omega3', 'choline', 'mufa', 'high-viscous-fiber', 'folate', 'smart-protein'].includes(activeRecipeCategory);
+  const nutrientSortActive = ['omega3', 'choline', 'mufa', 'high-viscous-fiber', 'folate', 'smart-protein', 'strict-keto'].includes(activeRecipeCategory);
 
   cards.sort((a, b) => {
     const pinDiff = Number(isRecipeCardPinned(b)) - Number(isRecipeCardPinned(a));
@@ -11318,6 +11530,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initMealboardToggles();
   addMissingMacroTriggers();
   addNutrientTargetBadges();
+  addStrictKetoBadges();
   initWaterMinder();
   initMenuPlannerPhase1();
   addWaterOnlyWarnings();
