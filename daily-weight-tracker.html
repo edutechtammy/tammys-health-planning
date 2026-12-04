@@ -498,6 +498,53 @@
       margin-top: .65rem;
     }
 
+    .smart-scale-muscle-map {
+      max-width: 380px;
+      margin: .2rem auto .95rem;
+      border: 1px solid #dceee3;
+      border-radius: 12px;
+      background: #fbfefb;
+      padding: .8rem;
+    }
+
+    .smart-scale-muscle-map-title {
+      font-size: .78rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      margin-bottom: .45rem;
+    }
+
+    .muscle-svg {
+      width: 100%;
+      height: auto;
+      background: radial-gradient(circle at 20% 10%, #ffffff, #eef9f2 70%);
+      border: 1px solid #deefe2;
+      border-radius: 10px;
+      padding: .6rem;
+    }
+
+    .muscle-outline {
+      fill: #ffffff;
+      stroke: #abcdb8;
+      stroke-width: 1.3;
+    }
+
+    .muscle-region {
+      fill: #edf2ef;
+      stroke: #a9c8b4;
+      stroke-width: 1;
+      transition: fill .35s ease, stroke .35s ease;
+    }
+
+    .smart-scale-muscle-map-status {
+      margin-top: .55rem;
+      font-size: .79rem;
+      color: #355747;
+      line-height: 1.35;
+    }
+
     .smart-scale-card {
       background: #f9fcfa;
       border: 1px solid #dceee3;
@@ -970,6 +1017,29 @@
         <input type="number" id="w-seg-trunk-muscle" step="0.1" min="0" placeholder="e.g. 40.2" />
       </div>
       <div class="field full" style="margin-top: .15rem;">
+        <label>Segmental Muscle (%) (optional)</label>
+      </div>
+      <div class="field">
+        <label for="w-seg-ll-muscle-pct">Left Leg Muscle %</label>
+        <input type="number" id="w-seg-ll-muscle-pct" step="0.1" min="0" max="200" placeholder="e.g. 110.1" />
+      </div>
+      <div class="field">
+        <label for="w-seg-rl-muscle-pct">Right Leg Muscle %</label>
+        <input type="number" id="w-seg-rl-muscle-pct" step="0.1" min="0" max="200" placeholder="e.g. 109.9" />
+      </div>
+      <div class="field">
+        <label for="w-seg-la-muscle-pct">Left Arm Muscle %</label>
+        <input type="number" id="w-seg-la-muscle-pct" step="0.1" min="0" max="200" placeholder="e.g. 111.3" />
+      </div>
+      <div class="field">
+        <label for="w-seg-ra-muscle-pct">Right Arm Muscle %</label>
+        <input type="number" id="w-seg-ra-muscle-pct" step="0.1" min="0" max="200" placeholder="e.g. 115.7" />
+      </div>
+      <div class="field">
+        <label for="w-seg-trunk-muscle-pct">Trunk Muscle %</label>
+        <input type="number" id="w-seg-trunk-muscle-pct" step="0.1" min="0" max="200" placeholder="e.g. 101.4" />
+      </div>
+      <div class="field full" style="margin-top: .15rem;">
         <label>Segmental Fat Mass (lbs, optional)</label>
       </div>
       <div class="field">
@@ -1049,6 +1119,60 @@
 
   <section class="card">
     <h2>Smart Scale Label Trends</h2>
+    <div class="smart-scale-muscle-map">
+      <div class="smart-scale-muscle-map-title">Front Muscle Map</div>
+      <svg class="muscle-svg" viewBox="0 0 260 520" aria-label="Front muscle map">
+        <!-- torso outline - front view -->
+        <path class="muscle-outline" d="M113.75,73.87l.12,10.36-32.93,19.37.69,59.39s9.69,18.75,11.17,25.56.46,29.25.46,29.25l.58,4.38,9.21,6.13,1.04,7.37,9.21,15.77,9.44,11.86s2.97,7.14,8.52,7.14,8.98-6.79,8.98-6.79c0,0,7.44-9.37,9.79-12.67s8.06-14.62,8.06-14.62l3.34-8.41,7.02-5.99.58-4.29s-1.79-23.44,0-31.06,11.63-25.33,11.63-25.33l1.96-58.15-35.69-19.03-.69-11.28-32.82-.12" fill="#f2f2f2" stroke="#4a5b66" stroke-miterlimit="10"/>
+        <!-- head - front view -->
+        <path class="muscle-outline" d="M110.69,50.27s-4.81-32,20.23-31.97c26.27.03,22.16,25.17,21.48,31.16-.02.22-.44.41-.31.23.77-1.08,1.16-4.17,3.56-3.65,1.84.39,1.28,4.36.83,10.81-.16,2.24-2.01,7.75-4.25,7.92-.69.05-1.58-1.55-2.03-2.47-.09-.18-.35-.14-.38.06-.3,2.3-1.31,9.73-2.39,12.43s-5.56,11.2-16.08,11.2c-8.99,0-15.75-8.81-16.6-11.57-.81-2.6-1.69-9.66-2.01-12.31-.03-.22-.33-.24-.39-.04-.28.88-.74,2.05-1.27,2.11-1.43.16-3.49-4.6-3.86-6-.81-3.09-1.13-11.91-.17-12.24,3.56-1.24,3.45,3.36,3.45,3.36" fill="#f2f2f2" stroke="#4a5b66" stroke-miterlimit="10"/>
+        <!-- hand-right - front view -->
+        <path class="muscle-outline" d="M17.37,273.98c4.83-7.46,19.97-21.28,19.97-21.28,0,0,6.81.63,8.78,1.32,2.26.79,8.12,4.61,8.12,4.61,0,0,1.17,7.06,1.1,9.43-.19,6.18-2.56,18.44-4.39,24.35-.4,1.29-.95,4.16-1.97,5.05-.51.44-1.97.82-2.63.66-.57-.14-1.19-1.67-1.76-1.54-1.15.28-.92,3.55-1.76,4.39-.42.42-1.61.95-2.19.88-.74-.09-1.67-1.81-2.41-1.76-.7.05-1.34,1.69-1.97,1.97-.45.2-1.58.09-1.97-.22-1.11-.86-.67-4.74-1.97-5.27-.62-.25-1.53,1.58-2.19,1.54-.89-.06-2.32-1.58-2.63-2.41-2.36-6.25,2.85-26.55,2.85-26.55l-6.14,5.27s-2.85,2.11-3.95,1.97c-.93-.11-3.36-1.63-2.85-2.41Z" fill="#f2f2f2" stroke="#4a5b66" stroke-miterlimit="10"/>
+        <!-- hand-left - front view -->
+        <path class="muscle-outline" d="M246.14,274.42c-4.83-7.46-19.97-21.28-19.97-21.28,0,0-6.81.63-8.78,1.32-2.26.79-8.12,4.61-8.12,4.61,0,0-1.17,7.06-1.1,9.43.19,6.18,2.56,18.44,4.39,24.35.4,1.29.95,4.16,1.97,5.05.51.44,1.97.82,2.63.66.57-.14,1.19-1.67,1.76-1.54,1.15.28.92,3.55,1.76,4.39.42.42,1.61.95,2.19.88.74-.09,1.67-1.81,2.41-1.76.7.05,1.34,1.69,1.97,1.97.45.2,1.58.09,1.97-.22,1.11-.86.67-4.74,1.97-5.27.62-.25,1.53,1.58,2.19,1.54.89-.06,2.32-1.58,2.63-2.41,2.36-6.25-2.85-26.55-2.85-26.55l6.14,5.27s2.85,2.11,3.95,1.97c.93-.11,3.36-1.63,2.85-2.41Z" fill="#f2f2f2" stroke="#4a5b66" stroke-miterlimit="10"/>
+        <!-- leg-right - front view -->
+        <path class="muscle-outline" d="M94.38,223.08s-5.56,16.45-6.36,22.16c-.41,2.93.14,8.89,0,11.85-.45,9.24-5.05,27.39-5.27,36.64-.37,15.64,7.9,62.09,7.9,62.09,0,0-8.22,31.22-8.34,41.91-.19,17.38,12.07,68.45,12.07,68.45,0,0-1.79,3.37-1.97,4.61-.23,1.53.66,6.14.66,6.14,0,0-6.16,11.3-9,14.48-1.12,1.25-5.27,4.17-5.27,4.17l-.22,3.95,1.76.44s8.07,3.62,10.97,3.95c1.37.16,5.49-.66,5.49-.66,0,0,3.54.42,4.61,0s3.29-3.07,3.29-3.07l2.19-4.39,3.07-.88s2.62-2.05,2.85-3.07c.48-2.13-2.63-8.34-2.63-8.34l.66-9.21,1.1-4.39-1.1-6.14s-.17-21.11.66-28.08c.46-3.85,3.29-15.14,3.29-15.14,0,0,6.8-9.87,7.46-21.5.35-6.23-5.97-22.06-5.92-28.3.04-5.13,4.45-13.77,5.7-18.43,3.67-13.61,7.02-55.95,7.02-55.95l.44-25.89s-6.31-25.59-10.97-32.91c-3-4.71-12.37-11.73-17.55-13.82-1.53-.62-6.58-.66-6.58-.66Z" fill="#f2f2f2" stroke="#4a5b66" stroke-miterlimit="10"/>
+        <!-- leg-left - front view -->
+        <path class="muscle-outline" d="M168.98,223.64s5.56,16.45,6.36,22.16c.41,2.93-.14,8.89,0,11.85.45,9.24,5.05,27.39,5.27,36.64.37,15.64-7.9,62.09-7.9,62.09,0,0,8.22,31.22,8.34,41.91.19,17.38-12.07,68.45-12.07,68.45,0,0,1.79,3.37,1.97,4.61.23,1.53-.66,6.14-.66,6.14,0,0,6.16,11.3,9,14.48,1.12,1.25,5.27,4.17,5.27,4.17l.22,3.95-1.76.44s-8.07,3.62-10.97,3.95c-1.37.16-5.49-.66-5.49-.66,0,0-3.54.42-4.61,0s-3.29-3.07-3.29-3.07l-2.19-4.39-3.07-.88s-2.62-2.05-2.85-3.07c-.48-2.13,2.63-8.34,2.63-8.34l-.66-9.21-1.1-4.39,1.1-6.14s.17-21.11-.66-28.08c-.46-3.85-3.29-15.14-3.29-15.14,0,0-6.8-9.87-7.46-21.5-.35-6.23,5.97-22.06,5.92-28.3-.04-5.13-4.45-13.77-5.7-18.43-3.67-13.61-7.02-55.95-7.02-55.95l-.44-25.89s6.31-25.59,10.97-32.91c3-4.71,12.37-11.73,17.55-13.82,1.53-.62,6.58-.66,6.58-.66Z" fill="#f2f2f2" stroke="#4a5b66" stroke-miterlimit="10"/>
+        <!-- outer-hip-right - front view -->
+        <path class="muscle-region" data-muscle="outer-hip-right" data-segment="ll" d="M93.49,223.64l2.68.14,5.54,4.12-4.25,13.39s.48,8.54,0,11.33c-1.72,9.9-10.17,28.44-12.36,38.25-1.05,4.69-2.45,19.06-2.45,19.06,0,0-1.2-14.2-.9-18.93.54-8.61,4.67-24.76,5.38-33.36.25-2.99-.37-9.49.03-12.62.65-5.24,5.67-20.35,5.67-20.35l.67-1.04Z" fill="#f2f2f2" stroke="#4a5b66" stroke-miterlimit="10"/>
+        <!-- outer-hip-left - front view -->
+        <path class="muscle-region" data-muscle="outer-hip-left" data-segment="rl" d="M168.98,223.64l-2.68.14-5.54,4.12,4.25,13.39s-.48,8.54,0,11.33c1.72,9.9,10.17,28.44,12.36,38.25,1.05,4.69,2.45,19.06,2.45,19.06,0,0,1.2-14.2.9-18.93-.54-8.61-4.67-24.76-5.38-33.36-.25-2.99.37-9.49-.03-12.62-.65-5.24-5.67-20.35-5.67-20.35l-.67-1.04Z" fill="#f2f2f2" stroke="#4a5b66" stroke-miterlimit="10"/>
+        <!-- front delts -->
+        <path class="muscle-region" data-muscle="front_delts" data-segment="la" d="M99.55,105.62c-3.29-.46-18.85-2.56-23.58-1.23-5.05,1.41-11.2,7.32-14.03,11.73-1.96,3.07-3.65,10.69-4.18,14.82-1.26,9.86,3.35,23.32,3.8,24.61.62-7.81,3.23-31.08,13.01-40.47,6.81-6.55,20-8.81,24.98-9.45Z" fill="#f2f2f2" stroke="#4a5b66" stroke-miterlimit="10"/>
+        <path class="muscle-region" data-muscle="front_delts" data-segment="la" d="M99.55,105.62c-4.98.64-18.17,2.9-24.98,9.45-9.77,9.4-12.39,32.66-13.01,40.47.02.07.04.11.04.11,0,0,1.88-5.08,6.99-12.73,3.07-4.6,8.96-10.99,10.93-13.48,2.18-2.75,6.22-10.57,10.43-15.23,4.88-5.4,10.23-8.51,10.23-8.51,0,0-.23-.03-.62-.09Z" fill="#f2f2f2" stroke="#4a5b66" stroke-miterlimit="10"/>
+        <path class="muscle-region" data-muscle="front_delts" data-segment="ra" d="M164.28,104.69c3.29-.46,18.85-2.56,23.58-1.23,5.05,1.41,11.2,7.32,14.03,11.73,1.96,3.07,3.65,10.69,4.18,14.82,1.26,9.86-3.35,23.32-3.8,24.61-.62-7.81-3.23-31.08-13.01-40.47-6.81-6.55-20-8.81-24.98-9.45Z" fill="#f2f2f2" stroke="#4a5b66" stroke-miterlimit="10"/>
+        <path class="muscle-region" data-muscle="front_delts" data-segment="ra" d="M164.28,104.69c4.98.64,18.17,2.9,24.98,9.45,9.77,9.4,12.39,32.66,13.01,40.47-.02.07-.04.11-.04.11,0,0-1.88-5.08-6.99-12.73-3.07-4.6-8.96-10.99-10.93-13.48-2.18-2.75-6.22-10.57-10.43-15.23-4.88-5.4-10.23-8.51-10.23-8.51,0,0,.23-.03.62-.09Z" fill="#f2f2f2" stroke="#4a5b66" stroke-miterlimit="10"/>
+        <!-- pecs -->
+        <path class="muscle-region" data-muscle="pecs" data-segment="trunk" d="M125.56,107.87c-11.82-3.27-24.69-1.99-24.96-1.87-6.89,2.99-11.67,9.69-11.67,9.69l-9.06,13.55-9.4,11.04c-.05.06,12.66-5.92,12.66-5.92,0,0,6.34,16.1,17.97,18.14,24.56,4.31,29.06-7.24,29.06-7.24,0,0-.68-28.57-.88-31.02-.12-1.52-2.82-6.13-3.71-6.38Z" fill="#f2f2f2" stroke="#4a5b66" stroke-miterlimit="10"/>
+        <path class="muscle-region" data-muscle="pecs" data-segment="trunk" d="M138.92,107.41c11.82-3.27,24.69-1.99,24.96-1.87,6.89,2.99,11.67,9.69,11.67,9.69l9.06,13.55,9.4,11.04c.05.06-13.08-6.11-13.08-6.11,0,0-3.51,14.87-13.4,17.43-24.56,6.36-32-2.94-33.36-5.38,0,0,.35-28.91.59-31.11.16-1.48,3.27-6.99,4.16-7.23Z" fill="#f2f2f2" stroke="#4a5b66" stroke-miterlimit="10"/>
+        <!-- biceps -->
+        <path class="muscle-region" data-muscle="biceps" data-segment="la" d="M59.17,203.43s-1.43-11.91-2.3-15.89c-.57-2.61-2.88-10.25-2.88-10.25,0,0,.32-15.29,1.04-19.46.63-3.68,3.68-11.97,3.68-11.97l2.88,9.21s2.61-5.29,3.68-7.02c1.26-2.04,5.64-8.06,5.64-8.06l10.94-4.72s2.88,20.03-1.15,34.66c-4.57,16.57-11.88,16.42-17.16,23.83-3.57,5.02-4.38,9.67-4.38,9.67Z" fill="#f2f2f2" stroke="#4a5b66" stroke-miterlimit="10"/>
+        <path class="muscle-region" data-muscle="biceps" data-segment="ra" d="M204.21,202.86s1.43-11.91,2.3-15.89c.57-2.61,2.88-10.25,2.88-10.25,0,0-.32-15.29-1.04-19.46-.63-3.68-3.68-11.97-3.68-11.97l-2.88,9.21s-2.61-5.29-3.68-7.02c-1.26-2.04-5.64-8.06-5.64-8.06l-10.94-4.72s-2.88,20.03,1.15,34.66c4.57,16.57,11.88,16.42,17.16,23.83,3.57,5.02,4.38,9.67,4.38,9.67Z" fill="#f2f2f2" stroke="#4a5b66" stroke-miterlimit="10"/>
+        <!-- forearm -->
+        <path class="muscle-region" data-muscle="forearm" data-segment="la" d="M43.74,199.98c1.57-6.03,9.79-22.91,9.79-22.91,0,0,2.68,7.63,3.34,10.48.84,3.63,2.65,15.43,2.65,15.43,0,0,2.91-8.09,4.72-10.48,2.19-2.88,11.28-10.59,11.28-10.59,0,0-.61,23.39-2.65,30.86-2.86,10.44-16.05,28.55-18.77,39.03-.38,1.48,0,6.1,0,6.1,0,0-3.29-2.06-4.49-2.53-2.76-1.1-11.51-2.88-11.51-2.88,0,0,2.31-39.73,5.64-52.51Z" fill="#f2f2f2" stroke="#4a5b66" stroke-miterlimit="10"/>
+        <path class="muscle-region" data-muscle="forearm" data-segment="ra" d="M219.79,200.55c-1.57-6.03-9.79-22.91-9.79-22.91,0,0-2.68,7.63-3.34,10.48-.84,3.63-2.65,15.43-2.65,15.43,0,0-2.91-8.09-4.72-10.48-2.19-2.88-11.28-10.59-11.28-10.59,0,0,.61,23.39,2.65,30.86,2.86,10.44,16.05,28.55,18.77,39.03.38,1.48,0,6.1,0,6.1,0,0,3.29-2.06,4.49-2.53,2.76-1.1,11.51-2.88,11.51-2.88,0,0-2.31-39.73-5.64-52.51Z" fill="#f2f2f2" stroke="#4a5b66" stroke-miterlimit="10"/>
+        <!-- abs -->
+        <path class="muscle-region" data-muscle="abs" data-segment="trunk" d="M131.43,187.21s-1.23,1.28-1.71,1.62c-.4.29-1.75.94-1.75.94l-18.03.07s-1.67-1.4-1.73-2.07c-.25-2.74-.46-8.34-.12-11.05.07-.55,1.04-1.96,1.04-1.96,0,0-1.24-1.41-1.64-2.51-.73-2.04-.54-8.03,0-10.13.61-2.37,3.37-8.44,3.37-8.44,0,0,13.52-6.32,17.85-4.72.95.35,2.3,3.34,2.3,3.34,0,0,1.67-3.8,2.88-4.15,1.12-.32,17.96,5.18,17.96,5.18,0,0,3.3,6.3,3.89,9.12.35,1.66.3,7.22.21,9.19-.05,1.07-2.95,3.11-2.95,3.11,0,0,1.09,1.04,1.27,1.5.49,1.29.19,10.65.02,12.36-.07.66-1.98,1.45-1.98,1.45l-17.13-.21s-1.45-.54-1.87-.82c-.55-.37-1.89-1.83-1.89-1.83Z" fill="#f2f2f2" stroke="#4a5b66" stroke-miterlimit="10"/>
+        <path class="muscle-region" data-muscle="abs" data-segment="trunk" d="M111.6,210.33c-.75.66-.56,2.98-.56,3.97.02,3.43.47,10.33,1.27,13.67,1.76,7.38,10.33,28.53,10.33,28.53,0,0,.43,7.3,1.59,9.38.99,1.77,4.89,4.26,6.91,4.21s5.8-2.74,6.76-4.53c1.06-1.99,1.51-8.9,1.51-8.9,0,0,9.02-21.8,10.97-29.4.86-3.35,1.5-10.3,1.35-13.75-.03-.77.08-2.59-.56-3.02-.35-.24,1.99-.24,1.99-1.67,0-.26.56-11.11.32-16.29-.08-1.69-1.16-2.42-1.16-2.46l-18.07-.17s-1.94,1.24-2.54,1.27c-.75.04-2.54-1.59-2.54-1.59l-19.31.56s-.57-.16-.79,2.15c-.33,3.36,0,12.04.87,16.05.38,1.78,2,1.69,1.67,1.99Z" fill="#f2f2f2" stroke="#4a5b66" stroke-miterlimit="10"/>
+        <!-- hip flexors -->
+        <path class="muscle-region" data-muscle="hip_flexors" data-segment="trunk" d="M167.81,188.88s-13.61,15.28-16.05,21.54c-1.59,4.06-1.04,13.04-1.83,17.33-1.39,7.54-8.42,21.44-10.41,28.85-.58,2.17-1.11,8.9-1.11,8.9,0,0,17.29-20.26,20.03-28.53.54-1.64.14-5.31.95-6.83,1.22-2.27,7.71-6.83,7.71-6.83,0,0,1.12-3.48,1.27-4.69.91-7.38-.56-29.72-.56-29.72Z" fill="#f2f2f2" stroke="#4a5b66" stroke-miterlimit="10"/>
+        <path class="muscle-region" data-muscle="hip_flexors" data-segment="trunk" d="M94.04,188.08s13.61,15.28,16.05,21.54c1.59,4.06,1.04,13.04,1.83,17.33,1.39,7.54,8.42,21.44,10.41,28.85.58,2.17,1.11,8.9,1.11,8.9,0,0-17.29-20.26-20.03-28.53-.54-1.64-.14-5.31-.95-6.83-1.22-2.27-7.71-6.83-7.71-6.83,0,0-1.12-3.48-1.27-4.69-.91-7.38.56-29.72.56-29.72Z" fill="#f2f2f2" stroke="#4a5b66" stroke-miterlimit="10"/>
+        <!-- obliques -->
+        <path class="muscle-region" data-muscle="oblique" data-segment="trunk" d="M170.73,150.01c2.7-1.57,8.19-9.46,8.19-9.46,0,0,1.67,18.19.4,24.08-1.37,6.36-11.13,23.52-11.13,23.52l-14.86,18.91s.79-11.21.64-15.26c-.02-.46-.95-1.59-.95-1.59,0,0,1.11-1.12,1.29-1.6.99-2.7.25-9.29.14-11.51-.05-.92-1.42-2.35-1.42-2.35,0,0,2.41-2.11,2.62-2.97.14-.6.08-2.3.08-2.3,0,0,.87-6.6-2.62-13.27-.38-.72,1.35-2.94,1.35-2.94,0,0,12.7-1.17,16.29-3.26Z" fill="#f2f2f2" stroke="#4a5b66" stroke-miterlimit="10"/>
+        <path class="muscle-region" data-muscle="oblique" data-segment="trunk" d="M96.18,150.81c-2.7-1.57-12.24-13.35-12.24-13.35,0,0-1.75,20.9-.48,26.78,1.37,6.36,11.13,23.52,11.13,23.52l14.86,18.91s-.79-11.21-.64-15.26c.02-.46.95-1.59.95-1.59,0,0-1.11-1.12-1.29-1.6-.99-2.7-.25-9.29-.14-11.51.05-.92,1.42-2.35,1.42-2.35,0,0-2.41-2.11-2.62-2.97-.14-.6-.08-2.3-.08-2.3,0,0-.87-6.6,2.62-13.27.38-.72-1.35-2.94-1.35-2.94,0,0-8.57.02-12.16-2.07Z" fill="#f2f2f2" stroke="#4a5b66" stroke-miterlimit="10"/>
+        <!-- quads -->
+        <path class="muscle-region" data-muscle="quads" data-segment="ll" d="M95.54,344.76s-11.77-10.68-12.93-38.53c-.84-20.38,12.5-41.38,14.3-55.88.29-2.34,0-9.79,0-9.79l3.68-13.14s2.24,1.61,2.59,2.42c.65,1.52-.02,6.61-.02,6.61l10.71,37.65s8.54,37.4,8.57,50.11c.01,5.86-3.85,23.13-3.85,23.13,0,0-4.38,4.76-8.14,1.71-3.94-3.2-5.37-7.48-8.18-7.97-1.89-.33-6.73,3.67-6.73,3.67Z" fill="#f2f2f2" stroke="#4a5b66" stroke-miterlimit="10"/>
+        <path class="muscle-region" data-muscle="quads" data-segment="rl" d="M166.4,345.37s11.77-10.68,12.93-38.53c.84-20.38-12.5-41.38-14.3-55.88-.29-2.34,0-9.79,0-9.79l-3.68-13.14s-2.24,1.61-2.59,2.42c-.65,1.52.02,6.61.02,6.61l-10.71,37.65s-8.54,37.4-8.57,50.11c-.01,5.86,3.85,23.13,3.85,23.13,0,0,4.38,4.76,8.14,1.71,3.94-3.2,5.37-7.48,8.18-7.97,1.89-.33,6.73,3.67,6.73,3.67Z" fill="#f2f2f2" stroke="#4a5b66" stroke-miterlimit="10"/>
+        <!-- adductors -->
+        <path class="muscle-region" data-muscle="adductors" data-segment="ll" d="M103.97,239.48l18.82,84.31s3.99-1.8,6.43-31.98c.36-4.45-.15-22.19-.15-22.19,0,0-4.86-1.74-6.43-4.59-8.55-15.57-18.79-25.88-18.67-25.55Z" fill="#f2f2f2" stroke="#4a5b66" stroke-miterlimit="10"/>
+        <path class="muscle-region" data-muscle="adductors" data-segment="rl" d="M157.67,239.48l-18.82,84.31s-3.99-1.8-6.43-31.98c-.36-4.45.15-22.19.15-22.19,0,0,4.86-1.74,6.43-4.59,8.55-15.57,18.79-25.88,18.67-25.55Z" fill="#f2f2f2" stroke="#4a5b66" stroke-miterlimit="10"/>
+        <!-- calves -->
+        <path class="muscle-region" data-muscle="calves" data-segment="rl" d="M149.72,371.1s-7.52,19.43-7.63,26.27c-.29,18.64,7.93,24.07,7.93,24.07,0,0,4.67-9.67,5.14-12.92,2.64-18.35-5.43-37.43-5.43-37.43Z" fill="#f2f2f2" stroke="#4a5b66" stroke-miterlimit="10"/>
+        <path class="muscle-region" data-muscle="calves" data-segment="ll" d="M113.7,370.81s7.52,19.43,7.63,26.27c.29,18.64-7.93,24.07-7.93,24.07,0,0-4.67-9.67-5.14-12.92-2.64-18.35,5.43-37.43,5.43-37.43Z" fill="#f2f2f2" stroke="#4a5b66" stroke-miterlimit="10"/>
+      </svg>
+      <p class="smart-scale-muscle-map-status" id="segment-muscle-map-status">Add segment muscle % values (LL, RL, LA, RA, TR) to color this map using your latest scan.</p>
+    </div>
     <p class="helper">Reference zone colors use VeSync-style label guidance. Top labels vary by metric (for example, Above Standard or Excellent).</p>
     <p class="helper">Cutoffs are working estimates based on your available profile and can be updated whenever you share a newly observed threshold. Current anchors: Skeletal Muscle 71.0 lbs and Muscle Mass 47.7% map to Excellent.</p>
     <div class="smart-scale-grid">
@@ -1194,6 +1318,17 @@
   const JOURNEY_START_WEIGHT = 224;
   const JOURNEY_TARGET_WEIGHT = 160;
   const HEIGHT_INCHES = 68.5;
+  const SEGMENT_MUSCLE_PERCENT_BANDS = {
+    upper: { low: 80, high: 115 },
+    lower: { low: 90, high: 110 },
+    trunk: { low: 90, high: 110 }
+  };
+  const SEGMENT_MUSCLE_MAP_COLORS = {
+    missing: { fill: '#edf2ef', stroke: '#a9c8b4' },
+    low: { fill: '#b5e3d6', stroke: '#6aaea0' },
+    standard: { fill: '#72cbb7', stroke: '#469d89' },
+    excellent: { fill: '#e46342', stroke: '#bf4a2d' }
+  };
   const SKELETAL_MUSCLE_EXCELLENT_FLOOR = 71.0;
   const MUSCLE_MASS_PCT_EXCELLENT_FLOOR = 47.7;
   const WAIST_MILESTONE_BANDS = [
@@ -1334,6 +1469,11 @@
   const segmentLeftArmMuscleInput = document.getElementById('w-seg-la-muscle');
   const segmentRightArmMuscleInput = document.getElementById('w-seg-ra-muscle');
   const segmentTrunkMuscleInput = document.getElementById('w-seg-trunk-muscle');
+  const segmentLeftLegMusclePctInput = document.getElementById('w-seg-ll-muscle-pct');
+  const segmentRightLegMusclePctInput = document.getElementById('w-seg-rl-muscle-pct');
+  const segmentLeftArmMusclePctInput = document.getElementById('w-seg-la-muscle-pct');
+  const segmentRightArmMusclePctInput = document.getElementById('w-seg-ra-muscle-pct');
+  const segmentTrunkMusclePctInput = document.getElementById('w-seg-trunk-muscle-pct');
   const segmentLeftLegFatInput = document.getElementById('w-seg-ll-fat');
   const segmentRightLegFatInput = document.getElementById('w-seg-rl-fat');
   const segmentLeftArmFatInput = document.getElementById('w-seg-la-fat');
@@ -1408,6 +1548,7 @@
   const bmiPrevBtn = document.getElementById('bmi-prev-btn');
   const bmiNextBtn = document.getElementById('bmi-next-btn');
   const bmiImageFrame = document.getElementById('bmi-image-frame');
+  const segmentMuscleMapStatus = document.getElementById('segment-muscle-map-status');
   const smartScaleCharts = {
     bmi: null,
     muscleMass: null,
@@ -1947,6 +2088,11 @@
     segmentLeftArmMuscleInput.value = record.segmentLeftArmMuscleLbs === '' ? '' : formatMaybeNumber(record.segmentLeftArmMuscleLbs, 1);
     segmentRightArmMuscleInput.value = record.segmentRightArmMuscleLbs === '' ? '' : formatMaybeNumber(record.segmentRightArmMuscleLbs, 1);
     segmentTrunkMuscleInput.value = record.segmentTrunkMuscleLbs === '' ? '' : formatMaybeNumber(record.segmentTrunkMuscleLbs, 1);
+    segmentLeftLegMusclePctInput.value = record.segmentLeftLegMusclePct === '' ? '' : formatMaybeNumber(record.segmentLeftLegMusclePct, 1);
+    segmentRightLegMusclePctInput.value = record.segmentRightLegMusclePct === '' ? '' : formatMaybeNumber(record.segmentRightLegMusclePct, 1);
+    segmentLeftArmMusclePctInput.value = record.segmentLeftArmMusclePct === '' ? '' : formatMaybeNumber(record.segmentLeftArmMusclePct, 1);
+    segmentRightArmMusclePctInput.value = record.segmentRightArmMusclePct === '' ? '' : formatMaybeNumber(record.segmentRightArmMusclePct, 1);
+    segmentTrunkMusclePctInput.value = record.segmentTrunkMusclePct === '' ? '' : formatMaybeNumber(record.segmentTrunkMusclePct, 1);
     segmentLeftLegFatInput.value = record.segmentLeftLegFatLbs === '' ? '' : formatMaybeNumber(record.segmentLeftLegFatLbs, 1);
     segmentRightLegFatInput.value = record.segmentRightLegFatLbs === '' ? '' : formatMaybeNumber(record.segmentRightLegFatLbs, 1);
     segmentLeftArmFatInput.value = record.segmentLeftArmFatLbs === '' ? '' : formatMaybeNumber(record.segmentLeftArmFatLbs, 1);
@@ -2816,6 +2962,26 @@
       const segmentTrunkMuscleNum = segmentTrunkMuscleRaw === '' || segmentTrunkMuscleRaw === null || segmentTrunkMuscleRaw === undefined
         ? ''
         : Number(segmentTrunkMuscleRaw);
+      const segmentLeftLegMusclePctRaw = item.segmentLeftLegMusclePct;
+      const segmentLeftLegMusclePctNum = segmentLeftLegMusclePctRaw === '' || segmentLeftLegMusclePctRaw === null || segmentLeftLegMusclePctRaw === undefined
+        ? ''
+        : Number(segmentLeftLegMusclePctRaw);
+      const segmentRightLegMusclePctRaw = item.segmentRightLegMusclePct;
+      const segmentRightLegMusclePctNum = segmentRightLegMusclePctRaw === '' || segmentRightLegMusclePctRaw === null || segmentRightLegMusclePctRaw === undefined
+        ? ''
+        : Number(segmentRightLegMusclePctRaw);
+      const segmentLeftArmMusclePctRaw = item.segmentLeftArmMusclePct;
+      const segmentLeftArmMusclePctNum = segmentLeftArmMusclePctRaw === '' || segmentLeftArmMusclePctRaw === null || segmentLeftArmMusclePctRaw === undefined
+        ? ''
+        : Number(segmentLeftArmMusclePctRaw);
+      const segmentRightArmMusclePctRaw = item.segmentRightArmMusclePct;
+      const segmentRightArmMusclePctNum = segmentRightArmMusclePctRaw === '' || segmentRightArmMusclePctRaw === null || segmentRightArmMusclePctRaw === undefined
+        ? ''
+        : Number(segmentRightArmMusclePctRaw);
+      const segmentTrunkMusclePctRaw = item.segmentTrunkMusclePct;
+      const segmentTrunkMusclePctNum = segmentTrunkMusclePctRaw === '' || segmentTrunkMusclePctRaw === null || segmentTrunkMusclePctRaw === undefined
+        ? ''
+        : Number(segmentTrunkMusclePctRaw);
       const segmentLeftLegFatRaw = item.segmentLeftLegFatLbs;
       const segmentLeftLegFatNum = segmentLeftLegFatRaw === '' || segmentLeftLegFatRaw === null || segmentLeftLegFatRaw === undefined
         ? ''
@@ -2906,6 +3072,21 @@
       if (segmentTrunkMuscleNum !== '' && (Number.isNaN(segmentTrunkMuscleNum) || segmentTrunkMuscleNum <= 0)) {
         continue;
       }
+      if (segmentLeftLegMusclePctNum !== '' && (Number.isNaN(segmentLeftLegMusclePctNum) || segmentLeftLegMusclePctNum < 0 || segmentLeftLegMusclePctNum > 200)) {
+        continue;
+      }
+      if (segmentRightLegMusclePctNum !== '' && (Number.isNaN(segmentRightLegMusclePctNum) || segmentRightLegMusclePctNum < 0 || segmentRightLegMusclePctNum > 200)) {
+        continue;
+      }
+      if (segmentLeftArmMusclePctNum !== '' && (Number.isNaN(segmentLeftArmMusclePctNum) || segmentLeftArmMusclePctNum < 0 || segmentLeftArmMusclePctNum > 200)) {
+        continue;
+      }
+      if (segmentRightArmMusclePctNum !== '' && (Number.isNaN(segmentRightArmMusclePctNum) || segmentRightArmMusclePctNum < 0 || segmentRightArmMusclePctNum > 200)) {
+        continue;
+      }
+      if (segmentTrunkMusclePctNum !== '' && (Number.isNaN(segmentTrunkMusclePctNum) || segmentTrunkMusclePctNum < 0 || segmentTrunkMusclePctNum > 200)) {
+        continue;
+      }
       if (segmentLeftLegFatNum !== '' && (Number.isNaN(segmentLeftLegFatNum) || segmentLeftLegFatNum <= 0)) {
         continue;
       }
@@ -2946,6 +3127,11 @@
         segmentLeftArmMuscleLbs: segmentLeftArmMuscleNum,
         segmentRightArmMuscleLbs: segmentRightArmMuscleNum,
         segmentTrunkMuscleLbs: segmentTrunkMuscleNum,
+        segmentLeftLegMusclePct: segmentLeftLegMusclePctNum,
+        segmentRightLegMusclePct: segmentRightLegMusclePctNum,
+        segmentLeftArmMusclePct: segmentLeftArmMusclePctNum,
+        segmentRightArmMusclePct: segmentRightArmMusclePctNum,
+        segmentTrunkMusclePct: segmentTrunkMusclePctNum,
         segmentLeftLegFatLbs: segmentLeftLegFatNum,
         segmentRightLegFatLbs: segmentRightLegFatNum,
         segmentLeftArmFatLbs: segmentLeftArmFatNum,
@@ -4182,6 +4368,82 @@
     );
   }
 
+  function getSegmentMusclePercentStatus(value, rangeKey) {
+    const bands = SEGMENT_MUSCLE_PERCENT_BANDS[rangeKey];
+    if (!bands || !Number.isFinite(value)) {
+      return { key: 'missing', label: 'No data', color: SEGMENT_MUSCLE_MAP_COLORS.missing };
+    }
+
+    if (value > bands.high) {
+      return { key: 'excellent', label: 'Excellent', color: SEGMENT_MUSCLE_MAP_COLORS.excellent };
+    }
+
+    if (value >= bands.low) {
+      return { key: 'standard', label: 'Standard', color: SEGMENT_MUSCLE_MAP_COLORS.standard };
+    }
+
+    return { key: 'low', label: 'Below Standard', color: SEGMENT_MUSCLE_MAP_COLORS.low };
+  }
+
+  function applySegmentMuscleMapColor(segmentKey, status) {
+    const color = status?.color || SEGMENT_MUSCLE_MAP_COLORS.missing;
+    const selector = '.muscle-svg .muscle-region[data-segment="' + segmentKey + '"]';
+    document.querySelectorAll(selector).forEach(region => {
+      region.style.fill = color.fill;
+      region.style.stroke = color.stroke;
+    });
+  }
+
+  function renderSegmentMuscleMap() {
+    const latest = getLatestEntryRecord();
+    const baseStatus = { key: 'missing', label: 'No data', color: SEGMENT_MUSCLE_MAP_COLORS.missing };
+
+    applySegmentMuscleMapColor('ll', baseStatus);
+    applySegmentMuscleMapColor('rl', baseStatus);
+    applySegmentMuscleMapColor('la', baseStatus);
+    applySegmentMuscleMapColor('ra', baseStatus);
+    applySegmentMuscleMapColor('trunk', baseStatus);
+
+    if (!latest) {
+      if (segmentMuscleMapStatus) {
+        segmentMuscleMapStatus.textContent = 'Add entries with segment muscle % values to color this map from your latest scan.';
+      }
+      return;
+    }
+
+    const llPct = Number(latest.segmentLeftLegMusclePct);
+    const rlPct = Number(latest.segmentRightLegMusclePct);
+    const laPct = Number(latest.segmentLeftArmMusclePct);
+    const raPct = Number(latest.segmentRightArmMusclePct);
+    const trPct = Number(latest.segmentTrunkMusclePct);
+
+    const llStatus = getSegmentMusclePercentStatus(llPct, 'lower');
+    const rlStatus = getSegmentMusclePercentStatus(rlPct, 'lower');
+    const laStatus = getSegmentMusclePercentStatus(laPct, 'upper');
+    const raStatus = getSegmentMusclePercentStatus(raPct, 'upper');
+    const trStatus = getSegmentMusclePercentStatus(trPct, 'trunk');
+
+    applySegmentMuscleMapColor('ll', llStatus);
+    applySegmentMuscleMapColor('rl', rlStatus);
+    applySegmentMuscleMapColor('la', laStatus);
+    applySegmentMuscleMapColor('ra', raStatus);
+    applySegmentMuscleMapColor('trunk', trStatus);
+
+    if (segmentMuscleMapStatus) {
+      const segmentText = [
+        Number.isFinite(llPct) ? 'LL ' + llPct.toFixed(1) + '% (' + llStatus.label + ')' : 'LL n/a',
+        Number.isFinite(rlPct) ? 'RL ' + rlPct.toFixed(1) + '% (' + rlStatus.label + ')' : 'RL n/a',
+        Number.isFinite(laPct) ? 'LA ' + laPct.toFixed(1) + '% (' + laStatus.label + ')' : 'LA n/a',
+        Number.isFinite(raPct) ? 'RA ' + raPct.toFixed(1) + '% (' + raStatus.label + ')' : 'RA n/a',
+        Number.isFinite(trPct) ? 'TR ' + trPct.toFixed(1) + '% (' + trStatus.label + ')' : 'TR n/a'
+      ].join(' | ');
+
+      segmentMuscleMapStatus.textContent =
+        'Latest segment muscle % (' + latest.date + '): ' + segmentText +
+        '. Thresholds used: upper limbs 80-115 Standard, lower limbs 90-110 Standard, trunk 90-110 Standard.';
+    }
+  }
+
   function getStableBands(contextLabel, primaryBands, fallbackBands = []) {
     const sanitize = (bands) => {
       if (!Array.isArray(bands)) {
@@ -4260,6 +4522,7 @@
     runRenderStep(failures, 'Upper arm chart', renderUpperArmChart);
     runRenderStep(failures, 'Smart scale charts', renderSmartScaleCharts);
     runRenderStep(failures, 'Segment balance panel', renderSegmentBalancePanel);
+    runRenderStep(failures, 'Segment muscle map', renderSegmentMuscleMap);
     runRenderStep(failures, 'Weight/BMI context', renderWeightBmiContext);
 
     if (failures.length) {
@@ -4936,11 +5199,21 @@
 
     for (const item of entries) {
       const segmentMuscleSummary = [
-        item.segmentLeftLegMuscleLbs === '' || item.segmentLeftLegMuscleLbs === null || item.segmentLeftLegMuscleLbs === undefined ? '' : 'LL ' + formatMaybeNumber(item.segmentLeftLegMuscleLbs, 1),
-        item.segmentRightLegMuscleLbs === '' || item.segmentRightLegMuscleLbs === null || item.segmentRightLegMuscleLbs === undefined ? '' : 'RL ' + formatMaybeNumber(item.segmentRightLegMuscleLbs, 1),
-        item.segmentLeftArmMuscleLbs === '' || item.segmentLeftArmMuscleLbs === null || item.segmentLeftArmMuscleLbs === undefined ? '' : 'LA ' + formatMaybeNumber(item.segmentLeftArmMuscleLbs, 1),
-        item.segmentRightArmMuscleLbs === '' || item.segmentRightArmMuscleLbs === null || item.segmentRightArmMuscleLbs === undefined ? '' : 'RA ' + formatMaybeNumber(item.segmentRightArmMuscleLbs, 1),
-        item.segmentTrunkMuscleLbs === '' || item.segmentTrunkMuscleLbs === null || item.segmentTrunkMuscleLbs === undefined ? '' : 'TR ' + formatMaybeNumber(item.segmentTrunkMuscleLbs, 1)
+        item.segmentLeftLegMuscleLbs === '' || item.segmentLeftLegMuscleLbs === null || item.segmentLeftLegMuscleLbs === undefined
+          ? ''
+          : 'LL ' + formatMaybeNumber(item.segmentLeftLegMuscleLbs, 1) + ' lb' + (item.segmentLeftLegMusclePct === '' || item.segmentLeftLegMusclePct === null || item.segmentLeftLegMusclePct === undefined ? '' : ' (' + formatMaybeNumber(item.segmentLeftLegMusclePct, 1) + '%)'),
+        item.segmentRightLegMuscleLbs === '' || item.segmentRightLegMuscleLbs === null || item.segmentRightLegMuscleLbs === undefined
+          ? ''
+          : 'RL ' + formatMaybeNumber(item.segmentRightLegMuscleLbs, 1) + ' lb' + (item.segmentRightLegMusclePct === '' || item.segmentRightLegMusclePct === null || item.segmentRightLegMusclePct === undefined ? '' : ' (' + formatMaybeNumber(item.segmentRightLegMusclePct, 1) + '%)'),
+        item.segmentLeftArmMuscleLbs === '' || item.segmentLeftArmMuscleLbs === null || item.segmentLeftArmMuscleLbs === undefined
+          ? ''
+          : 'LA ' + formatMaybeNumber(item.segmentLeftArmMuscleLbs, 1) + ' lb' + (item.segmentLeftArmMusclePct === '' || item.segmentLeftArmMusclePct === null || item.segmentLeftArmMusclePct === undefined ? '' : ' (' + formatMaybeNumber(item.segmentLeftArmMusclePct, 1) + '%)'),
+        item.segmentRightArmMuscleLbs === '' || item.segmentRightArmMuscleLbs === null || item.segmentRightArmMuscleLbs === undefined
+          ? ''
+          : 'RA ' + formatMaybeNumber(item.segmentRightArmMuscleLbs, 1) + ' lb' + (item.segmentRightArmMusclePct === '' || item.segmentRightArmMusclePct === null || item.segmentRightArmMusclePct === undefined ? '' : ' (' + formatMaybeNumber(item.segmentRightArmMusclePct, 1) + '%)'),
+        item.segmentTrunkMuscleLbs === '' || item.segmentTrunkMuscleLbs === null || item.segmentTrunkMuscleLbs === undefined
+          ? ''
+          : 'TR ' + formatMaybeNumber(item.segmentTrunkMuscleLbs, 1) + ' lb' + (item.segmentTrunkMusclePct === '' || item.segmentTrunkMusclePct === null || item.segmentTrunkMusclePct === undefined ? '' : ' (' + formatMaybeNumber(item.segmentTrunkMusclePct, 1) + '%)')
       ].filter(Boolean).join(' | ');
 
       const segmentFatSummary = [
@@ -5029,6 +5302,11 @@
     segmentLeftArmMuscleInput.value = '';
     segmentRightArmMuscleInput.value = '';
     segmentTrunkMuscleInput.value = '';
+    segmentLeftLegMusclePctInput.value = '';
+    segmentRightLegMusclePctInput.value = '';
+    segmentLeftArmMusclePctInput.value = '';
+    segmentRightArmMusclePctInput.value = '';
+    segmentTrunkMusclePctInput.value = '';
     segmentLeftLegFatInput.value = '';
     segmentRightLegFatInput.value = '';
     segmentLeftArmFatInput.value = '';
@@ -5062,6 +5340,11 @@
     const segmentLeftArmMuscle = segmentLeftArmMuscleInput.value.trim();
     const segmentRightArmMuscle = segmentRightArmMuscleInput.value.trim();
     const segmentTrunkMuscle = segmentTrunkMuscleInput.value.trim();
+    const segmentLeftLegMusclePct = segmentLeftLegMusclePctInput.value.trim();
+    const segmentRightLegMusclePct = segmentRightLegMusclePctInput.value.trim();
+    const segmentLeftArmMusclePct = segmentLeftArmMusclePctInput.value.trim();
+    const segmentRightArmMusclePct = segmentRightArmMusclePctInput.value.trim();
+    const segmentTrunkMusclePct = segmentTrunkMusclePctInput.value.trim();
     const segmentLeftLegFat = segmentLeftLegFatInput.value.trim();
     const segmentRightLegFat = segmentRightLegFatInput.value.trim();
     const segmentLeftArmFat = segmentLeftArmFatInput.value.trim();
@@ -5295,6 +5578,56 @@
       segmentTrunkMuscleNum = n;
     }
 
+    let segmentLeftLegMusclePctNum = '';
+    if (segmentLeftLegMusclePct) {
+      const n = Number(segmentLeftLegMusclePct);
+      if (Number.isNaN(n) || n < 0 || n > 200) {
+        showToast('Left leg muscle % must be between 0 and 200.');
+        return;
+      }
+      segmentLeftLegMusclePctNum = n;
+    }
+
+    let segmentRightLegMusclePctNum = '';
+    if (segmentRightLegMusclePct) {
+      const n = Number(segmentRightLegMusclePct);
+      if (Number.isNaN(n) || n < 0 || n > 200) {
+        showToast('Right leg muscle % must be between 0 and 200.');
+        return;
+      }
+      segmentRightLegMusclePctNum = n;
+    }
+
+    let segmentLeftArmMusclePctNum = '';
+    if (segmentLeftArmMusclePct) {
+      const n = Number(segmentLeftArmMusclePct);
+      if (Number.isNaN(n) || n < 0 || n > 200) {
+        showToast('Left arm muscle % must be between 0 and 200.');
+        return;
+      }
+      segmentLeftArmMusclePctNum = n;
+    }
+
+    let segmentRightArmMusclePctNum = '';
+    if (segmentRightArmMusclePct) {
+      const n = Number(segmentRightArmMusclePct);
+      if (Number.isNaN(n) || n < 0 || n > 200) {
+        showToast('Right arm muscle % must be between 0 and 200.');
+        return;
+      }
+      segmentRightArmMusclePctNum = n;
+    }
+
+    let segmentTrunkMusclePctNum = '';
+    if (segmentTrunkMusclePct) {
+      const n = Number(segmentTrunkMusclePct);
+      if (Number.isNaN(n) || n < 0 || n > 200) {
+        showToast('Trunk muscle % must be between 0 and 200.');
+        return;
+      }
+      segmentTrunkMusclePctNum = n;
+    }
+
     let segmentLeftLegFatNum = '';
     if (segmentLeftLegFat) {
       const n = Number(segmentLeftLegFat);
@@ -5370,6 +5703,11 @@
       segmentLeftArmMuscleLbs: segmentLeftArmMuscleNum,
       segmentRightArmMuscleLbs: segmentRightArmMuscleNum,
       segmentTrunkMuscleLbs: segmentTrunkMuscleNum,
+      segmentLeftLegMusclePct: segmentLeftLegMusclePctNum,
+      segmentRightLegMusclePct: segmentRightLegMusclePctNum,
+      segmentLeftArmMusclePct: segmentLeftArmMusclePctNum,
+      segmentRightArmMusclePct: segmentRightArmMusclePctNum,
+      segmentTrunkMusclePct: segmentTrunkMusclePctNum,
       segmentLeftLegFatLbs: segmentLeftLegFatNum,
       segmentRightLegFatLbs: segmentRightLegFatNum,
       segmentLeftArmFatLbs: segmentLeftArmFatNum,
@@ -5529,6 +5867,26 @@
       const segmentTrunkMuscleNum = segmentTrunkMuscleRaw === '' || segmentTrunkMuscleRaw === null || segmentTrunkMuscleRaw === undefined
         ? ''
         : Number(segmentTrunkMuscleRaw);
+      const segmentLeftLegMusclePctRaw = item.segmentLeftLegMusclePct;
+      const segmentLeftLegMusclePctNum = segmentLeftLegMusclePctRaw === '' || segmentLeftLegMusclePctRaw === null || segmentLeftLegMusclePctRaw === undefined
+        ? ''
+        : Number(segmentLeftLegMusclePctRaw);
+      const segmentRightLegMusclePctRaw = item.segmentRightLegMusclePct;
+      const segmentRightLegMusclePctNum = segmentRightLegMusclePctRaw === '' || segmentRightLegMusclePctRaw === null || segmentRightLegMusclePctRaw === undefined
+        ? ''
+        : Number(segmentRightLegMusclePctRaw);
+      const segmentLeftArmMusclePctRaw = item.segmentLeftArmMusclePct;
+      const segmentLeftArmMusclePctNum = segmentLeftArmMusclePctRaw === '' || segmentLeftArmMusclePctRaw === null || segmentLeftArmMusclePctRaw === undefined
+        ? ''
+        : Number(segmentLeftArmMusclePctRaw);
+      const segmentRightArmMusclePctRaw = item.segmentRightArmMusclePct;
+      const segmentRightArmMusclePctNum = segmentRightArmMusclePctRaw === '' || segmentRightArmMusclePctRaw === null || segmentRightArmMusclePctRaw === undefined
+        ? ''
+        : Number(segmentRightArmMusclePctRaw);
+      const segmentTrunkMusclePctRaw = item.segmentTrunkMusclePct;
+      const segmentTrunkMusclePctNum = segmentTrunkMusclePctRaw === '' || segmentTrunkMusclePctRaw === null || segmentTrunkMusclePctRaw === undefined
+        ? ''
+        : Number(segmentTrunkMusclePctRaw);
       const segmentLeftLegFatRaw = item.segmentLeftLegFatLbs;
       const segmentLeftLegFatNum = segmentLeftLegFatRaw === '' || segmentLeftLegFatRaw === null || segmentLeftLegFatRaw === undefined
         ? ''
@@ -5619,6 +5977,21 @@
       if (segmentTrunkMuscleNum !== '' && (Number.isNaN(segmentTrunkMuscleNum) || segmentTrunkMuscleNum <= 0)) {
         continue;
       }
+      if (segmentLeftLegMusclePctNum !== '' && (Number.isNaN(segmentLeftLegMusclePctNum) || segmentLeftLegMusclePctNum < 0 || segmentLeftLegMusclePctNum > 200)) {
+        continue;
+      }
+      if (segmentRightLegMusclePctNum !== '' && (Number.isNaN(segmentRightLegMusclePctNum) || segmentRightLegMusclePctNum < 0 || segmentRightLegMusclePctNum > 200)) {
+        continue;
+      }
+      if (segmentLeftArmMusclePctNum !== '' && (Number.isNaN(segmentLeftArmMusclePctNum) || segmentLeftArmMusclePctNum < 0 || segmentLeftArmMusclePctNum > 200)) {
+        continue;
+      }
+      if (segmentRightArmMusclePctNum !== '' && (Number.isNaN(segmentRightArmMusclePctNum) || segmentRightArmMusclePctNum < 0 || segmentRightArmMusclePctNum > 200)) {
+        continue;
+      }
+      if (segmentTrunkMusclePctNum !== '' && (Number.isNaN(segmentTrunkMusclePctNum) || segmentTrunkMusclePctNum < 0 || segmentTrunkMusclePctNum > 200)) {
+        continue;
+      }
       if (segmentLeftLegFatNum !== '' && (Number.isNaN(segmentLeftLegFatNum) || segmentLeftLegFatNum <= 0)) {
         continue;
       }
@@ -5659,6 +6032,11 @@
         segmentLeftArmMuscleLbs: segmentLeftArmMuscleNum,
         segmentRightArmMuscleLbs: segmentRightArmMuscleNum,
         segmentTrunkMuscleLbs: segmentTrunkMuscleNum,
+        segmentLeftLegMusclePct: segmentLeftLegMusclePctNum,
+        segmentRightLegMusclePct: segmentRightLegMusclePctNum,
+        segmentLeftArmMusclePct: segmentLeftArmMusclePctNum,
+        segmentRightArmMusclePct: segmentRightArmMusclePctNum,
+        segmentTrunkMusclePct: segmentTrunkMusclePctNum,
         segmentLeftLegFatLbs: segmentLeftLegFatNum,
         segmentRightLegFatLbs: segmentRightLegFatNum,
         segmentLeftArmFatLbs: segmentLeftArmFatNum,
