@@ -3022,6 +3022,23 @@
     });
   }
 
+  function getTrainingTooltipStatus(rawPoint) {
+    if (!rawPoint || !rawPoint.originalDate) {
+      return '';
+    }
+
+    const previousDate = addDaysToIsoDate(rawPoint.originalDate, -1);
+    const previousDayContext = previousDate ? trainingContextByDate.get(previousDate) : null;
+    if (!previousDayContext) {
+      return 'Training the prior day: no cardio or resistance logged';
+    }
+
+    const parts = buildTrainingActivityParts(previousDayContext);
+    return parts.length
+      ? 'Training the prior day: ' + parts.join(' · ')
+      : 'Training the prior day: no cardio or resistance logged';
+  }
+
   function getGapCompressionDays() {
     const value = Number(gapThresholdInput.value);
     if (!Number.isFinite(value) || value < 7) {
@@ -3416,7 +3433,7 @@
             data: waistPoints,
             borderColor: '#b3541e',
             backgroundColor: 'rgba(179,84,30,.16)',
-            borderWidth: 2,
+            borderWidth:  2,
             tension: 0.2,
             parsing: false,
             pointRadius,
