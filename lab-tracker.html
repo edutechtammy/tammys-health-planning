@@ -193,20 +193,24 @@
           <p class="labs-ref-cat">Metabolic &amp; Pre-diabetes</p>
           <ul>
             <li>HbA1c does not work for me due to the RBC longevity / HbA1c masking cluster — ANK1, HK1, TMPRSS6 genetics. Instead, I need to request the frucosimine or glycated albumin test.</li>
-            <li>Fasting insulin + glucose → HOMA-IR (insulin resistance score)</li>
-            <li>Fasting triglycerides + HDL (metabolic syndrome markers)</li>
-            <li>Uric acid — elevated in stone and pre-diabetes</li>
+            <li>🥛 Fasting insulin + glucose → HOMA-IR (insulin resistance score)</li>
+            <li>🥛 Fasting triglycerides + HDL (metabolic syndrome markers)</li>
+            <li>🥛 Total cholesterol + LDL cholesterol (hemoconcentration-sensitive lipid markers)</li>
+            <li>🥛 Uric acid — elevated in stone and pre-diabetes</li>
+            <li>🥛 Blood pressure context on draw day (dehydration can lower BP)</li>
+            <li>🥛 Resting heart rate context on draw day (dehydration can raise pulse)</li>
+            <li>🥛 CBC context: monitor MCH alongside hemoglobin/hematocrit when hydration status is uncertain</li>
           </ul>
           <p class="labs-ref-cat">Methylation</p>
           <ul>
             <li>Homocysteine — target &lt;8 µmol/L (ideally &lt;7)</li>
             <li>RBC folate (not serum) — better marker of tissue stores</li>
-            <li>Serum B12 + MMA (methylmalonic acid) if B12 is borderline. In my own labs I ran in the 400s without methylated folate and B12. This is on the lower side of what is normal. With supplementation of those, I have been running in the 600s. Keep an eye on it with occasional testing over time.</li>
+            <li>🥛 Serum B12 + MMA (methylmalonic acid) if B12 is borderline. In my own labs I ran in the 400s without methylated folate and B12. This is on the lower side of what is normal. With supplementation of those, I have been running in the 600s. Keep an eye on it with occasional testing over time.</li>
           </ul>
           <p class="labs-ref-cat">Celiac Recovery</p>
           <ul>
             <li>tTG-IgA — monitors gut healing (should normalise 12–18 mo strict GF)</li>
-            <li>Ferritin (not just hemoglobin)</li>
+            <li>🥛 Ferritin (not just hemoglobin)</li>
             <li>25-OH Vitamin D</li>
             <li>Zinc, RBC magnesium</li>
           </ul>
@@ -214,9 +218,9 @@
         <div>
           <p class="labs-ref-cat">Kidney Stone</p>
           <ul>
-            <li>24-hour urine collection (gold standard): oxalate, citrate, calcium, uric acid, volume, pH</li>
-            <li>Serum calcium + PTH — rule out hyperparathyroidism</li>
-            <li>Urinalysis with microscopy — monitor for crystals / infection</li>
+            <li>🥛 24-hour urine collection (gold standard): oxalate, citrate, calcium, uric acid, volume, pH</li>
+            <li>🥛 Serum calcium + PTH — rule out hyperparathyroidism</li>
+            <li>🥛 Urinalysis with microscopy — monitor for crystals / infection</li>
           </ul>
           <p class="labs-ref-cat">Fatty Liver / Hepatic Health</p>
           <ul>
@@ -225,7 +229,7 @@
             <li>GGT (Gamma-glutamyl transferase) — most sensitive early stress marker; also tracks hepatic glutathione status and oxidative load</li>
             <li>ALP (Alkaline Phosphatase) — general liver/bile duct health</li>
             <li>Liver ultrasound — qualitative finding every 6–12 months; echogenicity tracks fat reduction progress</li>
-            <li>Fasting triglycerides + HOMA-IR — already in Metabolic panel; also the primary hepatic fat export and IR markers</li>
+            <li>🥛 Fasting triglycerides + HOMA-IR — already in Metabolic panel; also the primary hepatic fat export and IR markers</li>
           </ul>
           <p class="labs-ref-cat">Klebsiella / Gut</p>
           <ul>
@@ -235,8 +239,8 @@
           </ul>
           <p class="labs-ref-cat">APOE4 / Cognitive</p>
           <ul>
-            <li>Lipid panel with LDL particle size (NMR preferred for APOE4)</li>
-            <li>hsCRP (high-sensitivity C-reactive protein) — inflammation marker</li>
+            <li>🥛 Lipid panel with LDL particle size (NMR preferred for APOE4)</li>
+            <li>🥛 hsCRP (high-sensitivity C-reactive protein) — inflammation marker</li>
             <li>APOE genotyping (if not already done — confirms e3/e4 vs e4/e4)</li>
             <li>Baseline cognitive screening (MoCA) — establishes baseline now at 62</li>
             <li>⭐ pTau217 / β-Amyloid 1-42 Plasma Ratio (Lumipulse G) — <strong>research study, blood draw May 19</strong> — detects amyloid plaque accumulation via blood draw (~95% concordant with PET scan); critical early marker for APOE4 carriers</li>
@@ -319,13 +323,13 @@ const TESTS = [
   { id:'weight',          name:'Weight',               cat:'Metabolic & Pre-diabetes', unit:'lb',
     target:'≤160 lb healthy for this tracker · 161–170 lb caution zone · >170 lb elevated — This custom range reflects your personal best health range, not the population BMI cutoffs. For your frame and history, 160 lb and below is the healthiest range, and feeling best in the 160s remains a meaningful benchmark.',
     status: v => +v <= 160 ? 'green' : +v <= 170 ? 'yellow' : 'red' },
-  { id:'heart-rate',      name:'Heart Rate (office resting)', cat:'Metabolic & Pre-diabetes', unit:'bpm',
+  { id:'heart-rate',      name:'🥛 Heart Rate (office resting)', cat:'Metabolic & Pre-diabetes', unit:'bpm',
     target:'≤72 bpm green · 73–84 bpm caution · >84 bpm elevated — This custom zone reflects your observed office-resting pattern, where values in the low 70s are the healthiest baseline, while rises into the 80s–90s during illness, dehydration, or inflammatory stress are meaningful markers of physiological load.',
     status: v => +v <= 72 ? 'green' : +v <= 84 ? 'yellow' : 'red' },
   { id:'oxygen-saturation', name:'Oxygen Saturation (SpO₂)', cat:'Metabolic & Pre-diabetes', unit:'%',
     target:'≥96% green · 94–95% caution · <94% elevated — Office pulse-ox values are highly informative when viewed with resting heart rate. A drop in saturation paired with rising heart rate often signals inflammation, respiratory stress, or systemic load even before other labs rise.',
     status: v => +v >= 96 ? 'green' : +v >= 94 ? 'yellow' : 'red' },
-  { id:'blood-pressure',  name:'Blood Pressure',       cat:'Metabolic & Pre-diabetes', unit:'mmHg',
+  { id:'blood-pressure',  name:'🥛 Blood Pressure',     cat:'Metabolic & Pre-diabetes', unit:'mmHg',
     target:'Systolic/Diastolic target: ≤120/80 green · 121–129/81–84 yellow · ≥130/85 red — This tracker is intentionally personal and clinically relevant to your pattern. Values in the ~108/68–120/80 range reflect your best baseline, while the 130s/80s during acute illness or inflammation are important context markers rather than a “normal” baseline. Tracking both systolic and diastolic with the same series allows you to see vascular response during infection, stress, and metabolic spikes.',
     status: v => {
       const s = Number(String(v).split('/')[0]);
@@ -336,28 +340,28 @@ const TESTS = [
   { id:'hba1c',           name:'HbA1c',               cat:'Metabolic & Pre-diabetes', unit:'%',
     target:'<5.7% optimal · 5.7–6.4% pre-diabetes · ≥6.5% diabetes',
     status: v => +v < 5.7 ? 'green' : +v < 6.5 ? 'yellow' : 'red' },
-  { id:'mch',             name:'MCH (Mean Corpuscular Hemoglobin)', cat:'Metabolic & Pre-diabetes', unit:'pg',
+  { id:'mch',             name:'🥛 MCH (Mean Corpuscular Hemoglobin)', cat:'Metabolic & Pre-diabetes', unit:'pg',
     target:'27.0–31.0 pg normal range · 26.0–26.9 or 31.1–32.0 pg watch zone · <26.0 or >32.0 elevated concern — Track alongside HbA1c for context when RBC traits can skew glycation interpretation (ANK1, HK1 TMPRSS6), which may contribute to falsely higher HbA1c readings by roughly ~0.5% versus average-MCH assumptions.',
     status: v => +v >= 27 && +v <= 31 ? 'green' : (+v >= 26 && +v <= 32 ? 'yellow' : 'red') },
-  { id:'fasting-glucose', name:'Fasting Glucose',      cat:'Metabolic & Pre-diabetes', unit:'mg/dL',
+  { id:'fasting-glucose', name:'🥛 Fasting Glucose',    cat:'Metabolic & Pre-diabetes', unit:'mg/dL',
     target:'<100 mg/dL optimal · 100–125 pre-diabetes · ≥126 diabetes',
     status: v => +v < 100 ? 'green' : +v < 126 ? 'yellow' : 'red' },
-  { id:'fasting-insulin', name:'Fasting Insulin',      cat:'Metabolic & Pre-diabetes', unit:'µIU/mL',
+  { id:'fasting-insulin', name:'🥛 Fasting Insulin',    cat:'Metabolic & Pre-diabetes', unit:'µIU/mL',
     target:'<5 µIU/mL optimal · 5–10 acceptable · >10 elevated — Note: lab portals often flag >25 µIU/mL as high (population range). The tracker uses <5 as optimal because truly normal insulin sensitivity in a pre-diabetes prevention context starts there — values of 10–15 reflect early insulin resistance even when the portal shows "normal."',
     status: v => +v < 5 ? 'green' : +v <= 10 ? 'yellow' : 'red' },
-  { id:'homa-ir',         name:'HOMA-IR',              cat:'Metabolic & Pre-diabetes', unit:'',
+  { id:'homa-ir',         name:'🥛 HOMA-IR',            cat:'Metabolic & Pre-diabetes', unit:'',
     target:'<1.0 optimal · 1.0–1.9 borderline · ≥2.0 insulin resistant — Note: many portals use <2.5 as "normal." The tracker uses <1.0 as optimal based on metabolic health research and Dawn Phenomenon management goals. A HOMA-IR of 1.5–2.4 can still reflect meaningful insulin resistance despite a "normal" portal flag.',
     status: v => +v < 1.0 ? 'green' : +v < 2.0 ? 'yellow' : 'red' },
-  { id:'triglycerides',   name:'Triglycerides',        cat:'Metabolic & Pre-diabetes', unit:'mg/dL',
+  { id:'triglycerides',   name:'🥛 Triglycerides',      cat:'Metabolic & Pre-diabetes', unit:'mg/dL',
     target:'<100 mg/dL optimal · 100–149 acceptable · ≥150 elevated — Note: lab portals flag ≥150 mg/dL as high (population cutoff). The tracker uses <100 as optimal because triglycerides under 100 are associated with better metabolic control and lower cardiovascular risk, especially important with pre-diabetes and APOE4. ★ Key derived marker: divide your TG by your HDL (both in mg/dL) to get the TG:HDL ratio — one of the best insulin resistance proxies in a standard lipid panel. Ratio <1.5 = excellent insulin sensitivity; 1.5–3.0 = borderline; >3.0 = likely insulin resistant; >5.0 = associated with metabolic syndrome. This ratio often detects insulin resistance years before fasting glucose climbs into pre-diabetic range. ⚠️ Draw conditions matter: dehydration (common with long travel or no morning water before a draw) concentrates plasma and can inflate TG by 10–20%. Always note hydration status, fasting hours, recent illness, and alcohol in the Notes field for accurate trend interpretation.',
     status: v => +v < 100 ? 'green' : +v < 150 ? 'yellow' : 'red' },
-  { id:'hdl',             name:'HDL Cholesterol',      cat:'Metabolic & Pre-diabetes', unit:'mg/dL',
+  { id:'hdl',             name:'🥛 HDL Cholesterol',    cat:'Metabolic & Pre-diabetes', unit:'mg/dL',
     target:'>65 mg/dL optimal · 50–65 acceptable · <50 low — Note: lab portals often show 30–78 mg/dL as "normal" (population reference range). This tracker uses a higher APOE4-specific goal: HDL >65 is actively protective for APOE4 brain and cardiovascular health, not just "not abnormal." ★ See TG:HDL Ratio entry below — HDL is the denominator in the most useful insulin resistance proxy in a standard lipid panel. Raising HDL above 65 while TG falls toward 100 is a key downstream goal of the full supplement and lifestyle stack. ⚠️ Draw conditions matter: dehydration and acute inflammation (hsCRP spike) both suppress apparent HDL. Note hydration status and any recent illness in the Notes field.',
     status: v => +v > 65 ? 'green' : +v >= 50 ? 'yellow' : 'red' },
-  { id:'tg-hdl-ratio',      name:'TG:HDL Ratio',            cat:'Metabolic & Pre-diabetes', unit:'ratio',
+  { id:'tg-hdl-ratio',      name:'🥛 TG:HDL Ratio',          cat:'Metabolic & Pre-diabetes', unit:'ratio',
     target:'<1.5 excellent insulin sensitivity · 1.5–3.0 borderline insulin resistance · >3.0 likely insulin resistant · >5.0 metabolic syndrome range — Calculated as Triglycerides ÷ HDL (both in mg/dL — US units only; do not use mmol/L values). This ratio is one of the best insulin resistance proxies available from a standard lipid panel, often detecting IR years before fasting glucose climbs into pre-diabetic range. Unlike HbA1c (3-month lag), TG:HDL responds within 4–8 weeks of meaningful lifestyle or supplement intervention — making it a useful short-term progress marker. The full supplement stack (berberine, milk thistle, NAC, ACV, Femositol) + post-meal walking addresses TG from multiple angles simultaneously; expect measurable movement within 8–12 weeks. ⚠️ Draw conditions matter for both inputs: dehydration inflates TG and can suppress HDL, pushing the ratio higher than true metabolic state. For a valid baseline, draws should be 10–12 hrs fasted, well hydrated, no illness in past 2 weeks, no alcohol in prior 72 hrs. Flag any deviation in the Notes field.',
     status: v => +v < 1.5 ? 'green' : +v < 3.0 ? 'yellow' : 'red' },
-  { id:'uric-acid',       name:'Uric Acid',            cat:'Metabolic & Pre-diabetes', unit:'mg/dL',
+  { id:'uric-acid',       name:'🥛 Uric Acid',          cat:'Metabolic & Pre-diabetes', unit:'mg/dL',
     target:'<5.0 mg/dL optimal · 5.0–6.0 borderline · >6.0 elevated — Note: lab portals flag >6.0 mg/dL as high for women (population range). The tracker uses <5.0 as optimal because uric acid above 5.5 increases calcium oxalate stone risk — this is a kidney stone prevention goal, not just a gout cutoff.',
     status: v => +v <= 5.0 ? 'green' : +v <= 6.0 ? 'yellow' : 'red' },
 
@@ -368,7 +372,7 @@ const TESTS = [
   { id:'rbc-folate',      name:'RBC Folate',           cat:'Methylation', unit:'nmol/L',
     target:'>800 optimal · 563–800 acceptable · <563 deficient',
     status: v => +v >= 800 ? 'green' : +v >= 563 ? 'yellow' : 'red' },
-  { id:'serum-b12',       name:'Serum B12',            cat:'Methylation', unit:'pg/mL',
+  { id:'serum-b12',       name:'🥛 Serum B12',          cat:'Methylation', unit:'pg/mL',
     target:'>600 pg/mL optimal · 400–600 acceptable · <400 deficient — Note: standard reference portals often flag <200 pg/mL as deficient. However, functional sub-optimal status can sometimes appear higher. This tracker uses >600 pg/mL as an optimal target to ensure robust tissue levels, keeping in mind that B12 status reflects dietary intake, absorption, and age-related factors rather than direct MTHFR genetic influence. Consider checking MMA (Methylmalonic Acid) alongside B12 for a complete functional picture.',
     status: v => +v >= 600 ? 'green' : +v >= 400 ? 'yellow' : 'red' },
   { id:'mma',             name:'MMA (Methylmalonic Acid)', cat:'Methylation', unit:'µmol/L',
@@ -379,7 +383,7 @@ const TESTS = [
   { id:'ttg-iga',         name:'tTG-IgA',              cat:'Celiac Recovery', unit:'U/mL',
     target:'<4 U/mL negative · 4–10 weak positive · >10 active Celiac response',
     status: v => +v < 4 ? 'green' : +v <= 10 ? 'yellow' : 'red' },
-  { id:'ferritin',        name:'Ferritin',             cat:'Celiac Recovery', unit:'ng/mL',
+  { id:'ferritin',        name:'🥛 Ferritin',           cat:'Celiac Recovery', unit:'ng/mL',
     target:'50–150 ng/mL optimal · 20–50 low-normal · <20 deficient — Note: lab portals flag <12 ng/mL as deficient (population range). With Celiac, ferritin in the 15–30 range is often "normal" on portals but represents depleted iron stores. The tracker targets ≥50 because gut healing and energy recovery require replenished stores, not just "technically not deficient."',
     status: v => +v >= 50 && +v <= 150 ? 'green' : +v >= 20 ? 'yellow' : 'red' },
   { id:'vitamin-d',       name:'25-OH Vitamin D',      cat:'Celiac Recovery', unit:'ng/mL',
@@ -393,22 +397,22 @@ const TESTS = [
     status: v => +v >= 5.0 && +v <= 6.8 ? 'green' : +v >= 4.2 ? 'yellow' : 'red' },
 
   // Kidney Stone
-  { id:'24hr-oxalate',    name:'24hr Urine Oxalate',   cat:'Kidney Stone', unit:'mg/day',
+  { id:'24hr-oxalate',    name:'🥛 24hr Urine Oxalate', cat:'Kidney Stone', unit:'mg/day',
     target:'<20 mg/day optimal · 20–40 borderline · >40 high risk',
     status: v => +v < 20 ? 'green' : +v <= 40 ? 'yellow' : 'red' },
-  { id:'24hr-citrate',    name:'24hr Urine Citrate',   cat:'Kidney Stone', unit:'mg/day',
+  { id:'24hr-citrate',    name:'🥛 24hr Urine Citrate', cat:'Kidney Stone', unit:'mg/day',
     target:'>600 mg/day optimal · 400–600 borderline · <400 low (stone risk)',
     status: v => +v >= 600 ? 'green' : +v >= 400 ? 'yellow' : 'red' },
-  { id:'24hr-calcium',    name:'24hr Urine Calcium',   cat:'Kidney Stone', unit:'mg/day',
+  { id:'24hr-calcium',    name:'🥛 24hr Urine Calcium', cat:'Kidney Stone', unit:'mg/day',
     target:'<150 mg/day optimal · 150–250 borderline · >250 hypercalciuria',
     status: v => +v < 150 ? 'green' : +v <= 250 ? 'yellow' : 'red' },
-  { id:'24hr-volume',     name:'24hr Urine Volume',    cat:'Kidney Stone', unit:'mL/day',
+  { id:'24hr-volume',     name:'🥛 24hr Urine Volume',  cat:'Kidney Stone', unit:'mL/day',
     target:'>2500 mL/day optimal · 2000–2500 acceptable · <2000 low (stone risk)',
     status: v => +v >= 2500 ? 'green' : +v >= 2000 ? 'yellow' : 'red' },
-  { id:'urine-ph',        name:'Urine pH',             cat:'Kidney Stone', unit:'',
+  { id:'urine-ph',        name:'🥛 Urine pH',           cat:'Kidney Stone', unit:'',
     target:'6.0–7.0 optimal · 5.5–6.0 or 7.0–7.5 borderline',
     status: v => +v >= 6.0 && +v <= 7.0 ? 'green' : +v >= 5.5 && +v <= 7.5 ? 'yellow' : 'red' },
-  { id:'serum-calcium',   name:'Serum Calcium',        cat:'Kidney Stone', unit:'mg/dL',
+  { id:'serum-calcium',   name:'🥛 Serum Calcium',      cat:'Kidney Stone', unit:'mg/dL',
     target:'8.5–10.2 mg/dL normal · 10.2–10.5 borderline · >10.5 evaluate PTH',
     status: v => +v >= 8.5 && +v <= 10.2 ? 'green' : +v > 10.2 && +v <= 10.5 ? 'yellow' : 'red' },
   { id:'pth',             name:'PTH (Parathyroid Hormone)', cat:'Kidney Stone', unit:'pg/mL',
@@ -416,16 +420,16 @@ const TESTS = [
     status: v => +v >= 15 && +v <= 65 ? 'green' : 'yellow' },
 
   // APOE4 / Cognitive
-  { id:'ldl',             name:'LDL Cholesterol',      cat:'APOE4 / Cognitive', unit:'mg/dL',
+  { id:'ldl',             name:'🥛 LDL Cholesterol',    cat:'APOE4 / Cognitive', unit:'mg/dL',
     target:'<70 mg/dL optimal for APOE4 · 70–100 borderline · >100 elevated — Note: lab portals flag <100 mg/dL as "optimal" and <130 as "acceptable" (population range). With APOE4, LDL <70 is the goal because APOE4 impairs LDL clearance and cholesterol metabolism in the brain — a portal-"optimal" result of 95 mg/dL is still in the yellow zone here.',
     status: v => +v < 70 ? 'green' : +v <= 100 ? 'yellow' : 'red' },
-  { id:'hscrp',           name:'hsCRP',                cat:'APOE4 / Cognitive', unit:'mg/L',
+  { id:'hscrp',           name:'🥛 hsCRP',              cat:'APOE4 / Cognitive', unit:'mg/L',
     target:'<0.5 mg/L optimal · 0.5–1.0 good · 1.0–3.0 moderate risk · >3.0 high — Note: lab portals use <3.0 mg/L as "normal" for general cardiac risk (population range). The tracker uses <0.5 as optimal because with APOE4, chronic low-grade inflammation even at 1.0–2.5 mg/L accelerates amyloid accumulation and cognitive risk. A result of 1.8 mg/L is portal-"normal" but a meaningful warning sign here. ⚠️ Draw conditions matter: dehydration concentrates CRP in plasma and can inflate the reading by 10–20%. Illness, intense exercise in the prior 48 hrs, and high stress on the draw day all raise CRP independently of chronic inflammation. A single elevated hsCRP result should always be repeated under controlled conditions (well hydrated, no recent illness, normal activity day) before acting on it.',
     status: v => +v < 0.5 ? 'green' : +v <= 1.0 ? 'yellow' : 'red' },
-  { id:'total-chol',      name:'Total Cholesterol',    cat:'APOE4 / Cognitive', unit:'mg/dL',
+  { id:'total-chol',      name:'🥛 Total Cholesterol',  cat:'APOE4 / Cognitive', unit:'mg/dL',
     target:'<180 mg/dL optimal for APOE4 · 180–200 borderline · >200 elevated — Note: lab portals use <200 mg/dL as "desirable" (population range). The tracker targets <180 because with APOE4, total cholesterol in the 185–199 range — portal-"desirable" — still represents elevated risk. APOE4 carriers process cholesterol differently and benefit from a stricter goal.',
     status: v => +v < 180 ? 'green' : +v <= 200 ? 'yellow' : 'red' },
-  { id:'ldl-particles',   name:'LDL Particle Size (NMR)', cat:'APOE4 / Cognitive', unit:'notes',
+  { id:'ldl-particles',   name:'🥛 LDL Particle Size (NMR)', cat:'APOE4 / Cognitive', unit:'notes',
     target:'Pattern A (large, buoyant) preferred · Pattern B (small, dense) higher cardiovascular risk',
     status: () => 'neutral' },
   { id:'moca',            name:'MoCA Cognitive Score', cat:'APOE4 / Cognitive', unit:'/30',
