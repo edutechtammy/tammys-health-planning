@@ -1096,11 +1096,26 @@
           <!-- BICEP_CURL_CARD_END -->
 
           <!-- FARMER_CARRY_CARD_START -->
-          <article class="exercise-card"
-                   data-category="dumbbell"
-                   data-equipment="dumbbell"
-                   data-exercise-id="farmer_carry">
-            <!-- card content -->
+          <article class="exercise-card" data-category="dumbbell" data-equipment="dumbbell" data-exercise-id="farmer_carry">
+            <div class="exercise-visual" aria-label="Farmer's Carry visual">
+              <img src="exercise-illustrations/resistance/farmers-carry.png" alt="Farmer's Carry" />
+              <span class="exercise-visual-label">Farmer's Carry</span>
+            </div>
+            <div class="exercise-body">
+              <div class="exercise-header">
+                <h3 class="exercise-name">Farmer's Carry</h3>
+                <span class="exercise-chip">Dumbbells</span>
+              </div>
+              <div class="exercise-meta">
+                <div class="meta"><label>Targets</label><span class="muscle">Forearms · Grip · Traps · Core</span></div>
+                <div class="meta"><label>Sets × Duration</label><p>3 × 30–60 sec</p></div>
+                <div class="meta"><label>Why</label><p>Builds grip strength, posture, and core stability while training the body to carry load efficiently.</p></div>
+                <div class="meta"><label>Form focus</label><p>Stand tall, brace the core, keep the shoulders back, and walk with controlled, even steps.</p></div>
+              </div>
+              <div class="exercise-actions">
+                <button class="btn add-day-btn" type="button" data-add-exercise="farmer_carry">+ Add to Day</button>
+              </div>
+            </div>
           </article>
           <!-- FARMER_CARRY_CARD_END -->
 
@@ -1379,7 +1394,8 @@
       dumbbell_floor_press: { pecs: 20, front_delts: 13, triceps: 16, abs: 4 },
       bentover_dumbbell_row: { lats: 19, traps: 12, rear_delts: 9, biceps: 13, erectors: 5, 'rhomboid-right': 11, 'rhomboid-left': 11, lower_back_right: 5, lower_back_left: 5 },
       forearm_curl: { forearm: 14, biceps: 8 },
-      bicep_curl: { biceps: 18, forearm: 8, front_delts: 3 }
+      bicep_curl: { biceps: 18, forearm: 8, front_delts: 3 },
+      farmer_carry: { forearm: 18, traps: 12, abs: 10, erectors: 8, lats: 7, biceps: 5 }
     };
 
     let activeDay = getDayKey(new Date());
@@ -1396,9 +1412,9 @@
       'dumbbell_floor_press',
       'bentover_dumbbell_row',
       'forearm_curl',
-      'bicep_curl'
+      'bicep_curl',
+      'farmer_carry'
     ]);
-
     function getWeightedExerciseCards() {
       return [...document.querySelectorAll('.exercise-card[data-exercise-id]')].filter(card => {
         const exerciseId = card.dataset.exerciseId;
