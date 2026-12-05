@@ -1020,6 +1020,32 @@
               </div>
             </div>
           </article>
+
+          <article class="exercise-card" data-category="dumbbell" data-equipment="dumbbell" data-exercise-id="bicep_curl">
+            <div class="exercise-visual" aria-label="Bicep Curl visual">
+              <img src="exercise-illustrations/resistance/bicep-curl.png" alt="Bicep Curl" />
+              <span class="exercise-visual-label">Bicep Curl</span>
+            </div>
+            <div class="exercise-visual" aria-label="Bicep Curl muscle map visual">
+              <img src="exercise-illustrations/resistance/bicep-curl-muscle-map.png" alt="Bicep Curl Muscle Map" />
+              <span class="exercise-visual-label">Biceps · Forearms</span>
+            </div>
+            <div class="exercise-body">
+              <div class="exercise-header">
+                <h3 class="exercise-name">Dumbbell Bicep Curl</h3>
+                <span class="exercise-chip">Dumbbells</span>
+              </div>
+              <div class="exercise-meta">
+                <div class="meta"><label>Targets</label><span class="muscle">Biceps · Forearms</span></div>
+                <div class="meta"><label>Sets × Reps</label><p>3 × 10–15</p></div>
+                <div class="meta"><label>Why</label><p>Builds elbow-flexor strength to support pulling movements and improve daily carry/grip capacity.</p></div>
+                <div class="meta"><label>Form focus</label><p>Keep elbows near your sides, avoid torso swing, and lower with control to keep tension on the biceps.</p></div>
+              </div>
+              <div class="exercise-actions">
+                <button class="btn add-day-btn" type="button" data-add-exercise="bicep_curl">+ Add to Day</button>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </div>
@@ -1294,7 +1320,8 @@
       romanian_deadlift: { hamstrings: 18, glutes: 16, erectors: 14, traps: 5, calves: 4, lower_back_right: 8, lower_back_left: 8 },
       dumbbell_floor_press: { pecs: 20, front_delts: 13, triceps: 16, abs: 4 },
       bentover_dumbbell_row: { lats: 19, traps: 12, rear_delts: 9, biceps: 13, erectors: 5, 'rhomboid-right': 11, 'rhomboid-left': 11, lower_back_right: 5, lower_back_left: 5 },
-      forearm_curl: { forearm: 14, biceps: 8 }
+      forearm_curl: { forearm: 14, biceps: 8 },
+      bicep_curl: { biceps: 18, forearm: 8, front_delts: 3 }
     };
 
     let activeDay = getDayKey(new Date());
@@ -1310,7 +1337,8 @@
       'romanian_deadlift',
       'dumbbell_floor_press',
       'bentover_dumbbell_row',
-      'forearm_curl'
+      'forearm_curl',
+      'bicep_curl'
     ]);
 
     function getWeightedExerciseCards() {
