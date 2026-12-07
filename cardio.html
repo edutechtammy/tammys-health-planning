@@ -89,6 +89,7 @@
 
     .chart-panel{border:1px solid var(--border);border-radius:12px;background:#f8fcfa;padding:.9rem;margin-top:1rem}
     .chart-toolbar{display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:.7rem}
+    .chart-title-row{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
     .chart-toolbar .btn{padding:.45rem .7rem;font-size:.82rem}
     .chart-toolbar .btn.active{background:var(--green-mid);border-color:var(--green-mid);color:#fff}
     .chart-toolbar .btn:disabled{opacity:.45;cursor:not-allowed}
@@ -469,6 +470,15 @@
             <label for="cardio-start-hr">Starting HR (bpm)</label>
             <input id="cardio-start-hr" type="number" step="1" min="1" placeholder="Example: 70" />
           </div>
+          <div class="tracker-field">
+            <label for="cardio-fuel-state">Fuel State</label>
+            <select id="cardio-fuel-state">
+              <option value="unknown" selected>Not sure / did not track</option>
+              <option value="fasted">Fasted (before breakfast / no recent calories)</option>
+              <option value="fed3h">Ate within last 3 hours</option>
+            </select>
+            <small>Track this to compare same-load heart efficiency in fasted vs recently-fed sessions.</small>
+          </div>
           <div class="tracker-field wide">
             <label for="cardio-intervals">Under-load intervals (minute:bpm, one per line)</label>
             <textarea id="cardio-intervals" placeholder="2:83&#10;4:103&#10;6:108&#10;8:100&#10;10:114"></textarea>
@@ -508,10 +518,23 @@
               <select id="cardio-load-filter"></select>
               <small>Heart efficiency trends are most meaningful when load is held constant.</small>
             </div>
+            <div class="tracker-field" style="max-width:320px">
+              <label for="cardio-fuel-filter">Fuel-state trend filter</label>
+              <select id="cardio-fuel-filter">
+                <option value="all" selected>All fuel states</option>
+                <option value="fasted">Fasted only</option>
+                <option value="fed3h">Ate within 3 hours only</option>
+                <option value="unknown">Unknown only</option>
+              </select>
+              <small>Use this to test whether fasted versus fed sessions differ at the same load.</small>
+            </div>
           </div>
 
           <div class="chart-toolbar">
-            <h3 style="font-size:1rem;margin:0">Selected load heart-rate trend</h3>
+            <div class="chart-title-row">
+              <h3 style="font-size:1rem;margin:0">Selected load heart-rate trend</h3>
+              <span class="cue-badge gray" id="cardio-fuel-filter-badge" style="display:none"></span>
+            </div>
             <div class="btn-row" style="margin-top:0">
               <button class="btn" type="button" data-cardio-window="2">Last 2</button>
               <button class="btn" type="button" data-cardio-window="4">Last 4</button>
@@ -533,6 +556,7 @@
                 <thead>
                   <tr>
                     <th>Date/Time</th>
+                    <th>Fuel</th>
                     <th>Work Median</th>
                     <th>Peak</th>
                     <th>Drift</th>
@@ -553,6 +577,7 @@
                   <tr>
                     <th>Date/Time</th>
                     <th>Load</th>
+                    <th>Fuel</th>
                     <th>Start</th>
                     <th>Intervals</th>
                     <th>Post-stop</th>
@@ -897,6 +922,20 @@
       return String(session.name||'Session')+' · '+session.speedMph+' mph · '+session.inclinePct+'% · '+session.durationMin+' min';
     }
 
+    function normalizeCardioFuelState(value){
+      const raw=String(value||'').trim().toLowerCase();
+      if(raw==='fasted') return 'fasted';
+      if(raw==='fed3h'||raw==='fed_3h'||raw==='fed'||raw==='ate'||raw==='eaten') return 'fed3h';
+      return 'unknown';
+    }
+
+    function cardioFuelStateLabel(value){
+      const state=normalizeCardioFuelState(value);
+      if(state==='fasted') return 'Fasted';
+      if(state==='fed3h') return 'Ate <=3h';
+      return 'Unknown';
+    }
+
     function median(values){
       const nums=values.filter(v=>Number.isFinite(v)).slice().sort((a,b)=>a-b);
       if(!nums.length) return null;
@@ -1103,6 +1142,7 @@
       const inclinePct=asNumber(item.inclinePct);
       const durationMin=asNumber(item.durationMin);
       const startHr=asNumber(item.startHr);
+      const fuelState=normalizeCardioFuelState(item.fuelState);
       const sessionTime=normalizeTimeOnly(item.sessionTime);
       if(!Number.isFinite(speedMph)||!Number.isFinite(inclinePct)||!Number.isFinite(durationMin)||!Number.isFinite(startHr)) return null;
       if(speedMph<0||inclinePct<0||durationMin<=0||startHr<=0) return null;
@@ -1131,6 +1171,7 @@
         durationMin:Math.round(durationMin),
         sessionTime,
         startHr:Math.round(startHr),
+        fuelState,
         intervals:normIntervals,
         postStop:normPost,
         notes:String(item.notes||'').trim(),
@@ -1160,6 +1201,7 @@
       const inclinePct=asNumber(document.getElementById('cardio-incline')?.value);
       const durationMin=asNumber(document.getElementById('cardio-duration')?.value);
       const startHr=asNumber(document.getElementById('cardio-start-hr')?.value);
+      const fuelState=normalizeCardioFuelState(document.getElementById('cardio-fuel-state')?.value);
       const intervals=parseMinuteBpmText(document.getElementById('cardio-intervals')?.value);
       const postStop=parseMinuteBpmText(document.getElementById('cardio-post')?.value);
       const notes=String(document.getElementById('cardio-notes')?.value||'').trim();
@@ -1181,6 +1223,7 @@
           inclinePct,
           durationMin,
           startHr,
+          fuelState,
           intervals,
           postStop,
           notes,
@@ -1213,6 +1256,8 @@
       if(durationEl) durationEl.value='20';
       const startEl=document.getElementById('cardio-start-hr');
       if(startEl) startEl.value='';
+      const fuelEl=document.getElementById('cardio-fuel-state');
+      if(fuelEl) fuelEl.value='unknown';
       const iEl=document.getElementById('cardio-intervals');
       if(iEl) iEl.value='';
       const pEl=document.getElementById('cardio-post');
@@ -1280,7 +1325,7 @@
         return;
       }
       const rows=[[
-        'Date','Session Time','Session Name','Speed mph','Incline %','Duration min','Start HR bpm','Intervals','Post Stop','Notes'
+        'Date','Session Time','Session Name','Speed mph','Incline %','Duration min','Start HR bpm','Fuel State','Intervals','Post Stop','Notes'
       ]];
       sessions.forEach(item=>{
         rows.push([
@@ -1291,6 +1336,7 @@
           item.inclinePct,
           item.durationMin,
           item.startHr,
+          cardioFuelStateLabel(item.fuelState),
           formatMinuteBpmList(item.intervals),
           formatMinuteBpmList(item.postStop),
           item.notes||''
@@ -1395,6 +1441,7 @@
         durationMin:normalized.durationMin,
         sessionTime:normalizeTimeOnly(normalized.sessionTime),
         startHr:normalized.startHr,
+        fuelState:normalizeCardioFuelState(normalized.fuelState),
         intervals:normalized.intervals,
         postStop:normalized.postStop,
         notes:normalized.notes
@@ -1594,6 +1641,59 @@
       return select.value;
     }
 
+    function renderFuelStateFilter(loadFilteredSessions){
+      const select=document.getElementById('cardio-fuel-filter');
+      if(!select) return 'all';
+
+      const prior=String(select.value||'all');
+      const options=['all'];
+      const statesInLoad=new Set((Array.isArray(loadFilteredSessions)?loadFilteredSessions:[])
+        .map(session=>normalizeCardioFuelState(session.fuelState)));
+
+      ['fasted','fed3h','unknown'].forEach(state=>{
+        if(statesInLoad.has(state)) options.push(state);
+      });
+
+      [...select.options].forEach(option=>{
+        const enabled=options.includes(option.value);
+        option.disabled=!enabled;
+      });
+
+      if(options.includes(prior)){
+        select.value=prior;
+      }else{
+        select.value='all';
+      }
+
+      if(!loadFilteredSessions.length){
+        select.value='all';
+        select.disabled=true;
+      }else{
+        select.disabled=false;
+      }
+
+      return String(select.value||'all');
+    }
+
+    function renderFuelStateBadge(filterValue){
+      const badge=document.getElementById('cardio-fuel-filter-badge');
+      if(!badge) return;
+      const value=String(filterValue||'all');
+      if(value==='all'){
+        badge.style.display='none';
+        badge.textContent='';
+        return;
+      }
+
+      const labelMap={
+        fasted:'Fasted only',
+        fed3h:'Ate <=3h only',
+        unknown:'Unknown only'
+      };
+      badge.style.display='inline-flex';
+      badge.textContent=labelMap[value]||'Filtered';
+    }
+
     function renderCardioKpis(filteredSessions){
       const host=document.getElementById('cardio-kpis');
       if(!host) return;
@@ -1671,6 +1771,7 @@
         const cue=getCueForSession(item,filteredSessions);
         return '<tr>'+
           '<td>'+displayDateTime(item)+'</td>'+
+          '<td>'+cardioFuelStateLabel(item.fuelState)+'</td>'+
           '<td>'+fmtNum(metrics.workingMedian,0)+'</td>'+
           '<td>'+fmtNum(metrics.peak,0)+'</td>'+
           '<td>'+fmtNum(metrics.drift,1)+'</td>'+
@@ -1694,6 +1795,7 @@
         return '<tr>'+
           '<td>'+displayDateTime(item)+'</td>'+
           '<td>'+toLoadLabel(item)+'</td>'+
+          '<td>'+cardioFuelStateLabel(item.fuelState)+'</td>'+
           '<td>'+fmtNum(item.startHr,0)+'</td>'+
           '<td>'+formatMinuteBpmList(item.intervals)+'</td>'+
           '<td>'+formatMinuteBpmList(item.postStop)+'</td>'+
@@ -1724,6 +1826,8 @@
           if(durationEl) durationEl.value=session.durationMin ?? '20';
           const startHrEl=document.getElementById('cardio-start-hr');
           if(startHrEl) startHrEl.value=session.startHr ?? '';
+          const fuelStateEl=document.getElementById('cardio-fuel-state');
+          if(fuelStateEl) fuelStateEl.value=normalizeCardioFuelState(session.fuelState);
           const intervalsEl=document.getElementById('cardio-intervals');
           if(intervalsEl) intervalsEl.value=(Array.isArray(session.intervals)?session.intervals:[]).map(item=>item.minute+':'+(Number.isFinite(item.bpm)?item.bpm:'missed')).join('\n');
           const postEl=document.getElementById('cardio-post');
@@ -2019,6 +2123,12 @@
       const completeCount=series.filter(session=>getCardioSessionDataWarnings(session).length===0).length;
       const qualityLine='Data quality: '+completeCount+' of '+series.length+' shown session'+(series.length===1?'':'s')+' have complete metric inputs.';
 
+      const fastedSeries=series.filter(session=>normalizeCardioFuelState(session.fuelState)==='fasted').map(getMetricPack);
+      const fedSeries=series.filter(session=>normalizeCardioFuelState(session.fuelState)==='fed3h').map(getMetricPack);
+      const fastedSummary='Fasted sessions: '+fastedSeries.length+'; avg working median '+fmtNum(average(fastedSeries.map(pack=>pack.workingMedian)),1)+' bpm, avg drift '+fmtNum(average(fastedSeries.map(pack=>pack.drift)),1)+' bpm, avg HRR1 '+fmtNum(average(fastedSeries.map(pack=>pack.hrr1)),1)+' bpm.';
+      const fedSummary='Ate <=3h sessions: '+fedSeries.length+'; avg working median '+fmtNum(average(fedSeries.map(pack=>pack.workingMedian)),1)+' bpm, avg drift '+fmtNum(average(fedSeries.map(pack=>pack.drift)),1)+' bpm, avg HRR1 '+fmtNum(average(fedSeries.map(pack=>pack.hrr1)),1)+' bpm.';
+      const fuelStateLine='Fasted vs fed check (same selected load): '+fastedSummary+' '+fedSummary;
+
       const trendGraph=buildCardioMiniTrendSvg(series, [
         { label:'Working median', values:workingTrend, color:'#2d6a4f' },
         { label:'HRR1', values:hrr1Trend, color:'#0077b6' }
@@ -2031,6 +2141,7 @@
         '<li>'+driftLine+'</li>'+
         '<li>'+recoveryLine+'</li>'+
         '<li>'+qualityLine+'</li>'+
+        '<li>'+fuelStateLine+'</li>'+
       '</ul>' + (trendGraph || '<div class="trend-mini-wrap"><div class="trend-mini-header">Working median & recovery trend</div><div class="chart-empty">Need at least one numeric working median or HRR1 reading to plot a session trend.</div></div>') + (driftVisual || '');
     }
 
@@ -2091,7 +2202,12 @@
     function renderCardioTracker(){
       const sessions=loadCardioSessions();
       const selectedLoad=renderLoadFilter(sessions);
-      const filtered=sessions.filter(item=>toLoadKey(item)===selectedLoad);
+      const loadFiltered=sessions.filter(item=>toLoadKey(item)===selectedLoad);
+      const selectedFuelFilter=renderFuelStateFilter(loadFiltered);
+      const filtered=selectedFuelFilter==='all'
+        ? loadFiltered
+        : loadFiltered.filter(item=>normalizeCardioFuelState(item.fuelState)===selectedFuelFilter);
+      renderFuelStateBadge(selectedFuelFilter);
 
       renderCardioKpis(filtered);
       renderCue(filtered);
@@ -2168,6 +2284,9 @@
 
       const loadFilter=document.getElementById('cardio-load-filter');
       if(loadFilter) loadFilter.addEventListener('change',renderCardioTracker);
+
+      const fuelFilter=document.getElementById('cardio-fuel-filter');
+      if(fuelFilter) fuelFilter.addEventListener('change',renderCardioTracker);
 
       document.querySelectorAll('[data-cardio-window]').forEach(btn=>{
         btn.addEventListener('click',()=>{
