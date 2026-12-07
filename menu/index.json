@@ -116,6 +116,11 @@
             "description": "Creamy, smokey, and packed with flavor."
         },
         {
+            "file": "cheese-low-sat-fat.png",
+            "caption": "Low Saturated Fat Cheeses",
+            "description": "Low Saturated Fat Cheese"
+        },
+        {
             "file": "choline-rich-foods.jpg",
             "caption": "Choline Rich Foods",
             "description": "If you need to boost choline, this might help."
@@ -144,6 +149,11 @@
             "file": "egg-fancy.jpg",
             "caption": "Dressing Up the Egg",
             "description": "Ideas for how to do eggs up a little fancy: Cajan Shrimp, Philly Cheese steak, Garlic Parmesan, Nashville Hot Chicken; Bacon Jalepeno Ranch, Smoky Pulled Pork."
+        },
+        {
+            "file": "fats-healthy.png",
+            "caption": "Healthy Fats",
+            "description": "Healthy Fats"
         },
         {
             "file": "flour-conversions.jpg",
