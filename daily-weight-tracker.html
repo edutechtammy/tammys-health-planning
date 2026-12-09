@@ -1248,6 +1248,81 @@
         <div class="smart-scale-legend" id="protein-trend-legend"></div>
         <div class="smart-scale-empty" id="protein-trend-empty">Add protein % values to render this trend.</div>
       </div>
+      <div class="smart-scale-card">
+        <div class="smart-scale-title">Left Leg Muscle Trend (lbs)</div>
+        <div class="smart-scale-chart-wrap">
+          <canvas id="seg-ll-muscle-lbs-chart"></canvas>
+        </div>
+        <div class="smart-scale-empty" id="seg-ll-muscle-lbs-empty">Add left leg muscle (lbs) values to render this trend.</div>
+      </div>
+      <div class="smart-scale-card">
+        <div class="smart-scale-title">Right Leg Muscle Trend (lbs)</div>
+        <div class="smart-scale-chart-wrap">
+          <canvas id="seg-rl-muscle-lbs-chart"></canvas>
+        </div>
+        <div class="smart-scale-empty" id="seg-rl-muscle-lbs-empty">Add right leg muscle (lbs) values to render this trend.</div>
+      </div>
+      <div class="smart-scale-card">
+        <div class="smart-scale-title">Left Arm Muscle Trend (lbs)</div>
+        <div class="smart-scale-chart-wrap">
+          <canvas id="seg-la-muscle-lbs-chart"></canvas>
+        </div>
+        <div class="smart-scale-empty" id="seg-la-muscle-lbs-empty">Add left arm muscle (lbs) values to render this trend.</div>
+      </div>
+      <div class="smart-scale-card">
+        <div class="smart-scale-title">Right Arm Muscle Trend (lbs)</div>
+        <div class="smart-scale-chart-wrap">
+          <canvas id="seg-ra-muscle-lbs-chart"></canvas>
+        </div>
+        <div class="smart-scale-empty" id="seg-ra-muscle-lbs-empty">Add right arm muscle (lbs) values to render this trend.</div>
+      </div>
+      <div class="smart-scale-card">
+        <div class="smart-scale-title">Trunk Muscle Trend (lbs)</div>
+        <div class="smart-scale-chart-wrap">
+          <canvas id="seg-tr-muscle-lbs-chart"></canvas>
+        </div>
+        <div class="smart-scale-empty" id="seg-tr-muscle-lbs-empty">Add trunk muscle (lbs) values to render this trend.</div>
+      </div>
+      <div class="smart-scale-card">
+        <div class="smart-scale-title">Left Leg Muscle % Trend</div>
+        <div class="smart-scale-chart-wrap">
+          <canvas id="seg-ll-muscle-pct-chart"></canvas>
+        </div>
+        <div class="smart-scale-legend" id="seg-ll-muscle-pct-legend"></div>
+        <div class="smart-scale-empty" id="seg-ll-muscle-pct-empty">Add left leg muscle % values to render this trend.</div>
+      </div>
+      <div class="smart-scale-card">
+        <div class="smart-scale-title">Right Leg Muscle % Trend</div>
+        <div class="smart-scale-chart-wrap">
+          <canvas id="seg-rl-muscle-pct-chart"></canvas>
+        </div>
+        <div class="smart-scale-legend" id="seg-rl-muscle-pct-legend"></div>
+        <div class="smart-scale-empty" id="seg-rl-muscle-pct-empty">Add right leg muscle % values to render this trend.</div>
+      </div>
+      <div class="smart-scale-card">
+        <div class="smart-scale-title">Left Arm Muscle % Trend</div>
+        <div class="smart-scale-chart-wrap">
+          <canvas id="seg-la-muscle-pct-chart"></canvas>
+        </div>
+        <div class="smart-scale-legend" id="seg-la-muscle-pct-legend"></div>
+        <div class="smart-scale-empty" id="seg-la-muscle-pct-empty">Add left arm muscle % values to render this trend.</div>
+      </div>
+      <div class="smart-scale-card">
+        <div class="smart-scale-title">Right Arm Muscle % Trend</div>
+        <div class="smart-scale-chart-wrap">
+          <canvas id="seg-ra-muscle-pct-chart"></canvas>
+        </div>
+        <div class="smart-scale-legend" id="seg-ra-muscle-pct-legend"></div>
+        <div class="smart-scale-empty" id="seg-ra-muscle-pct-empty">Add right arm muscle % values to render this trend.</div>
+      </div>
+      <div class="smart-scale-card">
+        <div class="smart-scale-title">Trunk Muscle % Trend</div>
+        <div class="smart-scale-chart-wrap">
+          <canvas id="seg-tr-muscle-pct-chart"></canvas>
+        </div>
+        <div class="smart-scale-legend" id="seg-tr-muscle-pct-legend"></div>
+        <div class="smart-scale-empty" id="seg-tr-muscle-pct-empty">Add trunk muscle % values to render this trend.</div>
+      </div>
     </div>
   </section>
 
@@ -1557,7 +1632,17 @@
     visceralFat: null,
     bodyWater: null,
     boneMass: null,
-    protein: null
+    protein: null,
+    segLlLbs: null,
+    segRlLbs: null,
+    segLaLbs: null,
+    segRaLbs: null,
+    segTrLbs: null,
+    segLlPct: null,
+    segRlPct: null,
+    segLaPct: null,
+    segRaPct: null,
+    segTrPct: null
   };
   const SMART_SCALE_BANDS = {
     bmi: [
@@ -4945,6 +5030,197 @@
     musclePreservationInsightText.textContent = message;
   }
 
+  function buildMultiSegmentChartDatasets(fields) {
+    const chrono = sortEntriesOldestFirst(entries).filter(item => normalizeDateOnly(item.date));
+    const entryByDate = new Map(chrono.map(item => [item.date, item]));
+    const relevantDates = chrono
+      .filter(item => fields.some(f => { const v = Number(item[f.key]); return Number.isFinite(v) && v > 0; }))
+      .map(item => item.date);
+    if (!relevantDates.length) return null;
+    const rawTimeline = relevantDates.map(date => ({ x: dateToStamp(date), y: 0, originalDate: date }));
+    const compressed = buildCompressedWeightPoints(rawTimeline, getGapCompressionDays());
+    const dateLookup = new Map(compressed.map((p, i) => [Math.round(p.x), relevantDates[i]]));
+    const datasets = fields.map(field => ({
+      label: field.label,
+      data: relevantDates.map((date, i) => {
+        const item = entryByDate.get(date);
+        if (!item) return { x: compressed[i].x, y: null };
+        const v = Number(item[field.key]);
+        return { x: compressed[i].x, y: (Number.isFinite(v) && v > 0) ? v : null };
+      }),
+      borderColor: field.color,
+      backgroundColor: field.color,
+      borderWidth: 2,
+      tension: 0.22,
+      parsing: false,
+      pointRadius: compressed.length > 220 ? 0 : 2.5,
+      pointHoverRadius: 4,
+      pointHitRadius: 10,
+      pointBorderWidth: 2,
+      fill: false,
+      spanGaps: true
+    }));
+    return { datasets, dateLookup };
+  }
+
+  function renderSegmentMuscleLbsChart() {
+    const key = 'segMuscleLbs';
+    const canvas = document.getElementById('seg-muscle-lbs-trend-chart');
+    const emptyEl = document.getElementById('seg-muscle-lbs-trend-empty');
+    if (smartScaleCharts[key]) { smartScaleCharts[key].destroy(); smartScaleCharts[key] = null; }
+    if (!canvas) return;
+
+    const fields = [
+      { key: 'segmentLeftLegMuscleLbs', label: 'Left Leg', color: '#1f8a70' },
+      { key: 'segmentRightLegMuscleLbs', label: 'Right Leg', color: '#2e86ab' },
+      { key: 'segmentLeftArmMuscleLbs', label: 'Left Arm', color: '#a23b72' },
+      { key: 'segmentRightArmMuscleLbs', label: 'Right Arm', color: '#f18f01' },
+      { key: 'segmentTrunkMuscleLbs', label: 'Trunk', color: '#7b5c3a' }
+    ];
+
+    const result = buildMultiSegmentChartDatasets(fields);
+    if (!result) { if (emptyEl) emptyEl.style.display = 'block'; return; }
+    if (emptyEl) emptyEl.style.display = 'none';
+
+    const { datasets, dateLookup } = result;
+    const activeDatasets = datasets.filter(d => d.data.some(p => p.y !== null));
+    if (!activeDatasets.length) { if (emptyEl) emptyEl.style.display = 'block'; return; }
+
+    const allVals = activeDatasets.flatMap(d => d.data.map(p => p.y).filter(y => y !== null));
+    const pad = Math.max((Math.max(...allVals) - Math.min(...allVals)) * 0.1, 1);
+
+    smartScaleCharts[key] = new Chart(canvas, {
+      type: 'line',
+      data: { datasets: activeDatasets },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: false,
+        normalized: true,
+        plugins: {
+          legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } },
+          tooltip: {
+            callbacks: {
+              title(context) {
+                if (!context.length) return '';
+                const dateForX = dateLookup.get(Math.round(context[0].parsed.x));
+                return dateForX ? stampToDateLabel(dateToStamp(dateForX)) : '';
+              },
+              label(context) {
+                if (context.parsed.y === null) return context.dataset.label + ': n/a';
+                return context.dataset.label + ': ' + Number(context.parsed.y).toFixed(1) + ' lbs';
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            type: 'linear',
+            ticks: {
+              autoSkip: true, maxTicksLimit: 8,
+              callback(value) {
+                const dateForX = dateLookup.get(Math.round(value));
+                return dateForX ? stampToDateLabel(dateToStamp(dateForX)) : '';
+              }
+            },
+            grid: { color: 'rgba(183,221,196,.45)' }
+          },
+          y: {
+            title: { display: true, text: 'Muscle (lbs)' },
+            min: Math.max(0, Math.floor(Math.min(...allVals) - pad)),
+            max: Math.ceil(Math.max(...allVals) + pad),
+            ticks: { callback(v) { return v + ' lbs'; } },
+            grid: { color: 'rgba(183,221,196,.5)' }
+          }
+        }
+      }
+    });
+  }
+
+  function renderSegmentMusclePctChart() {
+    const key = 'segMusclePct';
+    const canvas = document.getElementById('seg-muscle-pct-trend-chart');
+    const emptyEl = document.getElementById('seg-muscle-pct-trend-empty');
+    if (smartScaleCharts[key]) { smartScaleCharts[key].destroy(); smartScaleCharts[key] = null; }
+    if (!canvas) return;
+
+    const fields = [
+      { key: 'segmentLeftLegMusclePct', label: 'Left Leg', color: '#1f8a70' },
+      { key: 'segmentRightLegMusclePct', label: 'Right Leg', color: '#2e86ab' },
+      { key: 'segmentLeftArmMusclePct', label: 'Left Arm', color: '#a23b72' },
+      { key: 'segmentRightArmMusclePct', label: 'Right Arm', color: '#f18f01' },
+      { key: 'segmentTrunkMusclePct', label: 'Trunk', color: '#7b5c3a' }
+    ];
+
+    const result = buildMultiSegmentChartDatasets(fields);
+    if (!result) { if (emptyEl) emptyEl.style.display = 'block'; return; }
+    if (emptyEl) emptyEl.style.display = 'none';
+
+    const { datasets, dateLookup } = result;
+    const activeDatasets = datasets.filter(d => d.data.some(p => p.y !== null));
+    if (!activeDatasets.length) { if (emptyEl) emptyEl.style.display = 'block'; return; }
+
+    const bands = [
+      { low: 0, high: 80, shortLabel: 'Low', color: 'rgba(231, 76, 60, .10)' },
+      { low: 80, high: 115, shortLabel: 'Standard', color: 'rgba(39, 174, 96, .10)' },
+      { low: 115, high: 200, shortLabel: 'Above Std', color: 'rgba(17, 138, 178, .10)' }
+    ];
+
+    const allVals = activeDatasets.flatMap(d => d.data.map(p => p.y).filter(y => y !== null));
+    const dataMin = allVals.length ? Math.min(...allVals) : 60;
+    const dataMax = allVals.length ? Math.max(...allVals) : 140;
+    const pad = Math.max((dataMax - dataMin) * 0.08, 3);
+
+    smartScaleCharts[key] = new Chart(canvas, {
+      type: 'line',
+      plugins: [waistMilestoneBandsPlugin],
+      data: { datasets: activeDatasets },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: false,
+        normalized: true,
+        plugins: {
+          waistMilestoneBands: { bands, showLabels: true, labelColor: 'rgba(30,45,36,.78)', labelBackground: 'rgba(255,255,255,.62)' },
+          legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } },
+          tooltip: {
+            callbacks: {
+              title(context) {
+                if (!context.length) return '';
+                const dateForX = dateLookup.get(Math.round(context[0].parsed.x));
+                return dateForX ? stampToDateLabel(dateToStamp(dateForX)) : '';
+              },
+              label(context) {
+                if (context.parsed.y === null) return context.dataset.label + ': n/a';
+                return context.dataset.label + ': ' + Number(context.parsed.y).toFixed(1) + '%';
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            type: 'linear',
+            ticks: {
+              autoSkip: true, maxTicksLimit: 8,
+              callback(value) {
+                const dateForX = dateLookup.get(Math.round(value));
+                return dateForX ? stampToDateLabel(dateToStamp(dateForX)) : '';
+              }
+            },
+            grid: { color: 'rgba(183,221,196,.45)' }
+          },
+          y: {
+            title: { display: true, text: 'Muscle %' },
+            min: Math.min(55, Math.floor(dataMin - pad)),
+            max: Math.max(145, Math.ceil(dataMax + pad)),
+            ticks: { callback(v) { return v + '%'; } },
+            grid: { color: 'rgba(183,221,196,.5)' }
+          }
+        }
+      }
+    });
+  }
+
   function renderSmartScaleCharts() {
     const skeletalMuscleBands = getStableBands('Skeletal Muscle', getSkeletalMuscleBands(), [
       { low: 0, high: 65.0, shortLabel: 'Low', color: 'rgba(231, 76, 60, .12)' },
@@ -5092,6 +5368,104 @@
       minFloor: 8,
       maxCeil: 22,
       decimals: 1
+    });
+
+    const segLowerLimbPctBands = [
+      { low: 0, high: 90, shortLabel: 'Low', color: 'rgba(231, 76, 60, .10)' },
+      { low: 90, high: 110, shortLabel: 'Standard', color: 'rgba(39, 174, 96, .10)' },
+      { low: 110, high: 200, shortLabel: 'Excellent', color: 'rgba(17, 138, 178, .10)' }
+    ];
+    const segUpperLimbPctBands = [
+      { low: 0, high: 80, shortLabel: 'Low', color: 'rgba(231, 76, 60, .10)' },
+      { low: 80, high: 115, shortLabel: 'Standard', color: 'rgba(39, 174, 96, .10)' },
+      { low: 115, high: 200, shortLabel: 'Excellent', color: 'rgba(17, 138, 178, .10)' }
+    ];
+    const segTrunkPctBands = [
+      { low: 0, high: 90, shortLabel: 'Low', color: 'rgba(231, 76, 60, .10)' },
+      { low: 90, high: 110, shortLabel: 'Standard', color: 'rgba(39, 174, 96, .10)' },
+      { low: 110, high: 200, shortLabel: 'Excellent', color: 'rgba(17, 138, 178, .10)' }
+    ];
+
+    renderSmartScaleLegend(document.getElementById('seg-ll-muscle-pct-legend'), segLowerLimbPctBands);
+    renderSmartScaleLegend(document.getElementById('seg-rl-muscle-pct-legend'), segLowerLimbPctBands);
+    renderSmartScaleLegend(document.getElementById('seg-la-muscle-pct-legend'), segUpperLimbPctBands);
+    renderSmartScaleLegend(document.getElementById('seg-ra-muscle-pct-legend'), segUpperLimbPctBands);
+    renderSmartScaleLegend(document.getElementById('seg-tr-muscle-pct-legend'), segTrunkPctBands);
+
+    renderSmartMetricChart({
+      key: 'segLlLbs',
+      canvas: document.getElementById('seg-ll-muscle-lbs-chart'),
+      emptyEl: document.getElementById('seg-ll-muscle-lbs-empty'),
+      valueFromEntry: (entry) => entry.segmentLeftLegMuscleLbs,
+      label: 'Left Leg Muscle', yTitle: 'Muscle (lbs)', unit: 'lbs', color: '#1f8a70', decimals: 1
+    });
+    renderSmartMetricChart({
+      key: 'segRlLbs',
+      canvas: document.getElementById('seg-rl-muscle-lbs-chart'),
+      emptyEl: document.getElementById('seg-rl-muscle-lbs-empty'),
+      valueFromEntry: (entry) => entry.segmentRightLegMuscleLbs,
+      label: 'Right Leg Muscle', yTitle: 'Muscle (lbs)', unit: 'lbs', color: '#2e86ab', decimals: 1
+    });
+    renderSmartMetricChart({
+      key: 'segLaLbs',
+      canvas: document.getElementById('seg-la-muscle-lbs-chart'),
+      emptyEl: document.getElementById('seg-la-muscle-lbs-empty'),
+      valueFromEntry: (entry) => entry.segmentLeftArmMuscleLbs,
+      label: 'Left Arm Muscle', yTitle: 'Muscle (lbs)', unit: 'lbs', color: '#a23b72', decimals: 1
+    });
+    renderSmartMetricChart({
+      key: 'segRaLbs',
+      canvas: document.getElementById('seg-ra-muscle-lbs-chart'),
+      emptyEl: document.getElementById('seg-ra-muscle-lbs-empty'),
+      valueFromEntry: (entry) => entry.segmentRightArmMuscleLbs,
+      label: 'Right Arm Muscle', yTitle: 'Muscle (lbs)', unit: 'lbs', color: '#f18f01', decimals: 1
+    });
+    renderSmartMetricChart({
+      key: 'segTrLbs',
+      canvas: document.getElementById('seg-tr-muscle-lbs-chart'),
+      emptyEl: document.getElementById('seg-tr-muscle-lbs-empty'),
+      valueFromEntry: (entry) => entry.segmentTrunkMuscleLbs,
+      label: 'Trunk Muscle', yTitle: 'Muscle (lbs)', unit: 'lbs', color: '#7b5c3a', decimals: 1
+    });
+    renderSmartMetricChart({
+      key: 'segLlPct',
+      canvas: document.getElementById('seg-ll-muscle-pct-chart'),
+      emptyEl: document.getElementById('seg-ll-muscle-pct-empty'),
+      valueFromEntry: (entry) => entry.segmentLeftLegMusclePct,
+      label: 'Left Leg Muscle %', yTitle: 'Muscle %', unit: '%', color: '#1f8a70',
+      bands: segLowerLimbPctBands, minFloor: 60, maxCeil: 140, decimals: 1
+    });
+    renderSmartMetricChart({
+      key: 'segRlPct',
+      canvas: document.getElementById('seg-rl-muscle-pct-chart'),
+      emptyEl: document.getElementById('seg-rl-muscle-pct-empty'),
+      valueFromEntry: (entry) => entry.segmentRightLegMusclePct,
+      label: 'Right Leg Muscle %', yTitle: 'Muscle %', unit: '%', color: '#2e86ab',
+      bands: segLowerLimbPctBands, minFloor: 60, maxCeil: 140, decimals: 1
+    });
+    renderSmartMetricChart({
+      key: 'segLaPct',
+      canvas: document.getElementById('seg-la-muscle-pct-chart'),
+      emptyEl: document.getElementById('seg-la-muscle-pct-empty'),
+      valueFromEntry: (entry) => entry.segmentLeftArmMusclePct,
+      label: 'Left Arm Muscle %', yTitle: 'Muscle %', unit: '%', color: '#a23b72',
+      bands: segUpperLimbPctBands, minFloor: 55, maxCeil: 145, decimals: 1
+    });
+    renderSmartMetricChart({
+      key: 'segRaPct',
+      canvas: document.getElementById('seg-ra-muscle-pct-chart'),
+      emptyEl: document.getElementById('seg-ra-muscle-pct-empty'),
+      valueFromEntry: (entry) => entry.segmentRightArmMusclePct,
+      label: 'Right Arm Muscle %', yTitle: 'Muscle %', unit: '%', color: '#f18f01',
+      bands: segUpperLimbPctBands, minFloor: 55, maxCeil: 145, decimals: 1
+    });
+    renderSmartMetricChart({
+      key: 'segTrPct',
+      canvas: document.getElementById('seg-tr-muscle-pct-chart'),
+      emptyEl: document.getElementById('seg-tr-muscle-pct-empty'),
+      valueFromEntry: (entry) => entry.segmentTrunkMusclePct,
+      label: 'Trunk Muscle %', yTitle: 'Muscle %', unit: '%', color: '#7b5c3a',
+      bands: segTrunkPctBands, minFloor: 60, maxCeil: 140, decimals: 1
     });
   }
 
