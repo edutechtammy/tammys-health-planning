@@ -4635,7 +4635,8 @@
       bands,
       minFloor,
       maxCeil,
-      decimals = 1
+      decimals = 1,
+      tickDecimals = null
     } = config;
 
     if (smartScaleCharts[key]) {
@@ -4763,6 +4764,9 @@
             max: Number.isFinite(maxCeil) ? maxCeil : (maxValue + yPadding),
             ticks: {
               callback(value) {
+                if (Number.isFinite(tickDecimals)) {
+                  return Number(value).toFixed(tickDecimals).replace(/\.0+$/, '') + ' ' + unit;
+                }
                 return value + ' ' + unit;
               }
             },
@@ -5411,7 +5415,7 @@
       canvas: document.getElementById('seg-la-muscle-lbs-chart'),
       emptyEl: document.getElementById('seg-la-muscle-lbs-empty'),
       valueFromEntry: (entry) => entry.segmentLeftArmMuscleLbs,
-      label: 'Left Arm Muscle', yTitle: 'Muscle (lbs)', unit: 'lbs', color: '#a23b72', decimals: 1
+      label: 'Left Arm Muscle', yTitle: 'Muscle (lbs)', unit: 'lbs', color: '#a23b72', decimals: 1, tickDecimals: 1
     });
     renderSmartMetricChart({
       key: 'segRaLbs',
@@ -5425,7 +5429,7 @@
       canvas: document.getElementById('seg-tr-muscle-lbs-chart'),
       emptyEl: document.getElementById('seg-tr-muscle-lbs-empty'),
       valueFromEntry: (entry) => entry.segmentTrunkMuscleLbs,
-      label: 'Trunk Muscle', yTitle: 'Muscle (lbs)', unit: 'lbs', color: '#7b5c3a', decimals: 1
+      label: 'Trunk Muscle', yTitle: 'Muscle (lbs)', unit: 'lbs', color: '#7b5c3a', decimals: 1, tickDecimals: 1
     });
     renderSmartMetricChart({
       key: 'segLlPct',
