@@ -7457,6 +7457,7 @@ const CARD_MACROS = {
   'Roasted Broccoli with Bone Broth Mozzarella Cheese Sauce': { net: '~8g/serving', sat: '~5g/serving' },
   'Afternoon MCT Coffee — Decaf Arabica, Ceylon Cinnamon, MCT Oil': { net: '~2g/serving', sat: '~2g/serving' },
   'Skim Milk Drink (1.5 cup serving)': { net: '~18g/serving', sat: '~0.3g/serving' },
+  'Spinach (10g fresh/raw serving)': { net: '~0.3g/serving', sat: '~0g/serving' },
   'Savory Herb Egg White & Cottage Cheese Cloud Bowl': { net: '~3g/serving', sat: '~2.1g/serving' },
   'Roasted Whole Artichoke with Garlic EVOO Dipping Sauce': { net: '~8g/serving', sat: '~1g/serving' },
   '30-Minute Homemade Mozzarella — Marinated & Baked Sticks (GF)': { net: '~1g/serving', sat: '~4g/serving' },
@@ -7629,7 +7630,17 @@ function loadPantry() {
   const saved = localStorage.getItem(PANTRY_LS_KEY);
   if (saved) {
     try {
-      pantryChecked = new Set(JSON.parse(saved));
+      const savedValues = JSON.parse(saved);
+      pantryChecked = new Set(Array.isArray(savedValues) ? savedValues : []);
+
+      // A stale or empty saved list means the user has no usable pantry selection.
+      // Re-enable all currently known pantry items, rather than hiding every card.
+      if (pantryChecked.size === 0) {
+        pantryChecked = allPantryKeys();
+        savePantry();
+        return;
+      }
+
       // Auto-add any new pantry items that weren't in the saved list
       // (new ingredients added to PANTRY_GROUPS will always default to checked)
       let added = false;
@@ -7682,7 +7693,22 @@ function buildPantryPanel() {
 // ── Group-level controls ────────────────────────────────────────────────────
 function setPantryGroup(groupKey, val) {
   const container = document.getElementById('pantry-' + groupKey);
-  if (!container) return;
+  const group = PANTRY_GROUPS[groupKey];
+
+  // Set the underlying state directly, even if the checkbox controls have not rendered yet.
+  if (group) {
+    group.items.forEach(item => {
+      const key = item.toLowerCase();
+      if (val) pantryChecked.add(key); else pantryChecked.delete(key);
+    });
+  }
+
+  if (!container) {
+    savePantry();
+    applyAllFilters();
+    return;
+  }
+
   container.querySelectorAll('input[type="checkbox"]').forEach(cb => {
     cb.checked = val;
     if (val) pantryChecked.add(cb.dataset.pkey); else pantryChecked.delete(cb.dataset.pkey);
@@ -7692,6 +7718,8 @@ function setPantryGroup(groupKey, val) {
 }
 
 function setAllPantry(val) {
+  const hasCheckboxes = document.querySelector('#pantry-panel input[type="checkbox"]');
+  if (!hasCheckboxes) buildPantryPanel();
   Object.keys(PANTRY_GROUPS).forEach(k => setPantryGroup(k, val));
 }
 
@@ -8135,7 +8163,7 @@ function addNutrientTargetBadges() {
     const omega3Value = Number.isFinite(explicitOmega3) && explicitOmega3 > 0
       ? explicitOmega3
       : Number(omega3Entry?.value ?? est.omega3Mg);
-    const satFatValue = Number.isFinite(explicitSatFat) && explicitSatFat > 0
+    const satFatValue = card.hasAttribute('data-satfat-g')
       ? explicitSatFat
       : Number(satFatEntry?.value ?? (!isMacroException ? est.satfatG : 0));
     const netCarbsValue = Number.isFinite(explicitNetCarbs) && explicitNetCarbs > 0
@@ -10776,6 +10804,10 @@ function resetRecipeFilters() {
   activeConditionTag = 'all';
   activeRecipeCategory = 'all';
   activeRecipeSearch = '';
+
+  if (document.querySelectorAll('[data-pkey]').length === 0) {
+    buildPantryPanel();
+  }
 
   const categorySelect = document.getElementById('recipe-category');
   if (categorySelect) categorySelect.value = 'all';
