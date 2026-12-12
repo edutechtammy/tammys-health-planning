@@ -1095,6 +1095,34 @@
           </article>
           <!-- BICEP_CURL_CARD_END -->
 
+          <!-- HAMMER_CURL_CARD_START -->
+          <article class="exercise-card" data-category="dumbbell" data-equipment="dumbbell" data-exercise-id="hammer_curl">
+            <div class="exercise-visual" aria-label="Hammer Curl visual">
+              <img src="exercise-illustrations/resistance/hammer-curl.png" alt="Hammer Curl" />
+              <span class="exercise-visual-label">Hammer Curl</span>
+            </div>
+            <div class="exercise-visual" aria-label="Hammer Curl muscle map visual">
+              <img src="exercise-illustrations/resistance/muscles-dumbbell-hammer-curl.png" alt="Hammer Curl Muscle Map" />
+              <span class="exercise-visual-label">Brachialis · Brachioradialis · Biceps</span>
+            </div>
+            <div class="exercise-body">
+              <div class="exercise-header">
+                <h3 class="exercise-name">Dumbbell Hammer Curl</h3>
+                <span class="exercise-chip">Dumbbells</span>
+              </div>
+              <div class="exercise-meta">
+                <div class="meta"><label>Targets</label><span class="muscle">Brachialis · Brachioradialis · Biceps</span></div>
+                <div class="meta"><label>Sets × Reps</label><p>3 × 10–15</p></div>
+                <div class="meta"><label>Why</label><p>Builds biceps, brachialis, and forearm strength to support pulling movements and improve grip and carry capacity.</p></div>
+                <div class="meta"><label>Form focus</label><p>Keep the palms facing inward in a neutral grip throughout the movement. Keep elbows near your sides and lower with control.</p></div>
+              </div>
+              <div class="exercise-actions">
+                <button class="btn add-day-btn" type="button" data-add-exercise="hammer_curl">+ Add to Day</button>
+              </div>
+            </div>
+          </article>
+          <!-- HAMMER_CURL_CARD_END -->
+
           <!-- FARMER_CARRY_CARD_START -->
           <article class="exercise-card" data-category="dumbbell" data-equipment="dumbbell" data-exercise-id="farmer_carry">
             <div class="exercise-visual" aria-label="Farmer's Carry visual">
@@ -1398,6 +1426,7 @@
       bentover_dumbbell_row: { lats: 19, traps: 12, rear_delts: 9, biceps: 13, erectors: 5, 'rhomboid-right': 11, 'rhomboid-left': 11, lower_back_right: 5, lower_back_left: 5 },
       forearm_curl: { forearm: 14, biceps: 8 },
       bicep_curl: { biceps: 18, forearm: 8, front_delts: 3 },
+      hammer_curl: { biceps: 18, forearm: 8, front_delts: 3 },
       farmer_carry: { forearm: 18, traps: 12, abs: 10, erectors: 8, lats: 7, biceps: 5 }
     };
 
@@ -1416,6 +1445,7 @@
       'bentover_dumbbell_row',
       'forearm_curl',
       'bicep_curl',
+      'hammer_curl',
       'farmer_carry'
     ]);
     function getWeightedExerciseCards() {
@@ -1584,7 +1614,7 @@
           unchangedCount += 1;
         } else {
           replacedCount += 1;
-        }
+ }
       });
 
       return {
