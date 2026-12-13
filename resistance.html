@@ -643,6 +643,8 @@
 
     <br>
 
+    <!-- ------------------------ EXERCISE FILTERS ----------------------------- -->
+
     <div class="exercise-filter">
       <label for="exercise-category-filter">Exercise category</label>
       <select id="exercise-category-filter" aria-label="Filter exercises by category">
@@ -669,7 +671,7 @@
       </select>
       <label for="exercise-name-search">Search by name</label>
       <input id="exercise-name-search" type="search" placeholder="Type exercise name..." aria-label="Search exercise cards by name" />
-      <div class="exercise-filter-note">Category, level, and name search can be used together.</div>
+      <div class="exercise-filter-note">Category (including muscle groups), level, and name search can be used together.</div>
     </div>
 
     <!--     ------------------------------------------------     -->
@@ -2718,13 +2720,113 @@
       rebuildMuscleMapFromLog();
     }
 
+    function normalizeMuscleGroupLabel(value) {
+      return String(value || '').replace(/\s+/g, ' ').trim();
+    }
+
+    function muscleGroupSlug(label) {
+      return normalizeMuscleGroupLabel(label)
+        .toLowerCase()
+        .replace(/&/g, ' and ')
+        .replace(/[^a-z0-9]+/g, '_')
+        .replace(/^_+|_+$/g, '');
+    }
+
+    function extractMuscleGroupsFromCard(card) {
+      const groups = new Map();
+      const encoded = String(card.dataset.muscles || '').trim();
+
+      if (encoded) {
+        encoded
+          .split(/[|,;]+/)
+          .map(part => normalizeMuscleGroupLabel(part))
+          .filter(Boolean)
+          .forEach(label => {
+            const slug = muscleGroupSlug(label);
+            if (!slug) return;
+            if (!groups.has(slug)) groups.set(slug, label);
+          });
+        return groups;
+      }
+
+      card.querySelectorAll('.exercise-meta .muscle').forEach(node => {
+        const raw = node.textContent || '';
+        raw
+          .split(/[·,;|]+/)
+          .map(part => normalizeMuscleGroupLabel(part))
+          .filter(Boolean)
+          .forEach(label => {
+            const slug = muscleGroupSlug(label);
+            if (!slug) return;
+            if (!groups.has(slug)) groups.set(slug, label);
+          });
+      });
+      return groups;
+    }
+
+    function buildExerciseCategoryMuscleOptions() {
+      const categoryFilter = document.getElementById('exercise-category-filter');
+      if (!categoryFilter) return;
+
+      const cards = [...document.querySelectorAll('.exercise-card[data-category]')];
+      const muscles = new Map();
+
+      cards.forEach(card => {
+        const cardMuscles = extractMuscleGroupsFromCard(card);
+        const slugs = [];
+
+        cardMuscles.forEach((label, slug) => {
+          slugs.push(slug);
+          if (!muscles.has(slug)) muscles.set(slug, label);
+        });
+
+        card.dataset.muscleGroups = slugs.join('|');
+      });
+
+      let group = categoryFilter.querySelector('optgroup[data-muscle-group-options="true"]');
+      if (!group) {
+        group = document.createElement('optgroup');
+        group.label = 'Muscle Groups';
+        group.setAttribute('data-muscle-group-options', 'true');
+        categoryFilter.appendChild(group);
+      }
+
+      group.innerHTML = '';
+
+      [...muscles.entries()]
+        .sort((a, b) => a[1].localeCompare(b[1]))
+        .forEach(([slug, label]) => {
+          const option = document.createElement('option');
+          option.value = `muscle:${slug}`;
+          option.textContent = label;
+          group.appendChild(option);
+        });
+    }
+
+    function matchesCategoryFilter(card, selectedCategory) {
+      if (selectedCategory === 'all') return true;
+
+      if (selectedCategory.startsWith('muscle:')) {
+        const selectedMuscle = selectedCategory.slice('muscle:'.length);
+        const available = String(card.dataset.muscleGroups || '').split('|').filter(Boolean);
+        return available.includes(selectedMuscle);
+      }
+
+      if (selectedCategory === 'bodyweight') return card.dataset.equipment === 'none';
+      if (selectedCategory === 'dumbbell') return card.dataset.equipment === 'dumbbell';
+      if (selectedCategory === 'band') return card.dataset.equipment === 'band';
+
+      return card.dataset.category === selectedCategory;
+    }
+
     function applyExerciseFilters(selectedCategory, selectedLevel, searchTerm) {
       const cards = document.querySelectorAll('.exercise-card[data-category]');
       const normalizedSearch = String(searchTerm || '').trim().toLowerCase();
+      const requestedCategory = String(selectedCategory || 'all').trim().toLowerCase();
       const requestedLevel = String(selectedLevel || 'all').trim().toLowerCase();
 
       cards.forEach(card => {
-        const categoryMatch = selectedCategory === 'all' || card.dataset.category === selectedCategory;
+        const categoryMatch = matchesCategoryFilter(card, requestedCategory);
         const cardLevel = String(card.dataset.level || 'beginner').trim().toLowerCase();
         const levelMatch = requestedLevel === 'all' || cardLevel === requestedLevel;
         const cardName = card.querySelector('.exercise-name')?.textContent?.trim().toLowerCase() || '';
@@ -3065,6 +3167,7 @@
     const exerciseLevelFilter = document.getElementById('exercise-level-filter');
     const exerciseLoadUnit = document.getElementById('exercise-load-unit');
     const exerciseNameSearch = document.getElementById('exercise-name-search');
+    buildExerciseCategoryMuscleOptions();
     function refreshExerciseFilters() {
       applyExerciseFilters(exerciseCategoryFilter?.value || 'all', exerciseLevelFilter?.value || 'all', exerciseNameSearch?.value || '');
     }
