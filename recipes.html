@@ -1709,6 +1709,47 @@
     </div>
 
     <!-- ═══════════════════════════════════════════════
+         RESTAURANT ORDER — HILI'S CLASSIC RIBEYE MEAL
+    ═══════════════════════════════════════════════ -->
+    <div class="recipe-card" data-conditions="celiac dp liver kidney"
+      data-planner-key="hilis-classic-ribeye-loaded-baked-potato-broccoli" data-nutrient-key="hilis-classic-ribeye-loaded-baked-potato-broccoli"
+      data-calories="1051" data-netcarbs-g="28" data-satfat-g="29.7" data-protein-g="76"
+      data-sodium-mg="3030" data-viscous-fiber-g="1">
+      <div class="recipe-card-img">🥩🥔🥦</div>
+      <div class="recipe-card-body">
+        <div class="recipe-card-title">Hili's — Classic Ribeye Meal with Loaded Baked Potato &amp; Broccoli</div>
+        <div class="recipe-card-meta">
+          <span>🍽 Restaurant order</span>
+          <span>🥩 Thick ribeye steak</span>
+          <span>🥔 Loaded baked potato</span>
+        </div>
+        <div class="badge-row">
+          <span class="badge badge-dp">DP / Blood Sugar</span>
+          <span class="badge badge-liver">Fatty Liver — high saturated-fat meal</span>
+          <span class="badge badge-kidney">Kidney Stone — high sodium</span>
+          <span class="badge badge-celiac">Celiac / GF</span>
+        </div>
+        <p class="recipe-card-ingredients">thick ribeye steak ⋅ loaded baked potato ⋅ broccoli</p>
+        <div class="recipe-card-trigger">
+          <span class="trigger-pill"><strong>Calories:</strong> 1,051</span>
+          <span class="trigger-pill"><strong>Protein:</strong> 76g</span>
+          <span class="trigger-pill"><strong>Total carbs:</strong> 33g</span>
+          <span class="trigger-pill"><strong>Fiber:</strong> 5g</span>
+          <span class="trigger-pill warning"><strong>Net carbs:</strong> ~28g</span>
+          <span class="trigger-pill warning"><strong>Saturated fat:</strong> 29.7g</span>
+          <span class="trigger-pill warning"><strong>Sodium:</strong> 3,030mg</span>
+        </div>
+        <div class="recipe-card-desc">
+          <p>A complete restaurant plate with a thick ribeye steak, loaded baked potato, and broccoli. Published component data add to approximately <strong>1,051 calories</strong>, <strong>76g protein</strong>, <strong>66g total fat</strong>, <strong>29.7g saturated fat</strong>, <strong>3g trans fat</strong>, <strong>185mg cholesterol</strong>, <strong>3,030mg sodium</strong>, <strong>33g total carbohydrate</strong>, and <strong>5g fiber</strong>.</p>
+          <p><span class="badge badge-dp">DP / Blood Sugar</span> The potato provides most of the meal's carbohydrate, but protein and fat are very high. Estimated net carbohydrate is about <strong>28g</strong> when conventional total-carbohydrate-minus-fiber arithmetic is used. Test your individual glucose response and do not assume restaurant portions or preparation are identical.</p>
+          <p><span class="badge badge-liver">Fatty Liver</span> This is a high-saturated-fat meal (about 29.7g); it is best treated as an occasional restaurant choice rather than a routine liver-supportive plate.</p>
+          <p><span class="badge badge-kidney">Kidney Stone</span> The total published sodium is very high at about 3,030mg. Broccoli and the steak contain no ingredient-level oxalate data here, so sodium and overall portion size are the main cautions.</p>
+          <p><span class="badge badge-celiac">Celiac / GF</span> The three listed components do not inherently contain gluten, but restaurant cross-contact and potato or steak seasonings should be confirmed with the restaurant.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════
          RECIPE — CRACKER & BREAD SPREAD ALTERNATIVES
     ═══════════════════════════════════════════════ -->
     <div class="recipe-card" data-conditions="apoe4 celiac dp liver mthfr kidney" data-oxalate="low"
@@ -6698,7 +6739,7 @@ const PANTRY_GROUPS = {
     items: [
       'A2 Brand Milk','A2 cream','asparagus','bell pepper','bone broth','bones','broccoli',
       'cabbage','cantaloupe','capers','cauliflower','celery','chicken','chicken livers',
-      'cucumber','eggs','Farm Fresh Milk','beef','ground beef','ground turkey','turkey','mackerel','beef steak',
+      'cucumber','eggs','Farm Fresh Milk','beef','ground beef','ground turkey','turkey','mackerel','beef steak','thick ribeye steak',
       'green lentils','lentils','kidney beans',
       'feta','heavy cream','jalapeño','kefir','kale','labneh','liquid rennet','milk','skim milk','mozzarella','spinach',
       'mushrooms','parmesan','pimento','pork shoulder','salmon','shrimp','snow crab clusters','snow crab',
@@ -6717,6 +6758,7 @@ const PANTRY_GROUPS = {
       'nutritional yeast','fortified nutritional yeast',
       'macadamia nuts',
       'Ceylon cinnamon','chamomile','chili powder','citric acid','cocoa','coconut aminos',
+      'Hili\'s Classic Ribeye Meal','ribeye steak','loaded baked potato',
       'coconut flakes','coconut sugar','coriander','cumin','dried rosemary','dried thyme',
       'dark chocolate chips','Lily\'s Stevia Sweetened Dark Chocolate Chips','chocolate chips','gluten-free chocolate chip cookies','Tate\'s Bake Shop GF Chocolate Chip Cookies','decaf coffee','dill','Dijon mustard','dried chili','dry milk powder','EVOO',
       'extra virgin olive oil','fennel','flax seed','Fuji apple','garlic','ginger','great northern beans','green split peas','green peas','herbs','hibiscus','honey',
@@ -7118,6 +7160,7 @@ const EXPLICIT_CATEGORY_TITLES = {
     'Turkey Meatloaf with Smoky-Sweet Tomato Glaze',
     'Garlic Beef & Broccoli Bowl',
     'Soules Kitchen Fajita Steak',
+    'Hili\'s — Classic Ribeye Meal with Loaded Baked Potato & Broccoli',
     'Marketside Cheddar & Bacon Angus Beef 1/3 lb Patty'
   ],
   chicken: [
@@ -7416,6 +7459,8 @@ const CARD_MACROS = {
   'Allulose Lemonade — Endocrine-Active Lemonade': { net: '~2-3g/serving', sat: '~0g/serving' },
   'Mulled ACV Cider-Style Sipper — Holiday Beverage': { net: '~4g/serving', sat: '~0g/serving' },
   'Small-Batch Almond Oil Mayo': { net: '~0g/serving', sat: '~1g/serving' },
+  'Taziki Texarkana — Grilled Salmon with Herbed Potatoes & Mediterranean Salad': { net: '~31g/meal', sat: '~7.5g/meal' },
+  'Hili\'s — Classic Ribeye Meal with Loaded Baked Potato & Broccoli': { net: '~28g/meal', sat: '~29.7g/meal' },
   'Cracker & Bread Spread Alternatives — Mediterranean Olive Salad Salmon': { net: '~0.8g/serving', sat: '~1.1g/serving' },
   'Cracker & Bread Spread Alternatives — Sardine or Smoked Salmon Paté': { net: '~0.4g/serving', sat: '~2.0g/serving' },
   'Cracker & Bread Spread Alternatives — Roasted Garlic & Onion Confit': { net: '~3.0g/serving', sat: '~0.3g/serving' },
