@@ -612,6 +612,8 @@
           </div>
         </div>
 
+          
+
         <div class="muscle-controls">
           <h4>Apply exercise stimulus</h4>
           <div class="week-log-header">
@@ -1220,6 +1222,34 @@
           </article>
           <!-- FARMER_CARRY_CARD_END -->
 
+          <!-- STRAIGHT_LEG_SITUP_CARD_START -->
+          <article class="exercise-card" data-category="dumbbell" data-equipment="dumbbell" data-exercise-id="straight_leg_situp" data-level="intermediate">
+            <div class="exercise-visual" aria-label="Straight-Legged Sit-Up visual">
+              <img src="exercise-illustrations/resistance/straight-leg-situp.png" alt="Straight-Legged Sit-Up" />
+              <span class="exercise-visual-label">Straight-Legged Sit-Up</span>
+            </div>
+            <div class="exercise-visual" aria-label="Straight-Legged Sit-Up muscle map visual">
+              <img src="exercise-illustrations/resistance/muscles-straight-legged-sit-up.png" alt="Straight-Legged Sit-Up Muscle Map" />
+              <span class="exercise-visual-label">Abdominals · Hip flexors</span>
+            </div>
+            <div class="exercise-body">
+              <div class="exercise-header">
+                <h3 class="exercise-name">Straight-Legged Sit-Up</h3>
+                <span class="exercise-chip">Dumbbells / Bodyweight</span>
+              </div>
+              <div class="exercise-meta">
+                <div class="meta"><label>Targets</label><span class="muscle">Abdominal muscles · Hip flexors</span></div>
+                <div class="meta"><label>Sets × Reps</label><p>2–3 × 8–12</p></div>
+                <div class="meta"><label>How to do it</label><p>Lie flat with the legs fully straight and relaxed. Place the hands on the chest, then exhale and squeeze the abdominals to lift the upper body until it is perpendicular to the floor. Lower slowly to the starting position with control.</p></div>
+                <div class="meta"><label>Form focus</label><p>Keep the hands off the back of the head. Exhale as if blowing out candles during the lift, avoid pulling on the neck, and stop if the lower back begins to strain.</p></div>
+              </div>
+              <div class="exercise-actions">
+                <button class="btn add-day-btn" type="button" data-add-exercise="straight_leg_situp">+ Add to Day</button>
+              </div>
+            </div>
+          </article>
+          <!-- STRAIGHT_LEG_SITUP_CARD_END -->
+
         </div>
       </div>
     </div>
@@ -1497,7 +1527,8 @@
       forearm_curl: { forearm: 14, biceps: 8 },
       bicep_curl: { biceps: 18, forearm: 8, front_delts: 3 },
       hammer_curl: { biceps: 18, forearm: 8, front_delts: 3 },
-      farmer_carry: { forearm: 18, traps: 12, abs: 10, erectors: 8, lats: 7, biceps: 5 }
+      farmer_carry: { forearm: 18, traps: 12, abs: 10, erectors: 8, lats: 7, biceps: 5 },
+      straight_leg_situp: { abs: 22, hip_flexors: 10, erectors: 3, lower_back_right: 2, lower_back_left: 2 }
     };
 
     let activeDay = getDayKey(new Date());
@@ -1516,7 +1547,8 @@
       'forearm_curl',
       'bicep_curl',
       'hammer_curl',
-      'farmer_carry'
+      'farmer_carry',
+      'straight_leg_situp'
     ]);
     function getWeightedExerciseCards() {
       return [...document.querySelectorAll('.exercise-card[data-exercise-id]')].filter(card => {
@@ -3124,6 +3156,7 @@
         const timerId = window.setTimeout(() => {
           button.classList.remove('is-added');
           button.textContent = button.dataset.originalLabel || '+ Add to Day';
+         
           delete button.dataset.feedbackTimer;
         }, 950);
         button.dataset.feedbackTimer = String(timerId);
