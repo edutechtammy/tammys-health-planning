@@ -7143,6 +7143,65 @@ window.RECIPE_PANEL_NUTRIENTS = {
       }
     }
   },
+  "recipe-sugar-shift-a2-whole-milk-yogurt.html": {
+    "calories": {
+      "display": "137 kcal",
+      "value": 137.0,
+      "unit": "kcal",
+      "name": "Calories",
+      "estimated": false
+    },
+    "proteinG": {
+      "display": "7.4 g",
+      "value": 7.4,
+      "unit": "g",
+      "name": "Protein — satiety",
+      "estimated": false
+    },
+    "satfatG": {
+      "display": "4.4 g",
+      "value": 4.4,
+      "unit": "g",
+      "name": "Saturated fat",
+      "estimated": false
+    },
+    "mufaG": {
+      "display": "0.7 g",
+      "value": 0.7,
+      "unit": "g",
+      "name": "MUFAs",
+      "estimated": false
+    },
+    "omega3": {
+      "display": "20 mg",
+      "value": 20.0,
+      "unit": "mg",
+      "name": "Omega-3",
+      "estimated": false
+    },
+    "omega3Mg": {
+      "display": "20 mg",
+      "value": 20.0,
+      "unit": "mg",
+      "name": "Omega-3",
+      "estimated": false
+    },
+    "glycemic": {
+      "gl": {
+        "display": "",
+        "value": 0,
+        "unit": "GL",
+        "name": "Glycemic Load — per serving",
+        "estimated": false
+      },
+      "foodTest": {
+        "unit": "mg/dL_delta",
+        "baseline": 0,
+        "points": [],
+        "notes": ""
+      }
+    }
+  },
   "recipe-chop-chop-salad.html": {
     "calories": {
       "display": "~200 kcals",
