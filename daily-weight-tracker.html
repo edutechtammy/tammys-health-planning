@@ -1293,6 +1293,41 @@
         <div class="smart-scale-empty" id="seg-tr-muscle-lbs-empty">Add trunk muscle (lbs) values to render this trend.</div>
       </div>
       <div class="smart-scale-card">
+        <div class="smart-scale-title">Left Leg Fat Trend (lbs)</div>
+        <div class="smart-scale-chart-wrap">
+          <canvas id="seg-ll-fat-lbs-chart"></canvas>
+        </div>
+        <div class="smart-scale-empty" id="seg-ll-fat-lbs-empty">Add left leg fat (lbs) values to render this trend.</div>
+      </div>
+      <div class="smart-scale-card">
+        <div class="smart-scale-title">Right Leg Fat Trend (lbs)</div>
+        <div class="smart-scale-chart-wrap">
+          <canvas id="seg-rl-fat-lbs-chart"></canvas>
+        </div>
+        <div class="smart-scale-empty" id="seg-rl-fat-lbs-empty">Add right leg fat (lbs) values to render this trend.</div>
+      </div>
+      <div class="smart-scale-card">
+        <div class="smart-scale-title">Left Arm Fat Trend (lbs)</div>
+        <div class="smart-scale-chart-wrap">
+          <canvas id="seg-la-fat-lbs-chart"></canvas>
+        </div>
+        <div class="smart-scale-empty" id="seg-la-fat-lbs-empty">Add left arm fat (lbs) values to render this trend.</div>
+      </div>
+      <div class="smart-scale-card">
+        <div class="smart-scale-title">Right Arm Fat Trend (lbs)</div>
+        <div class="smart-scale-chart-wrap">
+          <canvas id="seg-ra-fat-lbs-chart"></canvas>
+        </div>
+        <div class="smart-scale-empty" id="seg-ra-fat-lbs-empty">Add right arm fat (lbs) values to render this trend.</div>
+      </div>
+      <div class="smart-scale-card">
+        <div class="smart-scale-title">Trunk Fat Trend (lbs)</div>
+        <div class="smart-scale-chart-wrap">
+          <canvas id="seg-tr-fat-lbs-chart"></canvas>
+        </div>
+        <div class="smart-scale-empty" id="seg-tr-fat-lbs-empty">Add trunk fat (lbs) values to render this trend.</div>
+      </div>
+      <div class="smart-scale-card">
         <div class="smart-scale-title">Left Leg Muscle % Trend</div>
         <div class="smart-scale-chart-wrap">
           <canvas id="seg-ll-muscle-pct-chart"></canvas>
@@ -1651,6 +1686,11 @@
     segLaLbs: null,
     segRaLbs: null,
     segTrLbs: null,
+    segLlFatLbs: null,
+    segRlFatLbs: null,
+    segLaFatLbs: null,
+    segRaFatLbs: null,
+    segTrFatLbs: null,
     segLlPct: null,
     segRlPct: null,
     segLaPct: null,
@@ -5466,6 +5506,41 @@
       emptyEl: document.getElementById('seg-tr-muscle-lbs-empty'),
       valueFromEntry: (entry) => entry.segmentTrunkMuscleLbs,
       label: 'Trunk Muscle', yTitle: 'Muscle (lbs)', unit: 'lbs', color: '#7b5c3a', decimals: 1, tickDecimals: 1
+    });
+    renderSmartMetricChart({
+      key: 'segLlFatLbs',
+      canvas: document.getElementById('seg-ll-fat-lbs-chart'),
+      emptyEl: document.getElementById('seg-ll-fat-lbs-empty'),
+      valueFromEntry: (entry) => entry.segmentLeftLegFatLbs,
+      label: 'Left Leg Fat', yTitle: 'Fat (lbs)', unit: 'lbs', color: '#ba4a00', decimals: 1, tickDecimals: 0
+    });
+    renderSmartMetricChart({
+      key: 'segRlFatLbs',
+      canvas: document.getElementById('seg-rl-fat-lbs-chart'),
+      emptyEl: document.getElementById('seg-rl-fat-lbs-empty'),
+      valueFromEntry: (entry) => entry.segmentRightLegFatLbs,
+      label: 'Right Leg Fat', yTitle: 'Fat (lbs)', unit: 'lbs', color: '#cb4335', decimals: 1
+    });
+    renderSmartMetricChart({
+      key: 'segLaFatLbs',
+      canvas: document.getElementById('seg-la-fat-lbs-chart'),
+      emptyEl: document.getElementById('seg-la-fat-lbs-empty'),
+      valueFromEntry: (entry) => entry.segmentLeftArmFatLbs,
+      label: 'Left Arm Fat', yTitle: 'Fat (lbs)', unit: 'lbs', color: '#9c640c', decimals: 1
+    });
+    renderSmartMetricChart({
+      key: 'segRaFatLbs',
+      canvas: document.getElementById('seg-ra-fat-lbs-chart'),
+      emptyEl: document.getElementById('seg-ra-fat-lbs-empty'),
+      valueFromEntry: (entry) => entry.segmentRightArmFatLbs,
+      label: 'Right Arm Fat', yTitle: 'Fat (lbs)', unit: 'lbs', color: '#af601a', decimals: 1, tickDecimals: 0
+    });
+    renderSmartMetricChart({
+      key: 'segTrFatLbs',
+      canvas: document.getElementById('seg-tr-fat-lbs-chart'),
+      emptyEl: document.getElementById('seg-tr-fat-lbs-empty'),
+      valueFromEntry: (entry) => entry.segmentTrunkFatLbs,
+      label: 'Trunk Fat', yTitle: 'Fat (lbs)', unit: 'lbs', color: '#935116', decimals: 1, tickDecimals: 0
     });
     renderSmartMetricChart({
       key: 'segLlPct',
