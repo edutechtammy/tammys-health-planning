@@ -1068,23 +1068,23 @@
       </div>
       <div class="field">
         <label for="w-seg-ll-fat-pct">Left Leg Fat %</label>
-        <input type="number" id="w-seg-ll-fat-pct" step="0.1" min="0" max="300" placeholder="e.g. 132.4" />
+        <input type="number" id="w-seg-ll-fat-pct" step="0.1" min="0" max="500" placeholder="e.g. 132.4" />
       </div>
       <div class="field">
         <label for="w-seg-rl-fat-pct">Right Leg Fat %</label>
-        <input type="number" id="w-seg-rl-fat-pct" step="0.1" min="0" max="300" placeholder="e.g. 129.8" />
+        <input type="number" id="w-seg-rl-fat-pct" step="0.1" min="0" max="500" placeholder="e.g. 129.8" />
       </div>
       <div class="field">
         <label for="w-seg-la-fat-pct">Left Arm Fat %</label>
-        <input type="number" id="w-seg-la-fat-pct" step="0.1" min="0" max="300" placeholder="e.g. 118.2" />
+        <input type="number" id="w-seg-la-fat-pct" step="0.1" min="0" max="500" placeholder="e.g. 118.2" />
       </div>
       <div class="field">
         <label for="w-seg-ra-fat-pct">Right Arm Fat %</label>
-        <input type="number" id="w-seg-ra-fat-pct" step="0.1" min="0" max="300" placeholder="e.g. 121.6" />
+        <input type="number" id="w-seg-ra-fat-pct" step="0.1" min="0" max="500" placeholder="e.g. 121.6" />
       </div>
       <div class="field">
         <label for="w-seg-trunk-fat-pct">Trunk Fat %</label>
-        <input type="number" id="w-seg-trunk-fat-pct" step="0.1" min="0" max="300" placeholder="e.g. 145.7" />
+        <input type="number" id="w-seg-trunk-fat-pct" step="0.1" min="0" max="500" placeholder="e.g. 145.7" />
       </div>
       <div class="field full">
         <label for="w-notes">Notes (optional)</label>
@@ -1350,6 +1350,41 @@
         </div>
         <div class="smart-scale-empty" id="seg-tr-fat-lbs-empty">Add trunk fat (lbs) values to render this trend.</div>
       </div>
+      <div class="smart-scale-card">
+        <div class="smart-scale-title">Left Leg Fat % Trend</div>
+        <div class="smart-scale-chart-wrap">
+          <canvas id="seg-ll-fat-pct-chart"></canvas>
+        </div>
+        <div class="smart-scale-empty" id="seg-ll-fat-pct-empty">Add left leg fat % values to render this trend.</div>
+      </div>
+      <div class="smart-scale-card">
+        <div class="smart-scale-title">Right Leg Fat % Trend</div>
+        <div class="smart-scale-chart-wrap">
+          <canvas id="seg-rl-fat-pct-chart"></canvas>
+        </div>
+        <div class="smart-scale-empty" id="seg-rl-fat-pct-empty">Add right leg fat % values to render this trend.</div>
+      </div>
+      <div class="smart-scale-card">
+        <div class="smart-scale-title">Left Arm Fat % Trend</div>
+        <div class="smart-scale-chart-wrap">
+          <canvas id="seg-la-fat-pct-chart"></canvas>
+        </div>
+        <div class="smart-scale-empty" id="seg-la-fat-pct-empty">Add left arm fat % values to render this trend.</div>
+      </div>
+      <div class="smart-scale-card">
+        <div class="smart-scale-title">Right Arm Fat % Trend</div>
+        <div class="smart-scale-chart-wrap">
+          <canvas id="seg-ra-fat-pct-chart"></canvas>
+        </div>
+        <div class="smart-scale-empty" id="seg-ra-fat-pct-empty">Add right arm fat % values to render this trend.</div>
+      </div>
+      <div class="smart-scale-card">
+        <div class="smart-scale-title">Trunk Fat % Trend</div>
+        <div class="smart-scale-chart-wrap">
+          <canvas id="seg-tr-fat-pct-chart"></canvas>
+        </div>
+        <div class="smart-scale-empty" id="seg-tr-fat-pct-empty">Add trunk fat % values to render this trend.</div>
+      </div>
     </div>
   </section>
 
@@ -1380,6 +1415,7 @@
             <th>Physical Index</th>
             <th>Segment Muscle (lbs)</th>
             <th>Segment Fat (lbs)</th>
+            <th>Segment Fat (%)</th>
             <th>Training Context</th>
             <th>Notes</th>
             <th>Actions</th>
@@ -1678,7 +1714,12 @@
     segRlFatLbs: null,
     segLaFatLbs: null,
     segRaFatLbs: null,
-    segTrFatLbs: null
+    segTrFatLbs: null,
+    segLlFatPct: null,
+    segRlFatPct: null,
+    segLaFatPct: null,
+    segRaFatPct: null,
+    segTrFatPct: null
   };
   const SMART_SCALE_BANDS = {
     bmi: [
@@ -3254,19 +3295,19 @@
       if (segmentTrunkFatNum !== '' && (Number.isNaN(segmentTrunkFatNum) || segmentTrunkFatNum <= 0)) {
         continue;
       }
-      if (segmentLeftLegFatPctNum !== '' && (Number.isNaN(segmentLeftLegFatPctNum) || segmentLeftLegFatPctNum < 0 || segmentLeftLegFatPctNum > 300)) {
+      if (segmentLeftLegFatPctNum !== '' && (Number.isNaN(segmentLeftLegFatPctNum) || segmentLeftLegFatPctNum < 0 || segmentLeftLegFatPctNum > 500)) {
         continue;
       }
-      if (segmentRightLegFatPctNum !== '' && (Number.isNaN(segmentRightLegFatPctNum) || segmentRightLegFatPctNum < 0 || segmentRightLegFatPctNum > 300)) {
+      if (segmentRightLegFatPctNum !== '' && (Number.isNaN(segmentRightLegFatPctNum) || segmentRightLegFatPctNum < 0 || segmentRightLegFatPctNum > 500)) {
         continue;
       }
-      if (segmentLeftArmFatPctNum !== '' && (Number.isNaN(segmentLeftArmFatPctNum) || segmentLeftArmFatPctNum < 0 || segmentLeftArmFatPctNum > 300)) {
+      if (segmentLeftArmFatPctNum !== '' && (Number.isNaN(segmentLeftArmFatPctNum) || segmentLeftArmFatPctNum < 0 || segmentLeftArmFatPctNum > 500)) {
         continue;
       }
-      if (segmentRightArmFatPctNum !== '' && (Number.isNaN(segmentRightArmFatPctNum) || segmentRightArmFatPctNum < 0 || segmentRightArmFatPctNum > 300)) {
+      if (segmentRightArmFatPctNum !== '' && (Number.isNaN(segmentRightArmFatPctNum) || segmentRightArmFatPctNum < 0 || segmentRightArmFatPctNum > 500)) {
         continue;
       }
-      if (segmentTrunkFatPctNum !== '' && (Number.isNaN(segmentTrunkFatPctNum) || segmentTrunkFatPctNum < 0 || segmentTrunkFatPctNum > 300)) {
+      if (segmentTrunkFatPctNum !== '' && (Number.isNaN(segmentTrunkFatPctNum) || segmentTrunkFatPctNum < 0 || segmentTrunkFatPctNum > 500)) {
         continue;
       }
 
@@ -4735,10 +4776,38 @@
       return;
     }
 
+    const normalizeChartNumber = (raw) => {
+      if (raw === '' || raw === null || raw === undefined) {
+        return NaN;
+      }
+      if (typeof raw === 'number') {
+        return Number.isFinite(raw) ? raw : NaN;
+      }
+      const cleaned = String(raw)
+        .trim()
+        .replace('%', '')
+        .replace(',', '.');
+      if (!cleaned) {
+        return NaN;
+      }
+      const directParsed = Number(cleaned);
+      if (Number.isFinite(directParsed)) {
+        return directParsed;
+      }
+
+      const match = cleaned.match(/-?\d+(?:\.\d+)?/);
+      if (!match) {
+        return NaN;
+      }
+
+      const parsed = Number(match[0]);
+      return Number.isFinite(parsed) ? parsed : NaN;
+    };
+
     const chrono = sortEntriesOldestFirst(entries)
       .map(item => ({
         date: item.date,
-        value: Number(valueFromEntry(item))
+        value: normalizeChartNumber(valueFromEntry(item))
       }))
       .filter(item => normalizeDateOnly(item.date) && Number.isFinite(item.value) && item.value > 0);
 
@@ -5360,6 +5429,77 @@
     ];
   }
 
+  function parsePercentLikeNumber(raw) {
+    if (raw === '' || raw === null || raw === undefined) {
+      return NaN;
+    }
+    if (typeof raw === 'number') {
+      return Number.isFinite(raw) ? raw : NaN;
+    }
+    const text = String(raw).trim().replace('%', '').replace(',', '.');
+    const direct = Number(text);
+    if (Number.isFinite(direct)) {
+      return direct;
+    }
+    const match = text.match(/-?\d+(?:\.\d+)?/);
+    if (!match) {
+      return NaN;
+    }
+    const parsed = Number(match[0]);
+    return Number.isFinite(parsed) ? parsed : NaN;
+  }
+
+  function getSegmentFatPct(entry, segmentCode) {
+    if (!entry || !segmentCode) {
+      return NaN;
+    }
+
+    const canonicalByCode = {
+      ll: 'segmentLeftLegFatPct',
+      rl: 'segmentRightLegFatPct',
+      la: 'segmentLeftArmFatPct',
+      ra: 'segmentRightArmFatPct',
+      tr: 'segmentTrunkFatPct'
+    };
+
+    const canonicalKey = canonicalByCode[segmentCode];
+    if (canonicalKey) {
+      const canonical = parsePercentLikeNumber(entry[canonicalKey]);
+      if (Number.isFinite(canonical)) {
+        return canonical;
+      }
+    }
+
+    const segmentTokensByCode = {
+      ll: ['leftleg', 'll'],
+      rl: ['rightleg', 'rl'],
+      la: ['leftarm', 'la'],
+      ra: ['rightarm', 'ra'],
+      tr: ['trunk', 'torso', 'tr']
+    };
+
+    const tokens = segmentTokensByCode[segmentCode] || [];
+    for (const [key, value] of Object.entries(entry)) {
+      const normalizedKey = key.toLowerCase().replace(/[^a-z0-9]/g, '');
+      if (!normalizedKey.includes('fat')) {
+        continue;
+      }
+      if (!(normalizedKey.includes('pct') || normalizedKey.includes('percent'))) {
+        continue;
+      }
+      if (!tokens.some(token => normalizedKey.includes(token))) {
+        continue;
+      }
+
+      const parsed = parsePercentLikeNumber(value);
+      if (Number.isFinite(parsed)) {
+        return parsed;
+      }
+    }
+
+    return NaN;
+  }
+
   function renderSmartScaleCharts() {
     const skeletalMuscleBands = getStableBands('Skeletal Muscle', getSkeletalMuscleBands(), [
       { low: 0, high: 65.0, shortLabel: 'Low', color: 'rgba(231, 76, 60, .12)' },
@@ -5536,6 +5676,11 @@
     const segLaFatLbsBands = deriveSegmentLbsBands('segmentLeftArmFatLbs', 'segmentLeftArmFatPct', 80, 180);
     const segRaFatLbsBands = deriveSegmentLbsBands('segmentRightArmFatLbs', 'segmentRightArmFatPct', 80, 180);
     const segTrFatLbsBands = deriveSegmentLbsBands('segmentTrunkFatLbs', 'segmentTrunkFatPct', 80, 180);
+    const segFatPctBands = [
+      { low: 0, high: 80, shortLabel: 'Low', color: 'rgba(231, 76, 60, .12)' },
+      { low: 80, high: 180, shortLabel: 'Standard', color: 'rgba(127, 205, 146, .24)' },
+      { low: 180, high: 300, shortLabel: 'High', color: 'rgba(243, 156, 18, .12)' }
+    ];
 
     renderSmartMetricChart({
       key: 'segLlLbs',
@@ -5606,6 +5751,46 @@
       emptyEl: document.getElementById('seg-tr-fat-lbs-empty'),
       valueFromEntry: (entry) => entry.segmentTrunkFatLbs,
       label: 'Trunk Fat', yTitle: 'Fat (lbs)', unit: 'lbs', color: '#935116', bands: segTrFatLbsBands, decimals: 1, tickDecimals: 0
+    });
+    renderSmartMetricChart({
+      key: 'segLlFatPct',
+      canvas: document.getElementById('seg-ll-fat-pct-chart'),
+      emptyEl: document.getElementById('seg-ll-fat-pct-empty'),
+      valueFromEntry: (entry) => getSegmentFatPct(entry, 'll'),
+      label: 'Left Leg Fat %', yTitle: 'Fat %', unit: '%', color: '#ba4a00',
+      bands: segFatPctBands, minFloor: 40, maxCeil: 260, decimals: 1, tickDecimals: 0
+    });
+    renderSmartMetricChart({
+      key: 'segRlFatPct',
+      canvas: document.getElementById('seg-rl-fat-pct-chart'),
+      emptyEl: document.getElementById('seg-rl-fat-pct-empty'),
+      valueFromEntry: (entry) => getSegmentFatPct(entry, 'rl'),
+      label: 'Right Leg Fat %', yTitle: 'Fat %', unit: '%', color: '#cb4335',
+      bands: segFatPctBands, minFloor: 40, maxCeil: 260, decimals: 1, tickDecimals: 0
+    });
+    renderSmartMetricChart({
+      key: 'segLaFatPct',
+      canvas: document.getElementById('seg-la-fat-pct-chart'),
+      emptyEl: document.getElementById('seg-la-fat-pct-empty'),
+      valueFromEntry: (entry) => getSegmentFatPct(entry, 'la'),
+      label: 'Left Arm Fat %', yTitle: 'Fat %', unit: '%', color: '#9c640c',
+      bands: segFatPctBands, minFloor: 40, maxCeil: 260, decimals: 1, tickDecimals: 0
+    });
+    renderSmartMetricChart({
+      key: 'segRaFatPct',
+      canvas: document.getElementById('seg-ra-fat-pct-chart'),
+      emptyEl: document.getElementById('seg-ra-fat-pct-empty'),
+      valueFromEntry: (entry) => getSegmentFatPct(entry, 'ra'),
+      label: 'Right Arm Fat %', yTitle: 'Fat %', unit: '%', color: '#af601a',
+      bands: segFatPctBands, minFloor: 40, maxCeil: 260, decimals: 1, tickDecimals: 0
+    });
+    renderSmartMetricChart({
+      key: 'segTrFatPct',
+      canvas: document.getElementById('seg-tr-fat-pct-chart'),
+      emptyEl: document.getElementById('seg-tr-fat-pct-empty'),
+      valueFromEntry: (entry) => getSegmentFatPct(entry, 'tr'),
+      label: 'Trunk Fat %', yTitle: 'Fat %', unit: '%', color: '#935116',
+      bands: segFatPctBands, minFloor: 40, maxCeil: 260, decimals: 1, tickDecimals: 0
     });
   }
 
@@ -5748,6 +5933,24 @@
           : 'TR ' + formatMaybeNumber(item.segmentTrunkFatLbs, 1) + ' lb' + (item.segmentTrunkFatPct === '' || item.segmentTrunkFatPct === null || item.segmentTrunkFatPct === undefined ? '' : ' (' + formatMaybeNumber(item.segmentTrunkFatPct, 1) + '%)')
       ].filter(Boolean).join(' | ');
 
+      const segmentFatPctSummary = [
+        item.segmentLeftLegFatPct === '' || item.segmentLeftLegFatPct === null || item.segmentLeftLegFatPct === undefined
+          ? ''
+          : 'LL ' + formatMaybeNumber(item.segmentLeftLegFatPct, 1) + '%',
+        item.segmentRightLegFatPct === '' || item.segmentRightLegFatPct === null || item.segmentRightLegFatPct === undefined
+          ? ''
+          : 'RL ' + formatMaybeNumber(item.segmentRightLegFatPct, 1) + '%',
+        item.segmentLeftArmFatPct === '' || item.segmentLeftArmFatPct === null || item.segmentLeftArmFatPct === undefined
+          ? ''
+          : 'LA ' + formatMaybeNumber(item.segmentLeftArmFatPct, 1) + '%',
+        item.segmentRightArmFatPct === '' || item.segmentRightArmFatPct === null || item.segmentRightArmFatPct === undefined
+          ? ''
+          : 'RA ' + formatMaybeNumber(item.segmentRightArmFatPct, 1) + '%',
+        item.segmentTrunkFatPct === '' || item.segmentTrunkFatPct === null || item.segmentTrunkFatPct === undefined
+          ? ''
+          : 'TR ' + formatMaybeNumber(item.segmentTrunkFatPct, 1) + '%'
+      ].filter(Boolean).join(' | ');
+
       const tr = document.createElement('tr');
       tr.innerHTML = [
         '<td>' + escapeHtml(item.date || '') + '</td>',
@@ -5770,6 +5973,7 @@
         '<td>' + escapeHtml(formatMaybeNumber(item.physicalIndexScore, 0)) + '</td>',
         '<td class="segment-mass-cell">' + escapeHtml(segmentMuscleSummary) + '</td>',
         '<td class="segment-mass-cell">' + escapeHtml(segmentFatSummary) + '</td>',
+        '<td class="segment-mass-cell">' + escapeHtml(segmentFatPctSummary) + '</td>',
         '<td class="training-context-cell">' + formatTrainingContextHtml(item.date) + '</td>',
         '<td class="notes-cell">' + escapeHtml(item.notes || '') + '</td>',
         '<td class="actions-cell"><button type="button" class="entry-action-btn" data-edit-date="' + escapeHtml(item.date || '') + '">Edit</button><button type="button" class="entry-action-btn entry-delete-btn" data-delete-date="' + escapeHtml(item.date || '') + '">Delete</button></td>'
@@ -6214,9 +6418,9 @@
 
     let segmentLeftLegFatPctNum = '';
     if (segmentLeftLegFatPct) {
-      const n = Number(segmentLeftLegFatPct);
-      if (Number.isNaN(n) || n < 0 || n > 300) {
-        showToast('Left leg fat % must be between 0 and 300.');
+      const n = Number(segmentLeftLegFatPct.replace(',', '.'));
+      if (Number.isNaN(n) || n < 0 || n > 500) {
+        showToast('Left leg fat % must be between 0 and 500.');
         return;
       }
       segmentLeftLegFatPctNum = n;
@@ -6224,9 +6428,9 @@
 
     let segmentRightLegFatPctNum = '';
     if (segmentRightLegFatPct) {
-      const n = Number(segmentRightLegFatPct);
-      if (Number.isNaN(n) || n < 0 || n > 300) {
-        showToast('Right leg fat % must be between 0 and 300.');
+      const n = Number(segmentRightLegFatPct.replace(',', '.'));
+      if (Number.isNaN(n) || n < 0 || n > 500) {
+        showToast('Right leg fat % must be between 0 and 500.');
         return;
       }
       segmentRightLegFatPctNum = n;
@@ -6234,9 +6438,9 @@
 
     let segmentLeftArmFatPctNum = '';
     if (segmentLeftArmFatPct) {
-      const n = Number(segmentLeftArmFatPct);
-      if (Number.isNaN(n) || n < 0 || n > 300) {
-        showToast('Left arm fat % must be between 0 and 300.');
+      const n = Number(segmentLeftArmFatPct.replace(',', '.'));
+      if (Number.isNaN(n) || n < 0 || n > 500) {
+        showToast('Left arm fat % must be between 0 and 500.');
         return;
       }
       segmentLeftArmFatPctNum = n;
@@ -6244,9 +6448,9 @@
 
     let segmentRightArmFatPctNum = '';
     if (segmentRightArmFatPct) {
-      const n = Number(segmentRightArmFatPct);
-      if (Number.isNaN(n) || n < 0 || n > 300) {
-        showToast('Right arm fat % must be between 0 and 300.');
+      const n = Number(segmentRightArmFatPct.replace(',', '.'));
+      if (Number.isNaN(n) || n < 0 || n > 500) {
+        showToast('Right arm fat % must be between 0 and 500.');
         return;
       }
       segmentRightArmFatPctNum = n;
@@ -6254,9 +6458,9 @@
 
     let segmentTrunkFatPctNum = '';
     if (segmentTrunkFatPct) {
-      const n = Number(segmentTrunkFatPct);
-      if (Number.isNaN(n) || n < 0 || n > 300) {
-        showToast('Trunk fat % must be between 0 and 300.');
+      const n = Number(segmentTrunkFatPct.replace(',', '.'));
+      if (Number.isNaN(n) || n < 0 || n > 500) {
+        showToast('Trunk fat % must be between 0 and 500.');
         return;
       }
       segmentTrunkFatPctNum = n;
@@ -6616,19 +6820,19 @@
       if (segmentTrunkFatNum !== '' && (Number.isNaN(segmentTrunkFatNum) || segmentTrunkFatNum <= 0)) {
         continue;
       }
-      if (segmentLeftLegFatPctNum !== '' && (Number.isNaN(segmentLeftLegFatPctNum) || segmentLeftLegFatPctNum < 0 || segmentLeftLegFatPctNum > 300)) {
+      if (segmentLeftLegFatPctNum !== '' && (Number.isNaN(segmentLeftLegFatPctNum) || segmentLeftLegFatPctNum < 0 || segmentLeftLegFatPctNum > 500)) {
         continue;
       }
-      if (segmentRightLegFatPctNum !== '' && (Number.isNaN(segmentRightLegFatPctNum) || segmentRightLegFatPctNum < 0 || segmentRightLegFatPctNum > 300)) {
+      if (segmentRightLegFatPctNum !== '' && (Number.isNaN(segmentRightLegFatPctNum) || segmentRightLegFatPctNum < 0 || segmentRightLegFatPctNum > 500)) {
         continue;
       }
-      if (segmentLeftArmFatPctNum !== '' && (Number.isNaN(segmentLeftArmFatPctNum) || segmentLeftArmFatPctNum < 0 || segmentLeftArmFatPctNum > 300)) {
+      if (segmentLeftArmFatPctNum !== '' && (Number.isNaN(segmentLeftArmFatPctNum) || segmentLeftArmFatPctNum < 0 || segmentLeftArmFatPctNum > 500)) {
         continue;
       }
-      if (segmentRightArmFatPctNum !== '' && (Number.isNaN(segmentRightArmFatPctNum) || segmentRightArmFatPctNum < 0 || segmentRightArmFatPctNum > 300)) {
+      if (segmentRightArmFatPctNum !== '' && (Number.isNaN(segmentRightArmFatPctNum) || segmentRightArmFatPctNum < 0 || segmentRightArmFatPctNum > 500)) {
         continue;
       }
-      if (segmentTrunkFatPctNum !== '' && (Number.isNaN(segmentTrunkFatPctNum) || segmentTrunkFatPctNum < 0 || segmentTrunkFatPctNum > 300)) {
+      if (segmentTrunkFatPctNum !== '' && (Number.isNaN(segmentTrunkFatPctNum) || segmentTrunkFatPctNum < 0 || segmentTrunkFatPctNum > 500)) {
         continue;
       }
 
@@ -6785,6 +6989,23 @@
   document.getElementById('clear-form').addEventListener('click', clearForm);
   document.getElementById('save-file').addEventListener('click', saveDataToFile);
   document.getElementById('import-file').addEventListener('click', () => importFileInput.click());
+  dateInput.addEventListener('change', () => {
+    const selectedDate = normalizeDateOnly(dateInput.value);
+    if (!selectedDate) {
+      return;
+    }
+
+    const existing = entries.find(item => item.date === selectedDate);
+    if (existing) {
+      startEditingEntry(selectedDate);
+      return;
+    }
+
+    if (editingDate !== null) {
+      resetEditMode();
+      editState.textContent = 'New entry date selected: ' + selectedDate;
+    }
+  });
   entriesBody.addEventListener('click', (event) => {
     const target = event.target;
     if (!(target instanceof HTMLElement)) {
