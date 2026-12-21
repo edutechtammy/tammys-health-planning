@@ -3526,8 +3526,8 @@ window.RECIPE_PANEL_NUTRIENTS = {
       "estimated": false
     },
     "omega3": {
-      "display": "~0.6 to 0.9 g",
-      "value": 750.0,
+      "display": "~800 mg",
+      "value": 800.0,
       "unit": "mg",
       "name": "Omega-3 Fatty Acids",
       "estimated": false
