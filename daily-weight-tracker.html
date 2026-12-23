@@ -855,6 +855,19 @@
         <span>days</span>
       </div>
     </div>
+    <div class="field" style="max-width: 320px; margin-top: .55rem;">
+      <label for="weight-zoom-mode">Weight chart zoom</label>
+      <select id="weight-zoom-mode">
+        <option value="full">Full history</option>
+        <option value="365">Last 365 days</option>
+        <option value="180">Last 180 days</option>
+        <option value="120">Last 120 days</option>
+        <option value="90">Last 90 days</option>
+        <option value="60">Last 60 days</option>
+        <option value="30">Last 30 days</option>
+      </select>
+    </div>
+    <p class="chart-helper" id="weight-zoom-summary" style="margin-top: .35rem;"></p>
     <p class="chart-helper bmi-context-badge" id="weight-bmi-context" style="margin-top: .5rem; border: 1px solid #dceee3; border-radius: 8px; padding: .55rem .7rem;"></p>
     <p class="chart-helper">The trendline shows your overall weight direction, while the target line stays fixed at 160 lbs. The y-axis always supports viewing up to at least 230 lbs so long-term progress stays in context. Large gaps longer than the selected threshold are visually compressed to keep the graph readable. Goal is 1 to 1.5 lbs per week which will make the journey take 10.5 to 16 months. The blue marker indicates the official start of the muscle/endurance and weight-loss effort on November 2, 2026.</p>
   </section>
@@ -1433,6 +1446,7 @@
 <script>
   const STORAGE_KEY = 'dailyWeightEntries_v1';
   const THIGH_SETTINGS_KEY = 'dailyWeightThighSettings_v1';
+  const WEIGHT_ZOOM_MODE_KEY = 'dailyWeightWeightZoomMode_v1';
   const CARDIO_STORAGE_KEY = 'tammys_cardio_hr_tracker_v1';
   const RESISTANCE_WEEKLY_LOG_KEY = 'resistance-weekly-exercise-log-v1';
   const RESISTANCE_DAY_ORDER = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
@@ -1676,6 +1690,8 @@
   const importFileInput = document.getElementById('import-file-input');
   const weightChartCanvas = document.getElementById('weight-chart');
   const weightGoalProjectionEl = document.getElementById('weight-goal-projection');
+  const weightZoomModeInput = document.getElementById('weight-zoom-mode');
+  const weightZoomSummaryEl = document.getElementById('weight-zoom-summary');
   const weightBmiContextEl = document.getElementById('weight-bmi-context');
   const waistChartCanvas = document.getElementById('waist-chart');
   const thighChartCanvas = document.getElementById('thigh-chart');
@@ -3446,6 +3462,69 @@
     return Math.min(Math.max(Math.round(value), 7), 180);
   }
 
+  function normalizeWeightZoomMode(value) {
+    const raw = String(value || 'full').trim().toLowerCase();
+    const allowed = ['full', '365', '180', '120', '90', '60', '30'];
+    return allowed.includes(raw) ? raw : 'full';
+  }
+
+  function getWeightZoomDays() {
+    if (!weightZoomModeInput) {
+      return null;
+    }
+    const mode = normalizeWeightZoomMode(weightZoomModeInput.value);
+    if (mode === 'full') {
+      return null;
+    }
+    const days = Number(mode);
+    return Number.isFinite(days) && days > 0 ? days : null;
+  }
+
+  function saveWeightZoomMode() {
+    if (!weightZoomModeInput) {
+      return;
+    }
+    const mode = normalizeWeightZoomMode(weightZoomModeInput.value);
+    try {
+      localStorage.setItem(WEIGHT_ZOOM_MODE_KEY, mode);
+    } catch {
+      // Ignore storage failures and keep current in-memory selection.
+    }
+  }
+
+  function loadWeightZoomMode() {
+    if (!weightZoomModeInput) {
+      return;
+    }
+
+    let mode = 'full';
+    try {
+      mode = normalizeWeightZoomMode(localStorage.getItem(WEIGHT_ZOOM_MODE_KEY));
+    } catch {
+      mode = 'full';
+    }
+    weightZoomModeInput.value = mode;
+  }
+
+  function updateWeightZoomSummary(totalPoints, visiblePoints) {
+    if (!weightZoomSummaryEl) {
+      return;
+    }
+
+    if (!Number.isFinite(totalPoints) || totalPoints <= 0) {
+      weightZoomSummaryEl.textContent = 'Zoom is ready when you have weight entries.';
+      return;
+    }
+
+    const mode = weightZoomModeInput ? normalizeWeightZoomMode(weightZoomModeInput.value) : 'full';
+    if (mode === 'full') {
+      weightZoomSummaryEl.textContent = 'Zoom: full history (' + visiblePoints + ' point' + (visiblePoints === 1 ? '' : 's') + ').';
+      return;
+    }
+
+    weightZoomSummaryEl.textContent = 'Zoom: last ' + mode + ' days anchored to your newest entry (' + visiblePoints + ' of ' + totalPoints + ' points shown).';
+  }
+
   function buildCompressedWeightPoints(points, maxGapDays = DEFAULT_GAP_COMPRESSION_DAYS) {
     if (!points.length) {
       return [];
@@ -3612,14 +3691,30 @@
       if (weightGoalProjectionEl) {
         weightGoalProjectionEl.textContent = 'Projected goal date if the trendline continues: add at least two weight entries to estimate it.';
       }
+      updateWeightZoomSummary(0, 0);
       return;
     }
 
-    const rawWeightPoints = chrono.map(item => ({
+    const rawWeightPointsFull = chrono.map(item => ({
       x: dateToStamp(item.date),
       y: Number(item.weight),
       originalDate: item.date
     }));
+
+    const zoomDays = getWeightZoomDays();
+    let rawWeightPoints = rawWeightPointsFull;
+    if (Number.isFinite(zoomDays) && rawWeightPointsFull.length > 1) {
+      const dayMs = 24 * 60 * 60 * 1000;
+      const latestStamp = rawWeightPointsFull[rawWeightPointsFull.length - 1].x;
+      const cutoffStamp = latestStamp - (zoomDays * dayMs);
+      const zoomedPoints = rawWeightPointsFull.filter(point => point.x >= cutoffStamp);
+
+      if (zoomedPoints.length >= 2) {
+        rawWeightPoints = zoomedPoints;
+      }
+    }
+
+    updateWeightZoomSummary(rawWeightPointsFull.length, rawWeightPoints.length);
 
     const weightPoints = buildCompressedWeightPoints(rawWeightPoints, getGapCompressionDays());
     const dateLookup = new Map(weightPoints.map(point => [Math.round(point.x), point.originalDate]));
@@ -3632,7 +3727,7 @@
     const targetEndX = minX === maxX ? maxX + 86400000 : maxX;
     const pointRadius = weightPoints.length > 240 ? 0 : 2.2;
     const trendLinePoints = buildLinearTrendLinePoints(weightPoints);
-    const goalProjection = getProjectedGoalDate(rawWeightPoints, 90);
+    const goalProjection = getProjectedGoalDate(rawWeightPointsFull, 90);
 
     if (weightGoalProjectionEl) {
       if (goalProjection && goalProjection.slope < 0) {
@@ -6954,6 +7049,16 @@
   gapThresholdInput.addEventListener('change', () => {
     renderEntries();
   });
+  if (weightZoomModeInput) {
+    weightZoomModeInput.addEventListener('input', () => {
+      saveWeightZoomMode();
+      renderEntries();
+    });
+    weightZoomModeInput.addEventListener('change', () => {
+      saveWeightZoomMode();
+      renderEntries();
+    });
+  }
 
   function attachCircumferenceTargetListeners(inputEl, label) {
     if (!inputEl) return;
@@ -7059,6 +7164,7 @@
     renderDataSourceStatus(loadState, restoredFromBackup);
 
     loadThighSettings();
+    loadWeightZoomMode();
     setDefaultDate();
     renderEntries();
   }
