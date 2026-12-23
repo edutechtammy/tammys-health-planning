@@ -7172,6 +7172,13 @@ window.RECIPE_PANEL_NUTRIENTS = {
       "name": "MUFAs",
       "estimated": false
     },
+    "folate": {
+      "display": "18 mcg",
+      "value": 18.0,
+      "unit": "mcg",
+      "name": "Folate — MTHFR",
+      "estimated": false
+    },
     "omega3": {
       "display": "20 mg",
       "value": 20.0,
