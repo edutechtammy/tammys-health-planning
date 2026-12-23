@@ -7209,6 +7209,107 @@ window.RECIPE_PANEL_NUTRIENTS = {
       }
     }
   },
+  "recipe-sugar-shift-skim-chia-yogurt.html": {
+    "calories": {
+      "display": "185 kcal",
+      "value": 185.0,
+      "unit": "kcal",
+      "name": "Calories",
+      "estimated": false
+    },
+    "proteinG": {
+      "display": "25.9 g",
+      "value": 25.9,
+      "unit": "g",
+      "name": "Protein — satiety",
+      "estimated": false
+    },
+    "satfatG": {
+      "display": "0.57 g",
+      "value": 0.57,
+      "unit": "g",
+      "name": "Saturated fat",
+      "estimated": false
+    },
+    "netcarbsG": {
+      "display": "9.5 g",
+      "value": 9.5,
+      "unit": "g",
+      "name": "Net carbs",
+      "estimated": false
+    },
+    "b12": {
+      "display": "1.8 mcg",
+      "value": 1.8,
+      "unit": "mcg",
+      "name": "B12 — MTHFR",
+      "estimated": false
+    },
+    "b12Mcg": {
+      "display": "1.8 mcg",
+      "value": 1.8,
+      "unit": "mcg",
+      "name": "B12 — MTHFR",
+      "estimated": false
+    },
+    "choline": {
+      "display": "43.5 mg",
+      "value": 43.5,
+      "unit": "mg",
+      "name": "Choline — APOE4 · Fatty Liver",
+      "estimated": false
+    },
+    "cholineMg": {
+      "display": "43.5 mg",
+      "value": 43.5,
+      "unit": "mg",
+      "name": "Choline — APOE4 · Fatty Liver",
+      "estimated": false
+    },
+    "omega3": {
+      "display": "1.5 g",
+      "value": 1.5,
+      "unit": "g",
+      "name": "Omega-3 (ALA)",
+      "estimated": false
+    },
+    "omega3Mg": {
+      "display": "1500 mg",
+      "value": 1500,
+      "unit": "mg",
+      "name": "Omega-3 (ALA)",
+      "estimated": false
+    },
+    "mufaG": {
+      "display": "0.30 g",
+      "value": 0.30,
+      "unit": "g",
+      "name": "MUFAs",
+      "estimated": false
+    },
+    "viscousFiberG": {
+      "display": "0.5 g",
+      "value": 0.5,
+      "unit": "g",
+      "name": "Viscous fiber",
+      "estimated": false
+    },
+    "glycemic": {
+      "gl": {
+        "display": "",
+        "value": 0,
+        "unit": "GL",
+        "name": "Glycemic Load — per serving",
+        "estimated": false
+      },
+      "foodTest": {
+        "unit": "mg/dL_delta",
+        "baseline": 0,
+        "points": [],
+        "notes": ""
+      }
+    }
+  },
   "recipe-chop-chop-salad.html": {
     "calories": {
       "display": "~200 kcals",
