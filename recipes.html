@@ -793,7 +793,7 @@
             <input type="number" id="menu-manual-choline" min="0" step="1" value="0" />
           </div>
           <div class="menu-planner-field">
-            <label for="menu-manual-omega3">Omega-3 / serving (mg)</label>
+            <label for="menu-manual-omega3">Omega-3 total / serving (mg)</label>
             <input type="number" id="menu-manual-omega3" min="0" step="1" value="0" />
           </div>
           <div class="menu-planner-field">
@@ -3582,7 +3582,7 @@
           <span class="trigger-pill"><strong>Net carbs:</strong> 9.5g/serving</span>
           <span class="trigger-pill warning"><strong>Saturated fat:</strong> 0.57g/serving</span>
         </div>
-        <p class="recipe-card-desc">This option keeps the same Sugar Shift fermentation workflow using ordinary store-brand skim milk, then finishes each serving with ground chia for thickness and omega-3 support. Serving basis: 245 g strained nonfat yogurt + 8.5 g ground chia seeds, delivering approximately 185 kcal, 25.9 g protein, and 0.57 g saturated fat.</p>
+        <p class="recipe-card-desc">This option keeps the same Sugar Shift fermentation workflow using ordinary store-brand skim milk, then finishes each serving with ground chia for thickness and omega-3 support. Serving basis: 245 g strained nonfat yogurt + 8.5 g ground chia seeds, delivering approximately 185 kcal, 25.9 g protein, 0.57 g saturated fat, and ~75 mg APOE4-usable omega-3 (from 1.5 g ALA, using a 5% usability factor).</p>
         <div class="recipe-card-actions">
           <a class="btn btn-primary" href="recipes/recipe-sugar-shift-skim-chia-yogurt.html">🫙 View Recipe</a>
         </div>
@@ -8395,6 +8395,23 @@ function estimateNutrientsPerServing(ingredientsText) {
   };
 }
 
+const APOE4_ALA_USABLE_FACTOR = 0.05;
+
+function isAlaDominantOmega3Source(omega3Name, ingredientText) {
+  const safeName = String(omega3Name || '').toLowerCase();
+  const safeIngredients = String(ingredientText || '').toLowerCase();
+  const hasPlantAlaSignal = ['chia', 'flax', 'hemp', 'walnut'].some((token) => safeIngredients.includes(token));
+  const hasMarineSignal = safeName.includes('epa') || safeName.includes('dha') || safeIngredients.includes('salmon') || safeIngredients.includes('sardine') || safeIngredients.includes('mackerel');
+  return safeName.includes('ala') || (hasPlantAlaSignal && !hasMarineSignal);
+}
+
+function computeApoe4UsableOmega3Mg(totalOmega3Mg, omega3Name, ingredientText) {
+  const safeTotal = Number(totalOmega3Mg);
+  if (!Number.isFinite(safeTotal)) return 0;
+  const factor = isAlaDominantOmega3Source(omega3Name, ingredientText) ? APOE4_ALA_USABLE_FACTOR : 1;
+  return Math.max(0, Math.round(safeTotal * factor));
+}
+
 function addNutrientTargetBadges() {
   document.querySelectorAll('.recipe-card').forEach(card => {
     const body = card.querySelector('.recipe-card-body');
@@ -8442,9 +8459,17 @@ function addNutrientTargetBadges() {
     const cholineValue = Number.isFinite(explicitCholine) && explicitCholine > 0
       ? explicitCholine
       : Number(cholineEntry?.value ?? est.cholineMg);
-    const omega3Value = Number.isFinite(explicitOmega3) && explicitOmega3 > 0
+    const rawOmega3Value = Number.isFinite(explicitOmega3) && explicitOmega3 > 0
       ? explicitOmega3
       : Number(omega3Entry?.value ?? est.omega3Mg);
+    const ingredientText = String(ingEl.textContent || '');
+    const omega3TotalValue = Number.isFinite(rawOmega3Value)
+      ? Math.max(0, Math.round(rawOmega3Value))
+      : Number(est.omega3Mg);
+    // Keep total omega-3 visible while tracking APOE4-usable omega-3 for planning.
+    const omega3Value = Number.isFinite(omega3TotalValue)
+      ? computeApoe4UsableOmega3Mg(omega3TotalValue, omega3Entry?.name, ingredientText)
+      : Number(est.omega3Mg);
     const satFatValue = card.hasAttribute('data-satfat-g')
       ? explicitSatFat
       : Number(satFatEntry?.value ?? (!isMacroException ? est.satfatG : 0));
@@ -8525,6 +8550,8 @@ function addNutrientTargetBadges() {
     card.dataset.fatG = String(Number.isFinite(fatValue) ? Number(fatValue.toFixed(1)) : 0);
     card.dataset.carbsG = String(Number.isFinite(carbsValue) ? Number(carbsValue.toFixed(1)) : 0);
     card.dataset.cholineMg = String(Number.isFinite(cholineValue) ? cholineValue : est.cholineMg);
+    card.dataset.omega3TotalMg = String(Number.isFinite(omega3TotalValue) ? omega3TotalValue : est.omega3Mg);
+    card.dataset.omega3UsableMg = String(Number.isFinite(omega3Value) ? omega3Value : est.omega3Mg);
     card.dataset.omega3Mg = String(Number.isFinite(omega3Value) ? omega3Value : est.omega3Mg);
     card.dataset.mufaG = String(Number.isFinite(defaultMufaValue) ? defaultMufaValue : est.mufaG);
     card.dataset.satfatG = String(Number.isFinite(satFatValue) ? satFatValue : 0);
@@ -8544,7 +8571,7 @@ function addNutrientTargetBadges() {
         label: 'Calories', key: 'calories', value: Number.isFinite(caloriesValue) && caloriesValue > 0 ? caloriesValue : null, target: getCalorieTarget(), unit: 'kcal', limit: false, missing: !(hasExplicitCalories || hasCaloriesSource)
       },
       { label: 'Choline', key: 'cholineMg', value: Number.isFinite(cholineValue) ? cholineValue : 0, target: 740, unit: 'mg', limit: false, missing: !(hasExplicitCholine || hasCholineSource || hasCholineEstimate) },
-      { label: 'Omega-3', key: 'omega3Mg', value: Number.isFinite(omega3Value) ? omega3Value : 0, target: 800, unit: 'mg', limit: false, missing: !(hasExplicitOmega3 || hasOmega3Source || hasOmega3Estimate) },
+      { label: 'Omega-3 (APOE4 usable)', key: 'omega3Mg', value: Number.isFinite(omega3Value) ? omega3Value : 0, target: 800, unit: 'mg', limit: false, missing: !(hasExplicitOmega3 || hasOmega3Source || hasOmega3Estimate) },
       { label: 'Protein', key: 'proteinG', value: Number.isFinite(proteinValue) ? proteinValue : 0, target: 135, unit: 'g', limit: false, missing: !(hasExplicitProtein || hasProteinSource || hasProteinEstimate) },
       { label: 'MUFAs', key: 'mufaG', value: Number.isFinite(defaultMufaValue) ? defaultMufaValue : 0, target: 30, unit: 'g', limit: false, missing: !(hasExplicitMufa || hasMufaSource || hasMufaEstimate) },
       { label: 'Saturated Fat', key: 'satfatG', value: Number.isFinite(satFatValue) ? satFatValue : 0, target: 10, unit: 'g', limit: true, missing: !(hasExplicitSatFat || hasSatFatSource) },
@@ -8652,7 +8679,8 @@ const MENU_PLANNER_NUTRIENTS = [
   { key: 'satfatG', label: 'Saturated Fat', unit: 'g', target: 10, decimals: 1, limit: true },
   { key: 'netcarbsG', label: 'Net Carbs', unit: 'g', target: 50, decimals: 1, limit: true },
   { key: 'cholineMg', label: 'Choline', unit: 'mg', target: 740, decimals: 0, primary: true },
-  { key: 'omega3Mg', label: 'Omega-3', unit: 'mg', target: 800, decimals: 0, primary: true },
+  { key: 'omega3TotalMg', label: 'Omega-3 (total)', unit: 'mg', target: 800, decimals: 0, primary: true },
+  { key: 'omega3Mg', label: 'Omega-3 (APOE4 usable)', unit: 'mg', target: 800, decimals: 0, primary: true },
   { key: 'proteinG', label: 'Protein', unit: 'g', target: 135, decimals: 1 },
   { key: 'mufaG', label: 'MUFAs', unit: 'g', target: 30, decimals: 1 },
   { key: 'folateMcg', label: 'Folate', unit: 'mcg', target: 400, decimals: 0 },
@@ -9263,6 +9291,15 @@ function normalizePlannerItem(rawItem) {
   const plannerKey = hasValidExplicitPlannerKey
     ? explicitPlannerKey
     : (nutrientKey ? `nk:${nutrientKey}` : `title:${buildPlannerKey(title)}`);
+  const parsedOmega3Usable = Number(safe.omega3UsableMg);
+  const parsedOmega3Total = Number(safe.omega3TotalMg);
+  const legacyOmega3 = Number(safe.omega3Mg);
+  const normalizedOmega3Usable = Number.isFinite(parsedOmega3Usable)
+    ? parsedOmega3Usable
+    : (Number.isFinite(legacyOmega3) ? legacyOmega3 : 0);
+  const normalizedOmega3Total = Number.isFinite(parsedOmega3Total)
+    ? parsedOmega3Total
+    : (Number.isFinite(legacyOmega3) ? legacyOmega3 : normalizedOmega3Usable);
   return {
     id: String(safe.id || `plan_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`),
     source: safe.source === 'manual' ? 'manual' : 'recipe',
@@ -9275,7 +9312,9 @@ function normalizePlannerItem(rawItem) {
     nutrientKey,
     calories: Number.isFinite(Number(safe.calories)) ? Number(safe.calories) : 0,
     cholineMg: Number.isFinite(Number(safe.cholineMg)) ? Number(safe.cholineMg) : 0,
-    omega3Mg: Number.isFinite(Number(safe.omega3Mg)) ? Number(safe.omega3Mg) : 0,
+    omega3TotalMg: normalizedOmega3Total,
+    omega3UsableMg: normalizedOmega3Usable,
+    omega3Mg: normalizedOmega3Usable,
     proteinG: Number.isFinite(Number(safe.proteinG)) ? Number(safe.proteinG) : 0,
     mufaG: Number.isFinite(Number(safe.mufaG)) ? Number(safe.mufaG) : 0,
     satfatG: Number.isFinite(Number(safe.satfatG)) ? Number(safe.satfatG) : 0,
@@ -9298,6 +9337,51 @@ function getRecipeCardByPlannerKey(plannerKey) {
   if (!safeKey) return null;
   const cards = Array.from(document.querySelectorAll('.recipe-card'));
   return cards.find((card) => getRecipePlannerKey(card) === safeKey) || null;
+}
+
+function getPlannerItemOmega3Profile(item) {
+  const safeItem = item || {};
+  const fallbackUsable = Number(safeItem.omega3Mg);
+  const explicitUsable = Number(safeItem.omega3UsableMg);
+  const explicitTotal = Number(safeItem.omega3TotalMg);
+  const usableSeed = Number.isFinite(explicitUsable)
+    ? explicitUsable
+    : (Number.isFinite(fallbackUsable) ? fallbackUsable : 0);
+  const totalSeed = Number.isFinite(explicitTotal)
+    ? explicitTotal
+    : usableSeed;
+
+  if (safeItem.source === 'manual') {
+    return {
+      totalMg: Math.max(0, Math.round(totalSeed)),
+      usableMg: Math.max(0, Math.round(usableSeed))
+    };
+  }
+
+  const source = getRecipeNutrientSourceByKey(safeItem.nutrientKey) || getRecipeNutrientSourceByHref(safeItem.href);
+  const omega3TotalEntry = source
+    ? resolveRecipeNutrientEntry(source, 'omega3Mg', ['omega3'])
+    : null;
+  const omega3UsableEntry = source
+    ? resolveRecipeNutrientEntry(source, 'omega3Apoe4UsableMg', ['omega3usable', 'omega3apoe4usablemg'])
+    : null;
+
+  const sourceTotal = Number(omega3TotalEntry?.value);
+  const sourceUsable = Number(omega3UsableEntry?.value);
+  const card = getRecipeCardByPlannerKey(safeItem.plannerKey);
+  const ingredientText = String(card?.querySelector('.recipe-card-ingredients')?.textContent || '');
+
+  const totalMg = Number.isFinite(sourceTotal)
+    ? sourceTotal
+    : totalSeed;
+  const usableMg = Number.isFinite(sourceUsable)
+    ? sourceUsable
+    : computeApoe4UsableOmega3Mg(totalMg, omega3TotalEntry?.name, ingredientText);
+
+  return {
+    totalMg: Math.max(0, Math.round(totalMg)),
+    usableMg: Math.max(0, Math.round(usableMg))
+  };
 }
 
 function refreshPlannerRecipeItemNutrients(item) {
@@ -9346,7 +9430,12 @@ function refreshPlannerRecipeItemNutrients(item) {
 
   applyValue('calories', resolveRecipeNutrientEntry(source, 'calories')?.value);
   applyValue('cholineMg', resolveRecipeNutrientEntry(source, 'cholineMg', ['choline'])?.value);
-  applyValue('omega3Mg', resolveRecipeNutrientEntry(source, 'omega3Mg', ['omega3'])?.value);
+  applyValue('omega3TotalMg', resolveRecipeNutrientEntry(source, 'omega3Mg', ['omega3'])?.value);
+  applyValue('omega3UsableMg', resolveRecipeNutrientEntry(source, 'omega3Apoe4UsableMg', ['omega3usable', 'omega3apoe4usablemg'])?.value);
+  const omegaProfile = getPlannerItemOmega3Profile(item);
+  applyValue('omega3TotalMg', omegaProfile.totalMg);
+  applyValue('omega3UsableMg', omegaProfile.usableMg);
+  applyValue('omega3Mg', omegaProfile.usableMg);
   applyValue('proteinG', resolveRecipeNutrientEntry(source, 'proteinG', ['protein'])?.value);
   applyValue('satfatG', resolveRecipeNutrientEntry(source, 'satfatG', ['satfat', 'saturatedfat'])?.value);
   applyValue('netcarbsG', resolveRecipeNutrientEntry(source, 'netcarbsG', ['netcarbs', 'netcarb'])?.value);
@@ -9639,6 +9728,8 @@ function getRecipePlanPayload(card) {
     nutrients: {
       calories: Number(card.dataset.calories || 0),
       cholineMg: Number(card.dataset.cholineMg || 0),
+      omega3TotalMg: Number(card.dataset.omega3TotalMg || card.dataset.omega3Mg || 0),
+      omega3UsableMg: Number(card.dataset.omega3UsableMg || card.dataset.omega3Mg || 0),
       omega3Mg: Number(card.dataset.omega3Mg || 0),
       proteinG: Number(card.dataset.proteinG || 0),
       mufaG: Number(card.dataset.mufaG || 0),
@@ -9669,6 +9760,8 @@ function addRecipeToPlan(card) {
     nutrientKey: recipe.nutrientKey,
     calories: Number.isFinite(recipe.nutrients.calories) ? recipe.nutrients.calories : 0,
     cholineMg: Number.isFinite(recipe.nutrients.cholineMg) ? recipe.nutrients.cholineMg : 0,
+    omega3TotalMg: Number.isFinite(recipe.nutrients.omega3TotalMg) ? recipe.nutrients.omega3TotalMg : 0,
+    omega3UsableMg: Number.isFinite(recipe.nutrients.omega3UsableMg) ? recipe.nutrients.omega3UsableMg : 0,
     omega3Mg: Number.isFinite(recipe.nutrients.omega3Mg) ? recipe.nutrients.omega3Mg : 0,
     proteinG: Number.isFinite(recipe.nutrients.proteinG) ? recipe.nutrients.proteinG : 0,
     mufaG: Number.isFinite(recipe.nutrients.mufaG) ? recipe.nutrients.mufaG : 0,
@@ -9761,6 +9854,8 @@ function addManualItemToPlan() {
     href: '',
     calories: Number(calories.toFixed(0)),
     cholineMg: Number(cholineMg.toFixed(0)),
+    omega3TotalMg: Number(omega3Mg.toFixed(0)),
+    omega3UsableMg: Number(omega3Mg.toFixed(0)),
     omega3Mg: Number(omega3Mg.toFixed(0)),
     proteinG: Number(proteinG.toFixed(1)),
     mufaG: Number(mufaG.toFixed(1)),
@@ -9812,6 +9907,8 @@ function attachRecipePlannerButtons() {
 const PLANNER_NUTRIENT_SOURCE_MAP = {
   calories: { key: 'calories', aliases: [] },
   cholineMg: { key: 'cholineMg', aliases: ['choline'] },
+  omega3TotalMg: { key: 'omega3Mg', aliases: ['omega3'] },
+  omega3UsableMg: { key: 'omega3Apoe4UsableMg', aliases: ['omega3usable', 'omega3apoe4usablemg'] },
   omega3Mg: { key: 'omega3Mg', aliases: ['omega3'] },
   proteinG: { key: 'proteinG', aliases: ['protein'] },
   mufaG: { key: 'mufaG', aliases: ['mufas'] },
@@ -10223,6 +10320,8 @@ function savePlannerItemFromEdit(planId, panel) {
     item.calories = readNumber('calories', item.calories, 0);
     item.cholineMg = readNumber('cholineMg', item.cholineMg, 0);
     item.omega3Mg = readNumber('omega3Mg', item.omega3Mg, 0);
+    item.omega3TotalMg = item.omega3Mg;
+    item.omega3UsableMg = item.omega3Mg;
     item.proteinG = readNumber('proteinG', item.proteinG, 1);
     item.mufaG = readNumber('mufaG', item.mufaG, 1);
     item.satfatG = readNumber('satfatG', item.satfatG, 1);
@@ -10324,6 +10423,14 @@ function buildPlannerMealOptions(selected) {
     .join('');
 }
 
+function buildPlannerOmega3Summary(item) {
+  const servings = Number.isFinite(item?.servings) ? item.servings : 1;
+  const profile = getPlannerItemOmega3Profile(item);
+  const total = profile.totalMg * servings;
+  const usable = profile.usableMg * servings;
+  return `Omega-3 total ~${formatNutrientValue(total, 'omega3TotalMg')} mg · Omega-3 usable ~${formatNutrientValue(usable, 'omega3Mg')} mg`;
+}
+
 function renderMenuPlannerDays() {
   const host = document.getElementById('menu-planner-days');
   if (!host) return;
@@ -10381,7 +10488,6 @@ function renderMenuPlannerDays() {
           ? items.map((item) => {
               const caloriesTotal = (item.calories || 0) * item.servings;
               const cholineTotal = (item.cholineMg || 0) * item.servings;
-              const omegaTotal = (item.omega3Mg || 0) * item.servings;
               const proteinTotal = (item.proteinG || 0) * item.servings;
               const mufaTotal = (item.mufaG || 0) * item.servings;
               const satFatTotal = (item.satfatG || 0) * item.servings;
@@ -10421,7 +10527,7 @@ function renderMenuPlannerDays() {
                       <input type="number" min="0" step="1" data-edit-field="cholineMg" value="${item.cholineMg || 0}" ${item.source === 'manual' ? '' : 'disabled'} />
                     </div>
                     <div class="menu-edit-row">
-                      <label>Omega-3 / serving (mg)</label>
+                      <label>Omega-3 total / serving (mg)</label>
                       <input type="number" min="0" step="1" data-edit-field="omega3Mg" value="${item.omega3Mg || 0}" ${item.source === 'manual' ? '' : 'disabled'} />
                     </div>
                     <div class="menu-edit-row">
@@ -10469,7 +10575,7 @@ function renderMenuPlannerDays() {
                       <button type="button" class="menu-remove-item" data-plan-id="${item.id}" aria-label="Remove item">Remove</button>
                     </span>
                   </div>
-                  <div class="menu-meal-sub">Calories ~${formatCalorieValue(caloriesTotal)} kcal · Choline ~${formatNutrientValue(cholineTotal, 'cholineMg')} mg · Omega-3 ~${formatNutrientValue(omegaTotal, 'omega3Mg')} mg · Protein ~${formatNutrientValue(proteinTotal, 'proteinG')} g · MUFAs ~${formatNutrientValue(mufaTotal, 'mufaG')} g · Saturated Fat ~${formatNutrientValue(satFatTotal, 'satfatG')} g · Net Carbs ${netCarbsDisplay} · Folate ~${formatNutrientValue(folateTotal, 'folateMcg')} mcg · B12 ~${formatNutrientValue(b12Total, 'b12Mcg')} mcg · Viscous Fiber ~${formatNutrientValue(viscousTotal, 'viscousFiberG')} g</div>
+                  <div class="menu-meal-sub">Calories ~${formatCalorieValue(caloriesTotal)} kcal · Choline ~${formatNutrientValue(cholineTotal, 'cholineMg')} mg · ${buildPlannerOmega3Summary(item)} · Protein ~${formatNutrientValue(proteinTotal, 'proteinG')} g · MUFAs ~${formatNutrientValue(mufaTotal, 'mufaG')} g · Saturated Fat ~${formatNutrientValue(satFatTotal, 'satfatG')} g · Net Carbs ${netCarbsDisplay} · Folate ~${formatNutrientValue(folateTotal, 'folateMcg')} mcg · B12 ~${formatNutrientValue(b12Total, 'b12Mcg')} mcg · Viscous Fiber ~${formatNutrientValue(viscousTotal, 'viscousFiberG')} g</div>
                   ${editPanel}
                 </li>
               `;
@@ -10493,7 +10599,6 @@ function renderMenuPlannerDays() {
             ? items.map((item) => {
                 const caloriesTotal = (item.calories || 0) * item.servings;
                 const cholineTotal = (item.cholineMg || 0) * item.servings;
-                const omegaTotal = (item.omega3Mg || 0) * item.servings;
                 const proteinTotal = (item.proteinG || 0) * item.servings;
                 const mufaTotal = (item.mufaG || 0) * item.servings;
                 const satFatTotal = (item.satfatG || 0) * item.servings;
@@ -10531,7 +10636,7 @@ function renderMenuPlannerDays() {
                         <input type="number" min="0" step="1" data-edit-field="cholineMg" value="${item.cholineMg || 0}" ${item.source === 'manual' ? '' : 'disabled'} />
                       </div>
                       <div class="menu-edit-row">
-                        <label>Omega-3 / serving (mg)</label>
+                        <label>Omega-3 total / serving (mg)</label>
                         <input type="number" min="0" step="1" data-edit-field="omega3Mg" value="${item.omega3Mg || 0}" ${item.source === 'manual' ? '' : 'disabled'} />
                       </div>
                       <div class="menu-edit-row">
@@ -10579,7 +10684,7 @@ function renderMenuPlannerDays() {
                         <button type="button" class="menu-remove-item" data-plan-id="${item.id}" aria-label="Remove item">Remove</button>
                       </span>
                     </div>
-                    <div class="menu-meal-sub">Calories ~${formatCalorieValue(caloriesTotal)} kcal · Choline ~${formatNutrientValue(cholineTotal, 'cholineMg')} mg · Omega-3 ~${formatNutrientValue(omegaTotal, 'omega3Mg')} mg · Protein ~${formatNutrientValue(proteinTotal, 'proteinG')} g · MUFAs ~${formatNutrientValue(mufaTotal, 'mufaG')} g · Saturated Fat ~${formatNutrientValue(satFatTotal, 'satfatG')} g · Net Carbs ${netCarbsDisplay} · Folate ~${formatNutrientValue(folateTotal, 'folateMcg')} mcg · B12 ~${formatNutrientValue(b12Total, 'b12Mcg')} mcg · Viscous Fiber ~${formatNutrientValue(viscousTotal, 'viscousFiberG')} g</div>
+                    <div class="menu-meal-sub">Calories ~${formatCalorieValue(caloriesTotal)} kcal · Choline ~${formatNutrientValue(cholineTotal, 'cholineMg')} mg · ${buildPlannerOmega3Summary(item)} · Protein ~${formatNutrientValue(proteinTotal, 'proteinG')} g · MUFAs ~${formatNutrientValue(mufaTotal, 'mufaG')} g · Saturated Fat ~${formatNutrientValue(satFatTotal, 'satfatG')} g · Net Carbs ${netCarbsDisplay} · Folate ~${formatNutrientValue(folateTotal, 'folateMcg')} mcg · B12 ~${formatNutrientValue(b12Total, 'b12Mcg')} mcg · Viscous Fiber ~${formatNutrientValue(viscousTotal, 'viscousFiberG')} g</div>
                     ${editPanel}
                   </li>
                 `;
@@ -10655,7 +10760,6 @@ function renderMenuPlannerDays() {
         ? items.map((item) => {
             const caloriesTotal = (item.calories || 0) * item.servings;
             const cholineTotal = (item.cholineMg || 0) * item.servings;
-            const omegaTotal = (item.omega3Mg || 0) * item.servings;
             const proteinTotal = (item.proteinG || 0) * item.servings;
             const mufaTotal = (item.mufaG || 0) * item.servings;
             const satFatTotal = (item.satfatG || 0) * item.servings;
@@ -10695,7 +10799,7 @@ function renderMenuPlannerDays() {
                     <input type="number" min="0" step="1" data-edit-field="cholineMg" value="${item.cholineMg || 0}" ${item.source === 'manual' ? '' : 'disabled'} />
                   </div>
                   <div class="menu-edit-row">
-                    <label>Omega-3 / serving (mg)</label>
+                    <label>Omega-3 total / serving (mg)</label>
                     <input type="number" min="0" step="1" data-edit-field="omega3Mg" value="${item.omega3Mg || 0}" ${item.source === 'manual' ? '' : 'disabled'} />
                   </div>
                   <div class="menu-edit-row">
@@ -10743,7 +10847,7 @@ function renderMenuPlannerDays() {
                     <button type="button" class="menu-remove-item" data-plan-id="${item.id}" aria-label="Remove item">Remove</button>
                   </span>
                 </div>
-                <div class="menu-meal-sub">Calories ~${formatCalorieValue(caloriesTotal)} kcal · Choline ~${formatNutrientValue(cholineTotal, 'cholineMg')} mg · Omega-3 ~${formatNutrientValue(omegaTotal, 'omega3Mg')} mg · Protein ~${formatNutrientValue(proteinTotal, 'proteinG')} g · MUFAs ~${formatNutrientValue(mufaTotal, 'mufaG')} g · Saturated Fat ~${formatNutrientValue(satFatTotal, 'satfatG')} g · Net Carbs ${netCarbsDisplay} · Folate ~${formatNutrientValue(folateTotal, 'folateMcg')} mcg · B12 ~${formatNutrientValue(b12Total, 'b12Mcg')} mcg · Viscous Fiber ~${formatNutrientValue(viscousTotal, 'viscousFiberG')} g</div>
+                <div class="menu-meal-sub">Calories ~${formatCalorieValue(caloriesTotal)} kcal · Choline ~${formatNutrientValue(cholineTotal, 'cholineMg')} mg · ${buildPlannerOmega3Summary(item)} · Protein ~${formatNutrientValue(proteinTotal, 'proteinG')} g · MUFAs ~${formatNutrientValue(mufaTotal, 'mufaG')} g · Saturated Fat ~${formatNutrientValue(satFatTotal, 'satfatG')} g · Net Carbs ${netCarbsDisplay} · Folate ~${formatNutrientValue(folateTotal, 'folateMcg')} mcg · B12 ~${formatNutrientValue(b12Total, 'b12Mcg')} mcg · Viscous Fiber ~${formatNutrientValue(viscousTotal, 'viscousFiberG')} g</div>
                 ${editPanel}
               </li>
             `;

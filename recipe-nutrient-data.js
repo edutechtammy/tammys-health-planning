@@ -7280,6 +7280,13 @@ window.RECIPE_PANEL_NUTRIENTS = {
       "name": "Omega-3 (ALA)",
       "estimated": false
     },
+    "omega3Apoe4UsableMg": {
+      "display": "75 mg",
+      "value": 75,
+      "unit": "mg",
+      "name": "Omega-3 usable (APOE4 est., ALA x5%)",
+      "estimated": false
+    },
     "mufaG": {
       "display": "0.30 g",
       "value": 0.30,

@@ -90,6 +90,17 @@
             "caption": "Beverage Highlights",
             "description": "Overview image for recipe-library drinks and low-glucose beverage ideas."
         },
+        
+        {
+            "file": "bfst001.jpg",
+            "caption": "Skip the toast and do a sweet potato",
+            "description": "Skip the toast and do a sweet potato"
+        },
+        {
+            "file": "bfst002.jpg",
+            "caption": "Skip the toast and do smashed potatoes with taziki",
+            "description": "Skip the toast and do a sweet potato"
+        },
         {
             "file": "breakfast.jpg",
             "caption": "Breakfast idea",
