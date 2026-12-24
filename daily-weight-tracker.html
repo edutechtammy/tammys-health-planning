@@ -2910,6 +2910,26 @@
           },
           tooltip: {
             callbacks: {
+              title(items) {
+                const first = Array.isArray(items) && items.length ? items[0] : null;
+                const xValue = first ? Number(first.parsed && first.parsed.x) : Number.NaN;
+                if (!Number.isFinite(xValue)) return '';
+
+                const originalDate = dateLookup.get(Math.round(xValue));
+                if (originalDate) {
+                  const originalStamp = dateToStamp(originalDate);
+                  if (Number.isFinite(originalStamp)) {
+                    return new Date(originalStamp).toLocaleDateString(undefined, {
+                      year: 'numeric',
+                      month: 'short',
+                      day: 'numeric'
+                    });
+                  }
+                  return originalDate;
+                }
+
+                return '';
+              },
               label(context) {
                 const value = context.parsed.y;
                 if (!Number.isFinite(value)) return `${context.dataset.label}: n/a`;
@@ -3832,6 +3852,26 @@
           },
           tooltip: {
             callbacks: {
+              title(items) {
+                const first = Array.isArray(items) && items.length ? items[0] : null;
+                const xValue = first ? Number(first.parsed && first.parsed.x) : Number.NaN;
+                if (!Number.isFinite(xValue)) return '';
+
+                const originalDate = dateLookup.get(Math.round(xValue));
+                if (originalDate) {
+                  const originalStamp = dateToStamp(originalDate);
+                  if (Number.isFinite(originalStamp)) {
+                    return new Date(originalStamp).toLocaleDateString(undefined, {
+                      year: 'numeric',
+                      month: 'short',
+                      day: 'numeric'
+                    });
+                  }
+                  return originalDate;
+                }
+
+                return '';
+              },
               label(context) {
                 const value = context.parsed.y;
                 if (!Number.isFinite(value)) return `${context.dataset.label}: n/a`;
