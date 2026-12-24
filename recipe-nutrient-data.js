@@ -3526,10 +3526,10 @@ window.RECIPE_PANEL_NUTRIENTS = {
       "estimated": false
     },
     "omega3": {
-      "display": "~800 mg",
-      "value": 800.0,
+      "display": "410 mg total (DHA 160 mg + EPA 250 mg)",
+      "value": 410.0,
       "unit": "mg",
-      "name": "Omega-3 Fatty Acids",
+      "name": "Omega-3 Fatty Acids (total marine)",
       "estimated": false
     },
     "choline": {
@@ -3561,10 +3561,24 @@ window.RECIPE_PANEL_NUTRIENTS = {
       "estimated": true
     },
     "omega3Mg": {
-      "display": "~0.6 to 0.9 g",
-      "value": 0.75,
+      "display": "410 mg",
+      "value": 410,
       "unit": "mg",
-      "name": "Omega-3 — supporting fatty liver + APOE4",
+      "name": "Omega-3 total (DHA + EPA)",
+      "estimated": false
+    },
+    "omega3Apoe4UsableMg": {
+      "display": "160 mg",
+      "value": 160,
+      "unit": "mg",
+      "name": "Omega-3 usable (DHA)",
+      "estimated": false
+    },
+    "omega3EpaMg": {
+      "display": "250 mg",
+      "value": 250,
+      "unit": "mg",
+      "name": "Omega-3 EPA",
       "estimated": false
     },
     "cholineMg": {

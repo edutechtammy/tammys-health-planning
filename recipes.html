@@ -2159,7 +2159,7 @@
     <!-- ═══════════════════════════════════════════════
          RECIPE 46F2 — PLAIN BAKED SALMON (40 G CARD)
     ═══════════════════════════════════════════════ -->
-    <div class="recipe-card" data-conditions="apoe4 celiac dp liver mthfr kidney" data-oxalate="low" data-calories="80" data-choline-mg="18" data-omega3-mg="800" data-mufa-g="2.7" data-satfat-g="0.6" data-folate-mcg="3" data-b12-mcg="1.1" data-viscous-fiber-g="0.0" data-netcarbs-g="0.0" data-protein-g="8.5">
+    <div class="recipe-card" data-conditions="apoe4 celiac dp liver mthfr kidney" data-oxalate="low" data-calories="80" data-choline-mg="18" data-omega3-mg="410" data-mufa-g="2.7" data-satfat-g="0.6" data-folate-mcg="3" data-b12-mcg="1.1" data-viscous-fiber-g="0.0" data-netcarbs-g="0.0" data-protein-g="8.5">
       <div class="recipe-card-img">🐟🔥📏</div>
       <div class="recipe-card-body">
         <div class="recipe-card-title">Plain Baked Salmon (40 g) — Nutrient Card</div>
@@ -2176,13 +2176,15 @@
           <span class="badge badge-mthfr">MTHFR</span>
           <span class="badge badge-kidney">Kidney Stone</span>
         </div>
-        <p class="recipe-card-ingredients">salmon ⋅ sea salt (optional) ⋅ black pepper (optional)</p>
+        <p class="recipe-card-ingredients">pink salmon (Oncorhynchus gorbuscha) ⋅ sea salt (optional) ⋅ black pepper (optional)</p>
         <div class="recipe-card-trigger">
           <span class="trigger-pill"><strong>Protein:</strong> ~8.5–10.5g</span>
           <span class="trigger-pill warning"><strong>Saturated fat:</strong> ~0.3–0.5g</span>
         </div>
         <div class="recipe-card-desc">
           <p>A stand-alone nutrient reference card for plain baked salmon at a 40 g serving size. Includes quick bake method plus target nutrient ranges for calories, protein, B12, folate, MUFA, omega-3, and choline.</p>
+          <p>Species note: this card is for pink salmon (<em>Oncorhynchus gorbuscha</em>), which is leaner than Chinook (king) salmon or sockeye. You can use this as a baseline and create separate cards for higher-omega species.</p>
+          <p>Omega split for this species serving: DHA (usable) 160 mg and EPA 250 mg (total marine omega-3 = 410 mg).</p>
         </div>
         <div class="recipe-card-actions">
           <a class="btn btn-primary" href="recipes/recipe-plain-baked-salmon-40g.html">🐟 View Card</a>
@@ -8429,6 +8431,7 @@ function addNutrientTargetBadges() {
     const proteinEntry = resolveRecipeNutrientEntry(source, 'proteinG', ['protein']);
     const cholineEntry = resolveRecipeNutrientEntry(source, 'cholineMg', ['choline']);
     const omega3Entry = resolveRecipeNutrientEntry(source, 'omega3Mg', ['omega3']);
+    const omega3UsableEntry = resolveRecipeNutrientEntry(source, 'omega3Apoe4UsableMg', ['omega3usable', 'omega3apoe4usablemg']);
     const satFatEntry = resolveRecipeNutrientEntry(source, 'satfatG', ['satfat', 'saturatedfat']);
     const fatEntry = resolveRecipeNutrientEntry(source, 'fatG', ['fat', 'totalfat']);
     const carbsEntry = resolveRecipeNutrientEntry(source, 'carbsG', ['carbs', 'totalcarbs']);
@@ -8467,9 +8470,12 @@ function addNutrientTargetBadges() {
       ? Math.max(0, Math.round(rawOmega3Value))
       : Number(est.omega3Mg);
     // Keep total omega-3 visible while tracking APOE4-usable omega-3 for planning.
-    const omega3Value = Number.isFinite(omega3TotalValue)
+    const omega3ComputedValue = Number.isFinite(omega3TotalValue)
       ? computeApoe4UsableOmega3Mg(omega3TotalValue, omega3Entry?.name, ingredientText)
       : Number(est.omega3Mg);
+    const omega3Value = Number.isFinite(Number(omega3UsableEntry?.value))
+      ? Number(omega3UsableEntry?.value)
+      : omega3ComputedValue;
     const satFatValue = card.hasAttribute('data-satfat-g')
       ? explicitSatFat
       : Number(satFatEntry?.value ?? (!isMacroException ? est.satfatG : 0));
@@ -8521,7 +8527,7 @@ function addNutrientTargetBadges() {
 
     const hasProteinSource = Number.isFinite(Number(proteinEntry?.value));
     const hasCholineSource = Number.isFinite(Number(cholineEntry?.value));
-    const hasOmega3Source = Number.isFinite(Number(omega3Entry?.value));
+    const hasOmega3Source = Number.isFinite(Number(omega3Entry?.value)) || Number.isFinite(Number(omega3UsableEntry?.value));
     const hasSatFatSource = Number.isFinite(Number(satFatEntry?.value));
     const hasFatSource = Number.isFinite(Number(fatEntry?.value));
     const hasCarbsSource = Number.isFinite(Number(carbsEntry?.value));
