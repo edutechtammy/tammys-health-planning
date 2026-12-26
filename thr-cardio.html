@@ -293,6 +293,28 @@
       font-size:.8rem;
       color:var(--muted);
     }
+    .week-nav {
+      margin-top:.7rem;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:.55rem;
+      flex-wrap:wrap;
+    }
+    .week-nav-label {
+      font-size:.82rem;
+      color:#365a4b;
+      font-weight:700;
+    }
+    .trend-table tr.is-selected td {
+      background:#edf8f1;
+    }
+    .week-session-title {
+      margin-top:.75rem;
+      font-size:.86rem;
+      color:#274f3f;
+      font-weight:800;
+    }
     .import-overlay {
       position:fixed;
       inset:0;
@@ -509,6 +531,28 @@
             </table>
           </div>
           <p id="thr-weekly-trend-table-empty" class="trend-table-empty">No weekly rows to display yet.</p>
+          <div class="week-nav">
+            <button type="button" class="btn" id="thr-week-prev-btn">Previous Week</button>
+            <div class="week-nav-label" id="thr-week-nav-label">Week view unavailable.</div>
+            <button type="button" class="btn" id="thr-week-next-btn">Next Week</button>
+          </div>
+          <h4 class="week-session-title" id="thr-week-session-title">Sessions in selected week</h4>
+          <div class="trend-table-wrap">
+            <table class="trend-table">
+              <thead>
+                <tr>
+                  <th>Date/Time</th>
+                  <th>Session Time</th>
+                  <th>Target HR</th>
+                  <th>Avg HR</th>
+                  <th>Avg Speed</th>
+                  <th>Completion</th>
+                </tr>
+              </thead>
+              <tbody id="thr-week-session-body"></tbody>
+            </table>
+          </div>
+          <p id="thr-week-session-empty" class="trend-table-empty">No sessions found for this week.</p>
           <p class="mini-help">Lines show weekly averages for target HR and achieved HR from the saved session summary.</p>
         </div>
       </div>
@@ -588,6 +632,7 @@
     let thrEditingId=null;
     let thrImportModalResolver=null;
     let thrTrendWindow=THR_TREND_WINDOW_DEFAULT;
+    let thrSelectedWeekStart='';
 
     function thrTodayISO(){
       const now=new Date();
@@ -986,7 +1031,7 @@
       return valid.reduce((total,value)=>total+value,0)/valid.length;
     }
 
-    function buildThrWeeklySeries(sessions){
+    function buildThrWeeklySeries(sessions,limitToTrendWindow=true){
       const weeklyMap=new Map();
       (Array.isArray(sessions)?sessions:[]).forEach(session=>{
         const weekStart=getWeekStartIso(session.date);
@@ -1009,11 +1054,80 @@
         }))
         .filter(point=>Number.isFinite(point.target)||Number.isFinite(point.achieved));
 
-      if(series.length>thrTrendWindow){
+      if(limitToTrendWindow&&series.length>thrTrendWindow){
         series=series.slice(-thrTrendWindow);
       }
 
       return series;
+    }
+
+    function getWeekSessions(sessions,weekStartIso){
+      if(!weekStartIso) return [];
+      return (Array.isArray(sessions)?sessions:[])
+        .filter(session=>getWeekStartIso(session.date)===weekStartIso)
+        .sort((a,b)=>sessionSortKey(a).localeCompare(sessionSortKey(b)));
+    }
+
+    function renderThrWeekNavigator(weeklySeriesAll){
+      const prevBtn=document.getElementById('thr-week-prev-btn');
+      const nextBtn=document.getElementById('thr-week-next-btn');
+      const label=document.getElementById('thr-week-nav-label');
+      if(!prevBtn||!nextBtn||!label) return;
+
+      if(!Array.isArray(weeklySeriesAll)||!weeklySeriesAll.length){
+        label.textContent='Week view unavailable.';
+        prevBtn.disabled=true;
+        nextBtn.disabled=true;
+        return;
+      }
+
+      const currentIndex=weeklySeriesAll.findIndex(point=>point.weekStart===thrSelectedWeekStart);
+      const safeIndex=currentIndex>=0?currentIndex:weeklySeriesAll.length-1;
+      const currentWeek=weeklySeriesAll[safeIndex];
+
+      label.textContent='Viewing week '+(safeIndex+1)+' of '+weeklySeriesAll.length+': '+currentWeek.label;
+      prevBtn.disabled=safeIndex<=0;
+      nextBtn.disabled=safeIndex>=weeklySeriesAll.length-1;
+    }
+
+    function renderThrWeekSessionTable(sessions,weeklySeriesAll){
+      const body=document.getElementById('thr-week-session-body');
+      const empty=document.getElementById('thr-week-session-empty');
+      const title=document.getElementById('thr-week-session-title');
+      if(!body||!empty||!title) return;
+
+      if(!Array.isArray(weeklySeriesAll)||!weeklySeriesAll.length){
+        body.innerHTML='';
+        empty.style.display='block';
+        title.textContent='Sessions in selected week';
+        return;
+      }
+
+      if(!thrSelectedWeekStart||!weeklySeriesAll.some(point=>point.weekStart===thrSelectedWeekStart)){
+        thrSelectedWeekStart=weeklySeriesAll[weeklySeriesAll.length-1].weekStart;
+      }
+
+      const selectedWeek=weeklySeriesAll.find(point=>point.weekStart===thrSelectedWeekStart);
+      const weekSessions=getWeekSessions(sessions,thrSelectedWeekStart);
+      title.textContent='Sessions in week '+(selectedWeek?selectedWeek.label:thrSelectedWeekStart);
+
+      if(!weekSessions.length){
+        body.innerHTML='';
+        empty.style.display='block';
+        return;
+      }
+
+      empty.style.display='none';
+      body.innerHTML=weekSessions.map(session=>{
+        return '<tr>'+
+          '<td>'+formatDateTime(session)+'</td>'+
+          '<td>'+session.modeConfig.timeMin+' min</td>'+
+          '<td>'+session.modeConfig.targetHeartRateBpm+' bpm</td>'+
+          '<td>'+session.summary.avgHeartRateBpm+' bpm</td>'+
+          '<td>'+session.summary.avgSpeedMph.toFixed(1)+' mph</td>'+
+          '<td>'+session.summary.completionPercent+'%</td>'+
+        '</tr>';
+      }).join('');
     }
 
     function renderThrWeeklyTrendTable(series){
@@ -1029,13 +1143,23 @@
 
       empty.style.display='none';
       body.innerHTML=series.map(point=>{
-        return '<tr>'+
+        const rowClass=point.weekStart===thrSelectedWeekStart?' class="is-selected"':'';
+        return '<tr'+rowClass+' data-thr-week-select="'+point.weekStart+'">'+
           '<td>'+point.label+'</td>'+
           '<td>'+point.count+'</td>'+
           '<td>'+(Number.isFinite(point.target)?Math.round(point.target)+' bpm':'—')+'</td>'+
           '<td>'+(Number.isFinite(point.achieved)?Math.round(point.achieved)+' bpm':'—')+'</td>'+
         '</tr>';
       }).join('');
+
+      body.querySelectorAll('[data-thr-week-select]').forEach(row=>{
+        row.addEventListener('click',()=>{
+          const weekStart=row.getAttribute('data-thr-week-select')||'';
+          if(!weekStart) return;
+          thrSelectedWeekStart=weekStart;
+          renderThrKpis();
+        });
+      });
     }
 
     function renderThrWeeklyTrend(sessions){
@@ -1053,20 +1177,34 @@
         svg.innerHTML='';
         empty.style.display='block';
         renderThrWeeklyTrendTable([]);
+        renderThrWeekNavigator([]);
+        renderThrWeekSessionTable([],[]);
         return;
       }
 
-      let series=buildThrWeeklySeries(sessions);
+      const weeklySeriesAll=buildThrWeeklySeries(sessions,false);
+      let series=weeklySeriesAll;
+      if(series.length>thrTrendWindow){
+        series=series.slice(-thrTrendWindow);
+      }
+
+      if(!thrSelectedWeekStart||!weeklySeriesAll.some(point=>point.weekStart===thrSelectedWeekStart)){
+        thrSelectedWeekStart=weeklySeriesAll.length?weeklySeriesAll[weeklySeriesAll.length-1].weekStart:'';
+      }
 
       if(!series.length){
         svg.innerHTML='';
         empty.style.display='block';
         renderThrWeeklyTrendTable([]);
+        renderThrWeekNavigator([]);
+        renderThrWeekSessionTable(sessions,[]);
         return;
       }
 
       empty.style.display='none';
       renderThrWeeklyTrendTable(series);
+      renderThrWeekNavigator(weeklySeriesAll);
+      renderThrWeekSessionTable(sessions,weeklySeriesAll);
 
       const width=760;
       const height=260;
@@ -1483,6 +1621,30 @@
           }
         });
       });
+
+      const prevWeekBtn=document.getElementById('thr-week-prev-btn');
+      if(prevWeekBtn){
+        prevWeekBtn.addEventListener('click',()=>{
+          const allSeries=buildThrWeeklySeries(loadThrSessions(),false);
+          const idx=allSeries.findIndex(point=>point.weekStart===thrSelectedWeekStart);
+          if(idx>0){
+            thrSelectedWeekStart=allSeries[idx-1].weekStart;
+            renderThrKpis();
+          }
+        });
+      }
+
+      const nextWeekBtn=document.getElementById('thr-week-next-btn');
+      if(nextWeekBtn){
+        nextWeekBtn.addEventListener('click',()=>{
+          const allSeries=buildThrWeeklySeries(loadThrSessions(),false);
+          const idx=allSeries.findIndex(point=>point.weekStart===thrSelectedWeekStart);
+          if(idx>=0&&idx<allSeries.length-1){
+            thrSelectedWeekStart=allSeries[idx+1].weekStart;
+            renderThrKpis();
+          }
+        });
+      }
 
       applyLastSettingsSuggestion();
       renderSessionTable();
