@@ -14,8 +14,8 @@ The current cardio page worked for the previous budget treadmill, but the new Ho
 - App integration: @Zone app (currently being tested)
 - Standardized ecosystem: can connect to a wider app ecosystem
 - Marketing integrations shown on machine: Peloton and Apple GymKit
-- Sensor plan: chest heart-rate monitor is ordered and expected this week
-- Intended usage: chest monitor will be used once available
+- Sensor status: chest heart-rate monitor is now in active use
+- Current chest monitor: Wahoo chest strap
 
 ## Current focus scope
 
@@ -25,6 +25,8 @@ Modes tested so far:
 
 - Pace
 - Manual - Time
+- Manual - Calories
+- THR
 
 ## Known @Zone data limitations today
 
@@ -46,6 +48,102 @@ Practical impact:
 - Cannot reliably calculate exact duration at each incline from graph view alone
 - Cannot perform robust time-matched speed/HR/incline analysis without extra capture
 - Trend interpretation can become subjective if data quality is not explicitly tracked
+
+## Field validation update (2026-12-26): THR + chest strap
+
+Observed session details:
+
+- Mode: THR in @Zone
+- Programmed duration: 30 minutes total
+- Warm-up + cool-down structure: 2 minutes each (4 minutes total)
+- Effective target-HR block: 26 minutes
+- Target heart rate setpoint: 105 bpm
+- HR control band observed: speed adjusted to stay within about +/-5 bpm of target
+- Incline: manually set to 11% and held for full session
+- Max speed cap set before start: 2.6 mph
+- Session summary values reported on treadmill/@Zone:
+	- Average speed: 2.2 mph
+	- Average heart rate: 102 bpm
+- Heart-rate source comparison:
+	- Chest source: Wahoo chest strap
+	- Observation: treadmill HR read lower than chest strap by about 1 to 30 bpm, with variable spread
+
+Design clarity for the upcoming cardio tracking system:
+
+1. Session configuration inputs are required.
+	- Store explicit setup fields (total duration, warm-up, cool-down, target HR, target band, incline, speed cap), not only session outcomes.
+	- This supports accurate derived metrics like `targetDurationMin` (26 out of 30 in this test).
+
+2. Control signal and physiology signal must be separated.
+	- Treadmill/@Zone HR appears to drive speed behavior during THR.
+	- Chest strap should be tracked as the preferred physiology reference for analysis.
+	- Record both sources without collapsing them into one HR field.
+
+3. Sensor disagreement should be first-class data.
+	- A 1-30 bpm difference is large enough to distort zone compliance scoring if not explicitly captured.
+	- Add discrepancy fields per session (minimum, maximum, and stability).
+
+4. THR mode requires fixed-load and dynamic-load context together.
+	- Incline was fixed at 11% while speed changed under the 2.6 mph cap.
+	- Tracking only averages would hide how the control loop behaved.
+
+5. Duration should be split for analysis.
+	- Track `totalDurationMin` and `targetDurationMin` separately so warm-up/cool-down does not inflate zone work minutes.
+
+Recommended schema additions (v1.1):
+
+- `modeConfig.totalDurationMin`
+- `modeConfig.warmupMin`
+- `modeConfig.cooldownMin`
+- `modeConfig.targetDurationMin`
+- `modeConfig.targetHrBpm`
+- `modeConfig.targetBandBpm`
+- `modeConfig.inclinePct`
+- `modeConfig.speedCapMph`
+- `summary.avgSpeedMph`
+- `summary.avgHrBpmMachine`
+- `summary.avgHrBpmChest`
+- `hrComparison.diffMinBpm`
+- `hrComparison.diffMaxBpm`
+- `hrComparison.stability`
+- `hrComparison.notes`
+
+## Input design decision (2026-12-26): THR workflow preference
+
+User workflow update:
+
+- Previous cardio page workflow required manual treadmill HR entry every 2 minutes.
+- Current THR workflow in @Zone removes that manual burden because speed is auto-adjusted to keep HR within about +/-5 bpm of target.
+- Directional decision: @Zone THR is expected to become the primary treadmill app selection.
+
+Planned input section A: session settings (pre-session)
+
+Required labeled inputs:
+
+- Time (min)
+- Target Heart Rate (bpm)
+- Max Speed Limit (mph)
+
+Behavior requirement:
+
+- Keep the last entered values and surface them as suggested defaults for the next session.
+- User can accept suggestions as-is or overwrite per session.
+
+Planned input section B: post-session summary
+
+Required labeled inputs:
+
+- Total Distance (miles)
+- Total Time (min)
+	- UI note for this field: includes warm-up and cool-down time (2 minutes each in current THR behavior).
+- Total Calories (kcals)
+- Completion Percent
+- Ave Speed (mph)
+- Ave HR (bpm)
+
+Design implication:
+
+- Store both `totalTimeMin` and derived `targetTimeMin` so progression analysis reflects true target-work minutes rather than full program duration.
 
 ## Replacement page design goals
 
@@ -95,7 +193,7 @@ This prevents false precision while preserving usefulness.
 
 ## Chest strap integration plan
 
-When chest monitor data becomes available:
+Now that chest monitor data is available:
 
 - Track HR source (chest vs machine/app)
 - Capture pairing method (machine or app)
@@ -268,6 +366,33 @@ Design schema to allow imports from:
 
 - Adapter/import pipeline for alternate apps
 - Unified schema mapping layer
+
+## Implementation update (2026-12-26): THR page reached Phase 4 prep
+
+Shipped in `thr-cardio.html` today:
+
+- JSON backup and restore with import preview (`merge` or `replace`).
+- Quick KPI analytics for total sessions, last-7-day volume, and completion behavior.
+- Weekly visual trend chart (4-week and 8-week windows) plotting:
+	- Target HR
+	- Achieved HR from the session summary average HR value
+- Weekly trend rows table synced to the 4-week and 8-week chart window.
+
+Later update from same day:
+
+- THR input and logic for separate chest/machine average HR values were removed.
+- Reason: treadmill display does not provide machine average heart rate, so those extra fields add friction without reliable source data.
+
+Design clarity gained from this phase:
+
+1. Weekly trend direction is visible from core summary data without extra manual overhead.
+2. The workflow stays aligned to data that is consistently visible during/after THR sessions.
+3. Current schema changes remain backward compatible with existing saved rows.
+
+What remains for full "multi-app readiness" phase:
+
+- Adapter/import pipeline for external app formats (CSV/FIT/TCX if available).
+- Schema mapping layer for cross-app normalization.
 
 ## Definition of success
 

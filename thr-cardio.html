@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THR Cardio</title>
+  <style>
+    :root {
+      --green-dark:#2d6a4f;
+      --green-mid:#40916c;
+      --green-pale:#d8f3dc;
+      --border:#d1e8d5;
+      --text:#1a1a2e;
+      --muted:#6c757d;
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body {
+      font-family:'Segoe UI',system-ui,sans-serif;
+      background:#f0f7f2;
+      color:var(--text);
+      line-height:1.6;
+      font-size:17px;
+    }
+    nav {
+      background:var(--green-dark);
+      padding:.75rem 1.5rem;
+      display:flex;
+      gap:1rem;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    nav a {
+      color:#fff;
+      text-decoration:none;
+      font-weight:600;
+      font-size:.9rem;
+      opacity:.85;
+      white-space:nowrap;
+    }
+    nav a:hover,
+    nav a.active {
+      opacity:1;
+      text-decoration:underline;
+    }
+    header {
+      background:linear-gradient(135deg,var(--green-dark),#0f766e);
+      color:#fff;
+      padding:2rem 1.5rem 1.5rem;
+      text-align:center;
+    }
+    main {
+      max-width:900px;
+      margin:0 auto;
+      padding:2rem 1.2rem 3rem;
+      display:grid;
+      gap:1rem;
+    }
+    .panel {
+      background:#fff;
+      border:1px solid var(--border);
+      border-radius:14px;
+      overflow:hidden;
+    }
+    .panel-header {
+      padding:1rem 1.2rem;
+      background:var(--green-pale);
+      border-bottom:1px solid var(--border);
+      font-weight:800;
+      color:var(--green-dark);
+    }
+    .panel-body {
+      padding:1rem 1.2rem;
+    }
+    .muted {
+      color:var(--muted);
+    }
+    .badge {
+      display:inline-flex;
+      align-items:center;
+      padding:.2rem .55rem;
+      border-radius:999px;
+      background:#e9f7ef;
+      border:1px solid #bfe4cd;
+      color:#23583f;
+      font-size:.72rem;
+      font-weight:700;
+      letter-spacing:.03em;
+      text-transform:uppercase;
+    }
+    .field-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+      gap:.75rem;
+      margin-top:.7rem;
+    }
+    .field {
+      display:flex;
+      flex-direction:column;
+      gap:.3rem;
+    }
+    .field label {
+      font-size:.8rem;
+      font-weight:700;
+      color:#2b5a48;
+    }
+    .field input,
+    .field textarea {
+      font:inherit;
+      border:1px solid var(--border);
+      border-radius:10px;
+      padding:.55rem .65rem;
+      background:#fff;
+      color:var(--text);
+    }
+    .field textarea {
+      min-height:82px;
+      resize:vertical;
+    }
+    .note {
+      margin-top:.6rem;
+      padding:.62rem .72rem;
+      border-radius:10px;
+      border:1px solid #dfece4;
+      background:#f7fbf8;
+      font-size:.86rem;
+      color:#365a4b;
+    }
+    .schema {
+      margin-top:.7rem;
+      border:1px solid #d6e8dd;
+      border-radius:10px;
+      background:#f8fcfa;
+      padding:.72rem;
+      overflow:auto;
+      font-size:.8rem;
+      line-height:1.45;
+      white-space:pre;
+    }
+    .btn-row {
+      display:flex;
+      flex-wrap:wrap;
+      gap:.55rem;
+      margin-top:1rem;
+    }
+    .btn {
+      border:1px solid var(--border);
+      background:#fff;
+      color:#22513f;
+      font:inherit;
+      font-size:.88rem;
+      font-weight:700;
+      border-radius:10px;
+      padding:.5rem .85rem;
+      cursor:pointer;
+    }
+    .btn.primary {
+      background:var(--green-mid);
+      border-color:var(--green-mid);
+      color:#fff;
+    }
+    .status {
+      margin-top:.55rem;
+      min-height:1.2em;
+      font-size:.84rem;
+      color:#2f5c4a;
+    }
+    .table-wrap {
+      overflow-x:auto;
+      margin-top:.6rem;
+    }
+    table {
+      width:100%;
+      border-collapse:collapse;
+      font-size:.85rem;
+      min-width:760px;
+    }
+    th,
+    td {
+      text-align:left;
+      border-bottom:1px solid #e1eee6;
+      padding:.5rem .45rem;
+      vertical-align:top;
+    }
+    th {
+      font-size:.75rem;
+      text-transform:uppercase;
+      letter-spacing:.03em;
+      color:#315947;
+      background:#eef8f1;
+    }
+    .empty {
+      margin-top:.65rem;
+      font-size:.84rem;
+      color:var(--muted);
+    }
+    .kpi-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+      gap:.6rem;
+      margin-top:.6rem;
+    }
+    .kpi-card {
+      border:1px solid #dcebe2;
+      background:#f7fbf8;
+      border-radius:11px;
+      padding:.6rem .65rem;
+    }
+    .kpi-label {
+      font-size:.74rem;
+      font-weight:700;
+      color:#537064;
+      text-transform:uppercase;
+      letter-spacing:.03em;
+    }
+    .kpi-value {
+      margin-top:.2rem;
+      font-size:1.04rem;
+      color:#224e3d;
+      font-weight:800;
+    }
+    .trend-wrap {
+      margin-top:.85rem;
+      border:1px solid #dcebe2;
+      border-radius:12px;
+      background:#fbfefc;
+      padding:.75rem;
+    }
+    .trend-toolbar {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:.65rem;
+      margin-bottom:.55rem;
+      flex-wrap:wrap;
+    }
+    .trend-title {
+      margin:0;
+      font-size:.92rem;
+      color:#274f3f;
+      font-weight:800;
+    }
+    .trend-svg {
+      width:100%;
+      height:auto;
+      min-height:220px;
+      border:1px solid #e3efe8;
+      border-radius:10px;
+      background:#fff;
+    }
+    .trend-empty {
+      margin-top:.55rem;
+      font-size:.82rem;
+      color:var(--muted);
+    }
+    .mini-help {
+      margin-top:.4rem;
+      font-size:.76rem;
+      color:#5f7c70;
+    }
+    .trend-table-wrap {
+      margin-top:.65rem;
+      overflow-x:auto;
+      border:1px solid #e3efe8;
+      border-radius:10px;
+      background:#fff;
+    }
+    .trend-table {
+      width:100%;
+      border-collapse:collapse;
+      min-width:640px;
+      font-size:.82rem;
+    }
+    .trend-table th,
+    .trend-table td {
+      border-bottom:1px solid #edf4ef;
+      padding:.42rem .45rem;
+      text-align:left;
+      vertical-align:top;
+    }
+    .trend-table th {
+      background:#f2f8f4;
+      text-transform:uppercase;
+      letter-spacing:.03em;
+      font-size:.72rem;
+      color:#46695c;
+    }
+    .trend-table td:last-child,
+    .trend-table th:last-child {
+      text-align:right;
+    }
+    .trend-table-empty {
+      margin-top:.5rem;
+      font-size:.8rem;
+      color:var(--muted);
+    }
+    .import-overlay {
+      position:fixed;
+      inset:0;
+      background:rgba(15,23,42,.58);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:1rem;
+      z-index:2200;
+    }
+    .import-overlay.visible { display:flex; }
+    .import-dialog {
+      width:min(92vw,640px);
+      max-height:88vh;
+      overflow:auto;
+      border-radius:14px;
+      border:1px solid #d6e8dd;
+      background:#fff;
+      padding:1rem;
+      box-shadow:0 18px 46px rgba(15,23,42,.25);
+    }
+    .import-title {
+      margin:0 0 .55rem;
+      color:#1f4a39;
+      font-size:1.03rem;
+      font-weight:800;
+    }
+    .import-grid {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:.65rem;
+    }
+    .import-box {
+      border:1px solid #dcebe2;
+      border-radius:10px;
+      background:#f8fcfa;
+      padding:.6rem .7rem;
+    }
+    .import-box strong {
+      display:block;
+      font-size:.76rem;
+      color:#2b5a48;
+      text-transform:uppercase;
+      letter-spacing:.03em;
+      margin-bottom:.3rem;
+    }
+    .import-line {
+      display:flex;
+      justify-content:space-between;
+      gap:.6rem;
+      font-size:.84rem;
+      margin:.16rem 0;
+      color:#35574a;
+    }
+    @media(max-width:720px){
+      .import-grid { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html">🏠 Home</a>
+    <a href="lab-tracker.html">🧪 Lab Results</a>
+    <a href="recipes.html">👩‍🍳 Recipes</a>
+    <a href="food-response-testing.html">🍽️ Food Testing</a>
+    <a href="genetics.html">🧬 Genetics</a>
+    <a href="health-reference.html">📋 Reference</a>
+    <a href="when-thin.html">🧴 When Thin</a>
+    <a href="supplement-timing.html">💊 Supplements</a>
+    <a href="cardio.html">🏃 Cardio</a>
+    <a href="thr-cardio.html" class="active">🎯 THR Cardio</a>
+    <a href="resistance.html">💪 Resistance</a>
+    <a href="cgm-journal.html">📡 CGM</a>
+    <a href="daily-weight-tracker.html">⚖️ Weight</a>
+    <a href="morning-bp-tracker.html">🩺 BP</a>
+  </nav>
+
+  <header>
+    <h1>🎯 THR Cardio</h1>
+    <p>Target-heart-rate treadmill workflow for @Zone sessions on Horizon AT 7.0.</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <div class="panel-header">Build Status</div>
+      <div class="panel-body">
+        <p><span class="badge">Phase 4 Active</span></p>
+        <p style="margin-top:.55rem">Session persistence, JSON backup/restore, quick analytics, and weekly visual trends are active.</p>
+        <p class="muted" style="margin-top:.45rem">Next phase can add deeper progression cues and adaptive target recommendations.</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">Pre-Session Settings (Locked Labels)</div>
+      <div class="panel-body">
+        <div class="field-grid">
+          <div class="field">
+            <label for="thr-session-date">Session Date</label>
+            <input id="thr-session-date" type="date" />
+          </div>
+          <div class="field">
+            <label for="thr-session-time">Session Time (optional)</label>
+            <input id="thr-session-time" type="time" />
+          </div>
+          <div class="field">
+            <label for="thr-time-min">Time (min)</label>
+            <input id="thr-time-min" type="number" min="1" step="1" placeholder="Example: 30" />
+          </div>
+          <div class="field">
+            <label for="thr-target-hr">Target Heart Rate (bpm)</label>
+            <input id="thr-target-hr" type="number" min="1" step="1" placeholder="Example: 105" />
+          </div>
+          <div class="field">
+            <label for="thr-max-speed">Max Speed Limit (mph)</label>
+            <input id="thr-max-speed" type="number" min="0" step="0.1" placeholder="Example: 2.6" />
+          </div>
+        </div>
+        <div class="note" id="thr-last-settings-note">Last-used settings will appear here as a suggested guide after your first saved session.</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">Post-Session Summary (Locked Labels)</div>
+      <div class="panel-body">
+        <div class="field-grid">
+          <div class="field">
+            <label for="thr-total-distance">Total Distance (miles)</label>
+            <input id="thr-total-distance" type="number" min="0" step="0.01" placeholder="Example: 1.0" />
+          </div>
+          <div class="field">
+            <label for="thr-total-time">Total Time (min)</label>
+            <input id="thr-total-time" type="number" min="1" step="1" placeholder="Example: 30" />
+          </div>
+          <div class="field">
+            <label for="thr-total-calories">Total Calories (kcals)</label>
+            <input id="thr-total-calories" type="number" min="0" step="1" placeholder="Example: 160" />
+          </div>
+          <div class="field">
+            <label for="thr-completion">Completion Percent</label>
+            <input id="thr-completion" type="number" min="0" max="100" step="1" placeholder="Example: 100" />
+          </div>
+          <div class="field">
+            <label for="thr-avg-speed">Ave Speed (mph)</label>
+            <input id="thr-avg-speed" type="number" min="0" step="0.1" placeholder="Example: 2.2" />
+          </div>
+          <div class="field">
+            <label for="thr-avg-hr">Ave HR (bpm)</label>
+            <input id="thr-avg-hr" type="number" min="0" step="1" placeholder="Example: 102" />
+          </div>
+          <div class="field" style="grid-column:1 / -1">
+            <label for="thr-notes">Notes (optional)</label>
+            <textarea id="thr-notes" placeholder="Anything relevant: chest strap quality, pairing behavior, session notes."></textarea>
+          </div>
+        </div>
+        <div class="note">Total Time note: includes warm-up and cool-down. Current THR behavior observed is 2 minutes each (4 minutes total).</div>
+        <div class="btn-row">
+          <button type="button" class="btn primary" id="thr-save-btn">Save Session</button>
+          <button type="button" class="btn" id="thr-clear-btn">Clear Form</button>
+          <button type="button" class="btn" id="thr-cancel-btn" style="display:none">Cancel Edit</button>
+          <button type="button" class="btn" id="thr-export-json-btn">Export THR JSON</button>
+          <button type="button" class="btn" id="thr-import-json-btn">Import THR JSON</button>
+          <input id="thr-import-json-file" type="file" accept=".json,application/json" hidden />
+        </div>
+        <div class="status" id="thr-status"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">Saved THR Sessions</div>
+      <div class="panel-body">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date/Time</th>
+                <th>Settings</th>
+                <th>Summary</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="thr-session-body"></tbody>
+          </table>
+        </div>
+        <p class="empty" id="thr-session-empty">No THR sessions saved yet.</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">THR Quick Analytics</div>
+      <div class="panel-body">
+        <div class="kpi-grid" id="thr-kpi-grid"></div>
+        <p class="empty" id="thr-kpi-empty">Save sessions to generate analytics.</p>
+        <div class="trend-wrap">
+          <div class="trend-toolbar">
+            <h3 class="trend-title">4-Week Trend: Target vs Avg HR</h3>
+            <div class="btn-row" style="margin-top:0">
+              <button type="button" class="btn" data-thr-trend-window="4">Last 4 weeks</button>
+              <button type="button" class="btn" data-thr-trend-window="8">Last 8 weeks</button>
+            </div>
+          </div>
+          <svg id="thr-weekly-trend-svg" class="trend-svg" viewBox="0 0 760 260" preserveAspectRatio="xMidYMid meet" aria-label="THR weekly trend graph"></svg>
+          <p id="thr-weekly-trend-empty" class="trend-empty">Need at least one saved session to build weekly trends.</p>
+          <div class="trend-table-wrap">
+            <table class="trend-table">
+              <thead>
+                <tr>
+                  <th>Week</th>
+                  <th>Sessions</th>
+                  <th>Avg Target HR</th>
+                  <th>Avg Achieved HR</th>
+                </tr>
+              </thead>
+              <tbody id="thr-weekly-trend-body"></tbody>
+            </table>
+          </div>
+          <p id="thr-weekly-trend-table-empty" class="trend-table-empty">No weekly rows to display yet.</p>
+          <p class="mini-help">Lines show weekly averages for target HR and achieved HR from the saved session summary.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">V1 Data Contract (Draft Freeze)</div>
+      <div class="panel-body">
+        <p class="muted">This schema draft is the implementation target for persistence wiring in the next phase.</p>
+<div class="schema">{
+  "schemaVersion": "thr_cardio_v1",
+  "session": {
+    "date": "YYYY-MM-DD",
+    "time": "HH:mm",
+    "mode": "THR",
+    "modeConfig": {
+      "timeMin": 30,
+      "targetHeartRateBpm": 105,
+      "maxSpeedLimitMph": 2.6,
+      "warmupMin": 2,
+      "cooldownMin": 2,
+      "targetTimeMin": 26
+    },
+    "summary": {
+      "totalDistanceMiles": 1.0,
+      "totalTimeMin": 30,
+      "totalCaloriesKcal": 160,
+      "completionPercent": 100,
+      "avgSpeedMph": 2.2,
+        "avgHeartRateBpm": 102
+    },
+    "hrSources": {
+      "primary": "chest",
+      "secondary": "machine"
+    },
+    "notes": "optional"
+  }
+}</div>
+      </div>
+    </section>
+  </main>
+  <div class="import-overlay" id="thr-import-overlay" aria-hidden="true">
+    <div class="import-dialog" role="dialog" aria-modal="true" aria-labelledby="thr-import-title">
+      <h3 class="import-title" id="thr-import-title">THR Import Preview</h3>
+      <div class="import-grid">
+        <div class="import-box">
+          <strong>File Quality</strong>
+          <div class="import-line"><span>Rows read</span><span id="thr-import-rows-read">0</span></div>
+          <div class="import-line"><span>Valid rows</span><span id="thr-import-valid-rows">0</span></div>
+          <div class="import-line"><span>Skipped invalid</span><span id="thr-import-invalid-rows">0</span></div>
+          <div class="import-line"><span>Skipped duplicates</span><span id="thr-import-duplicate-rows">0</span></div>
+        </div>
+        <div class="import-box">
+          <strong>Merge Impact</strong>
+          <div class="import-line"><span>New</span><span id="thr-import-new-count">0</span></div>
+          <div class="import-line"><span>Replaced</span><span id="thr-import-replaced-count">0</span></div>
+          <div class="import-line"><span>Unchanged</span><span id="thr-import-unchanged-count">0</span></div>
+          <div class="import-line"><span>Final merged total</span><span id="thr-import-merge-total">0</span></div>
+        </div>
+      </div>
+      <div class="btn-row" style="justify-content:flex-end">
+        <button type="button" class="btn" id="thr-import-cancel-btn">Cancel</button>
+        <button type="button" class="btn" id="thr-import-replace-btn">Replace All</button>
+        <button type="button" class="btn primary" id="thr-import-merge-btn">Merge</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    const THR_STORAGE_KEY='tammys_thr_cardio_sessions_v1';
+    const THR_LAST_SETTINGS_KEY='tammys_thr_cardio_last_settings_v1';
+    const THR_SCHEMA_VERSION='thr_cardio_v1';
+    const THR_EXPORT_VERSION=1;
+    const WARMUP_DEFAULT_MIN=2;
+    const COOLDOWN_DEFAULT_MIN=2;
+    const THR_TREND_WINDOW_DEFAULT=4;
+
+    let thrEditingId=null;
+    let thrImportModalResolver=null;
+    let thrTrendWindow=THR_TREND_WINDOW_DEFAULT;
+
+    function thrTodayISO(){
+      const now=new Date();
+      const tzOffsetMs=now.getTimezoneOffset()*60000;
+      return new Date(now.getTime()-tzOffsetMs).toISOString().slice(0,10);
+    }
+
+    function asNumber(value){
+      const num=Number(value);
+      return Number.isFinite(num)?num:null;
+    }
+
+    function roundTo(value,digits){
+      if(!Number.isFinite(value)) return null;
+      const factor=Math.pow(10,digits);
+      return Math.round(value*factor)/factor;
+    }
+
+    function normalizeDate(value){
+      const raw=String(value||'').trim();
+      if(!raw) return '';
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(raw)) return '';
+      const [y,m,d]=raw.split('-').map(Number);
+      const check=new Date(Date.UTC(y,m-1,d));
+      if(check.getUTCFullYear()!==y||check.getUTCMonth()!==m-1||check.getUTCDate()!==d) return '';
+      return raw;
+    }
+
+    function normalizeTime(value){
+      const raw=String(value||'').trim();
+      if(!raw) return '';
+      const match=raw.match(/^(\d{2}):(\d{2})$/);
+      if(!match) return '';
+      const hh=Number(match[1]);
+      const mm=Number(match[2]);
+      if(hh<0||hh>23||mm<0||mm>59) return '';
+      return String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0');
+    }
+
+    function showThrStatus(message){
+      const host=document.getElementById('thr-status');
+      if(!host) return;
+      host.textContent=message||'';
+      window.clearTimeout(showThrStatus._timer);
+      showThrStatus._timer=window.setTimeout(()=>{
+        if(host.textContent===message) host.textContent='';
+      },3000);
+    }
+
+    function normalizeThrSession(item){
+      if(!item||typeof item!=='object') return null;
+      const date=normalizeDate(item.date);
+      if(!date) return null;
+
+      const time=normalizeTime(item.time||'');
+      const modeConfig=item.modeConfig&&typeof item.modeConfig==='object'?item.modeConfig:{};
+      const summary=item.summary&&typeof item.summary==='object'?item.summary:{};
+
+      const timeMin=asNumber(modeConfig.timeMin);
+      const targetHeartRateBpm=asNumber(modeConfig.targetHeartRateBpm);
+      const maxSpeedLimitMph=asNumber(modeConfig.maxSpeedLimitMph);
+      const warmupMin=asNumber(modeConfig.warmupMin);
+      const cooldownMin=asNumber(modeConfig.cooldownMin);
+      const targetTimeMin=asNumber(modeConfig.targetTimeMin);
+
+      const totalDistanceMiles=asNumber(summary.totalDistanceMiles);
+      const totalTimeMin=asNumber(summary.totalTimeMin);
+      const totalCaloriesKcal=asNumber(summary.totalCaloriesKcal);
+      const completionPercent=asNumber(summary.completionPercent);
+      const avgSpeedMph=asNumber(summary.avgSpeedMph);
+      const avgHeartRateBpm=asNumber(summary.avgHeartRateBpm);
+
+      if(!Number.isFinite(timeMin)||timeMin<=0) return null;
+      if(!Number.isFinite(targetHeartRateBpm)||targetHeartRateBpm<=0) return null;
+      if(!Number.isFinite(maxSpeedLimitMph)||maxSpeedLimitMph<0) return null;
+      if(!Number.isFinite(totalDistanceMiles)||totalDistanceMiles<0) return null;
+      if(!Number.isFinite(totalTimeMin)||totalTimeMin<=0) return null;
+      if(!Number.isFinite(totalCaloriesKcal)||totalCaloriesKcal<0) return null;
+      if(!Number.isFinite(completionPercent)||completionPercent<0||completionPercent>100) return null;
+      if(!Number.isFinite(avgSpeedMph)||avgSpeedMph<0) return null;
+      if(!Number.isFinite(avgHeartRateBpm)||avgHeartRateBpm<0) return null;
+
+      return {
+        id:String(item.id||('thr-'+date+'-'+Math.random().toString(36).slice(2,9))),
+        schemaVersion:THR_SCHEMA_VERSION,
+        date,
+        time,
+        mode:'THR',
+        modeConfig:{
+          timeMin:Math.round(timeMin),
+          targetHeartRateBpm:Math.round(targetHeartRateBpm),
+          maxSpeedLimitMph:roundTo(maxSpeedLimitMph,1),
+          warmupMin:Number.isFinite(warmupMin)?Math.round(warmupMin):WARMUP_DEFAULT_MIN,
+          cooldownMin:Number.isFinite(cooldownMin)?Math.round(cooldownMin):COOLDOWN_DEFAULT_MIN,
+          targetTimeMin:Number.isFinite(targetTimeMin)?Math.round(targetTimeMin):Math.max(0,Math.round(totalTimeMin)-WARMUP_DEFAULT_MIN-COOLDOWN_DEFAULT_MIN)
+        },
+        summary:{
+          totalDistanceMiles:roundTo(totalDistanceMiles,2),
+          totalTimeMin:Math.round(totalTimeMin),
+          totalCaloriesKcal:Math.round(totalCaloriesKcal),
+          completionPercent:Math.round(completionPercent),
+          avgSpeedMph:roundTo(avgSpeedMph,1),
+          avgHeartRateBpm:Math.round(avgHeartRateBpm)
+        },
+        hrSources:{
+          primary:'chest',
+          secondary:'machine'
+        },
+        notes:String(item.notes||'').trim(),
+        updatedAt:String(item.updatedAt||new Date().toISOString())
+      };
+    }
+
+    function loadThrSessions(){
+      try{
+        const parsed=JSON.parse(localStorage.getItem(THR_STORAGE_KEY)||'[]');
+        if(!Array.isArray(parsed)) return [];
+        return parsed.map(normalizeThrSession).filter(Boolean).sort((a,b)=>sessionSortKey(a).localeCompare(sessionSortKey(b)));
+      }catch{
+        return [];
+      }
+    }
+
+    function saveThrSessions(sessions){
+      localStorage.setItem(THR_STORAGE_KEY,JSON.stringify(sessions));
+    }
+
+    function loadThrLastSettings(){
+      try{
+        const parsed=JSON.parse(localStorage.getItem(THR_LAST_SETTINGS_KEY)||'null');
+        if(!parsed||typeof parsed!=='object') return null;
+        return parsed;
+      }catch{
+        return null;
+      }
+    }
+
+    function saveThrLastSettings(settings){
+      localStorage.setItem(THR_LAST_SETTINGS_KEY,JSON.stringify(settings));
+    }
+
+    function sessionSortKey(session){
+      return String(session.date||'')+'T'+(normalizeTime(session.time)||'23:59');
+    }
+
+    function formatDateTime(session){
+      const date=normalizeDate(session.date)||'Unknown date';
+      const time=normalizeTime(session.time);
+      return time?date+' '+time:date;
+    }
+
+    function applyLastSettingsSuggestion(){
+      const last=loadThrLastSettings();
+      const noteEl=document.getElementById('thr-last-settings-note');
+      if(!last){
+        if(noteEl) noteEl.textContent='Last-used settings will appear here as a suggested guide after your first saved session.';
+        return;
+      }
+
+      const timeEl=document.getElementById('thr-time-min');
+      const hrEl=document.getElementById('thr-target-hr');
+      const speedEl=document.getElementById('thr-max-speed');
+
+      if(timeEl && !String(timeEl.value||'').trim() && Number.isFinite(Number(last.timeMin))) timeEl.value=String(last.timeMin);
+      if(hrEl && !String(hrEl.value||'').trim() && Number.isFinite(Number(last.targetHeartRateBpm))) hrEl.value=String(last.targetHeartRateBpm);
+      if(speedEl && !String(speedEl.value||'').trim() && Number.isFinite(Number(last.maxSpeedLimitMph))) speedEl.value=String(last.maxSpeedLimitMph);
+
+      if(noteEl){
+        noteEl.textContent='Suggested from last session: Time '+last.timeMin+' min, Target HR '+last.targetHeartRateBpm+' bpm, Max Speed '+last.maxSpeedLimitMph+' mph.';
+      }
+    }
+
+    function clearThrForm(){
+      thrEditingId=null;
+      const dateEl=document.getElementById('thr-session-date');
+      if(dateEl) dateEl.value=thrTodayISO();
+      const timeEl=document.getElementById('thr-session-time');
+      if(timeEl) timeEl.value='';
+      ['thr-time-min','thr-target-hr','thr-max-speed','thr-total-distance','thr-total-time','thr-total-calories','thr-completion','thr-avg-speed','thr-avg-hr','thr-notes'].forEach(id=>{
+        const el=document.getElementById(id);
+        if(el) el.value='';
+      });
+      const cancelBtn=document.getElementById('thr-cancel-btn');
+      if(cancelBtn) cancelBtn.style.display='none';
+      const saveBtn=document.getElementById('thr-save-btn');
+      if(saveBtn) saveBtn.textContent='Save Session';
+      applyLastSettingsSuggestion();
+    }
+
+    function formToSession(){
+      const date=normalizeDate(document.getElementById('thr-session-date')?.value||'');
+      const time=normalizeTime(document.getElementById('thr-session-time')?.value||'');
+      const timeMin=asNumber(document.getElementById('thr-time-min')?.value);
+      const targetHeartRateBpm=asNumber(document.getElementById('thr-target-hr')?.value);
+      const maxSpeedLimitMph=asNumber(document.getElementById('thr-max-speed')?.value);
+
+      const totalDistanceMiles=asNumber(document.getElementById('thr-total-distance')?.value);
+      const totalTimeMin=asNumber(document.getElementById('thr-total-time')?.value);
+      const totalCaloriesKcal=asNumber(document.getElementById('thr-total-calories')?.value);
+      const completionPercent=asNumber(document.getElementById('thr-completion')?.value);
+      const avgSpeedMph=asNumber(document.getElementById('thr-avg-speed')?.value);
+      const avgHeartRateBpm=asNumber(document.getElementById('thr-avg-hr')?.value);
+      const notes=String(document.getElementById('thr-notes')?.value||'').trim();
+
+      if(!date) return { error:'Choose a valid session date.' };
+      if(!Number.isFinite(timeMin) || timeMin<=0) return { error:'Enter a valid Time (min).' };
+      if(!Number.isFinite(targetHeartRateBpm) || targetHeartRateBpm<=0) return { error:'Enter a valid Target Heart Rate (bpm).' };
+      if(!Number.isFinite(maxSpeedLimitMph) || maxSpeedLimitMph<0) return { error:'Enter a valid Max Speed Limit (mph).' };
+      if(!Number.isFinite(totalDistanceMiles) || totalDistanceMiles<0) return { error:'Enter a valid Total Distance (miles).' };
+      if(!Number.isFinite(totalTimeMin) || totalTimeMin<=0) return { error:'Enter a valid Total Time (min).' };
+      if(!Number.isFinite(totalCaloriesKcal) || totalCaloriesKcal<0) return { error:'Enter a valid Total Calories (kcals).' };
+      if(!Number.isFinite(completionPercent) || completionPercent<0 || completionPercent>100) return { error:'Enter a valid Completion Percent (0-100).' };
+      if(!Number.isFinite(avgSpeedMph) || avgSpeedMph<0) return { error:'Enter a valid Ave Speed (mph).' };
+      if(!Number.isFinite(avgHeartRateBpm) || avgHeartRateBpm<0) return { error:'Enter a valid Ave HR (bpm).' };
+
+      const warmupMin=WARMUP_DEFAULT_MIN;
+      const cooldownMin=COOLDOWN_DEFAULT_MIN;
+      const targetTimeMin=Math.max(0,Math.round(totalTimeMin)-warmupMin-cooldownMin);
+
+      return {
+        value:{
+          id:thrEditingId||('thr-'+Date.now()),
+          schemaVersion:THR_SCHEMA_VERSION,
+          date,
+          time,
+          mode:'THR',
+          modeConfig:{
+            timeMin:Math.round(timeMin),
+            targetHeartRateBpm:Math.round(targetHeartRateBpm),
+            maxSpeedLimitMph:roundTo(maxSpeedLimitMph,1),
+            warmupMin,
+            cooldownMin,
+            targetTimeMin
+          },
+          summary:{
+            totalDistanceMiles:roundTo(totalDistanceMiles,2),
+            totalTimeMin:Math.round(totalTimeMin),
+            totalCaloriesKcal:Math.round(totalCaloriesKcal),
+            completionPercent:Math.round(completionPercent),
+            avgSpeedMph:roundTo(avgSpeedMph,1),
+            avgHeartRateBpm:Math.round(avgHeartRateBpm)
+          },
+          hrSources:{
+            primary:'chest',
+            secondary:'machine'
+          },
+          notes,
+          updatedAt:new Date().toISOString()
+        }
+      };
+    }
+
+    function renderSessionTable(){
+      const body=document.getElementById('thr-session-body');
+      const empty=document.getElementById('thr-session-empty');
+      if(!body || !empty) return;
+
+      const sessions=loadThrSessions().slice().sort((a,b)=>sessionSortKey(b).localeCompare(sessionSortKey(a)));
+      if(!sessions.length){
+        body.innerHTML='';
+        empty.style.display='block';
+        return;
+      }
+
+      empty.style.display='none';
+      body.innerHTML=sessions.map(session=>{
+        const settings='Time '+session.modeConfig.timeMin+'m · Target '+session.modeConfig.targetHeartRateBpm+' bpm · Max '+session.modeConfig.maxSpeedLimitMph+' mph';
+        const summary='Dist '+session.summary.totalDistanceMiles+' mi · Time '+session.summary.totalTimeMin+' min · Cal '+session.summary.totalCaloriesKcal+' · '+session.summary.completionPercent+'% · Avg '+session.summary.avgSpeedMph+' mph / '+session.summary.avgHeartRateBpm+' bpm';
+        return '<tr>'+
+          '<td>'+formatDateTime(session)+'</td>'+
+          '<td>'+settings+'</td>'+
+          '<td>'+summary+'</td>'+
+          '<td>'+
+            '<button type="button" class="btn" data-thr-edit="'+session.id+'">Edit</button> '+
+            '<button type="button" class="btn" data-thr-delete="'+session.id+'">Delete</button>'+
+          '</td>'+
+        '</tr>';
+      }).join('');
+
+      body.querySelectorAll('[data-thr-edit]').forEach(button=>{
+        button.addEventListener('click',()=>{
+          const id=button.getAttribute('data-thr-edit');
+          const session=sessions.find(item=>item.id===id);
+          if(!session) return;
+          thrEditingId=session.id;
+          const saveBtn=document.getElementById('thr-save-btn');
+          if(saveBtn) saveBtn.textContent='Update Session';
+          const cancelBtn=document.getElementById('thr-cancel-btn');
+          if(cancelBtn) cancelBtn.style.display='inline-flex';
+
+          const setValue=(elementId,value)=>{
+            const el=document.getElementById(elementId);
+            if(el) el.value=(value==null?'':String(value));
+          };
+
+          setValue('thr-session-date',session.date);
+          setValue('thr-session-time',session.time);
+          setValue('thr-time-min',session.modeConfig.timeMin);
+          setValue('thr-target-hr',session.modeConfig.targetHeartRateBpm);
+          setValue('thr-max-speed',session.modeConfig.maxSpeedLimitMph);
+          setValue('thr-total-distance',session.summary.totalDistanceMiles);
+          setValue('thr-total-time',session.summary.totalTimeMin);
+          setValue('thr-total-calories',session.summary.totalCaloriesKcal);
+          setValue('thr-completion',session.summary.completionPercent);
+          setValue('thr-avg-speed',session.summary.avgSpeedMph);
+          setValue('thr-avg-hr',session.summary.avgHeartRateBpm);
+          setValue('thr-notes',session.notes||'');
+          showThrStatus('Editing saved session.');
+          window.scrollTo({ top:0, behavior:'smooth' });
+        });
+      });
+
+      body.querySelectorAll('[data-thr-delete]').forEach(button=>{
+        button.addEventListener('click',()=>{
+          const id=button.getAttribute('data-thr-delete');
+          const current=loadThrSessions();
+          const session=current.find(item=>item.id===id);
+          if(!session) return;
+          if(!window.confirm('Delete this THR session from local storage?')) return;
+          const next=current.filter(item=>item.id!==id);
+          saveThrSessions(next);
+          if(thrEditingId===id) clearThrForm();
+          renderSessionTable();
+          showThrStatus('Session deleted.');
+        });
+      });
+
+      renderThrKpis();
+    }
+
+    function renderThrKpis(){
+      const host=document.getElementById('thr-kpi-grid');
+      const empty=document.getElementById('thr-kpi-empty');
+      if(!host||!empty) return;
+
+      const sessions=loadThrSessions();
+      if(!sessions.length){
+        host.innerHTML='';
+        empty.style.display='block';
+        return;
+      }
+
+      empty.style.display='none';
+      const now=new Date();
+      const sevenDaysAgo=new Date(now);
+      sevenDaysAgo.setDate(now.getDate()-6);
+      const sevenDaysAgoIso=new Date(sevenDaysAgo.getTime()-sevenDaysAgo.getTimezoneOffset()*60000).toISOString().slice(0,10);
+
+      const last7=sessions.filter(session=>session.date>=sevenDaysAgoIso);
+      const sum=(arr,getter)=>arr.reduce((total,item)=>total+(Number(getter(item))||0),0);
+      const avg=(arr,getter)=>arr.length?sum(arr,getter)/arr.length:0;
+
+      const cards=[
+        {label:'Total Sessions',value:String(sessions.length)},
+        {label:'Sessions (Last 7 Days)',value:String(last7.length)},
+        {label:'Target Minutes (Last 7 Days)',value:String(Math.round(sum(last7,item=>item.modeConfig.targetTimeMin)))},
+        {label:'Avg Speed (All)',value:avg(sessions,item=>item.summary.avgSpeedMph).toFixed(1)+' mph'},
+        {label:'Avg HR (All)',value:Math.round(avg(sessions,item=>item.summary.avgHeartRateBpm))+' bpm'},
+        {label:'Avg Completion',value:Math.round(avg(sessions,item=>item.summary.completionPercent))+'%'}
+      ];
+
+      host.innerHTML=cards.map(card=>
+        '<div class="kpi-card"><div class="kpi-label">'+card.label+'</div><div class="kpi-value">'+card.value+'</div></div>'
+      ).join('');
+
+      renderThrWeeklyTrend(sessions);
+    }
+
+    function getWeekStartIso(dateIso){
+      const parts=String(dateIso||'').split('-').map(Number);
+      if(parts.length!==3||!parts.every(Number.isFinite)) return '';
+      const date=new Date(Date.UTC(parts[0],parts[1]-1,parts[2]));
+      const day=date.getUTCDay();
+      const mondayOffset=(day===0?-6:1-day);
+      date.setUTCDate(date.getUTCDate()+mondayOffset);
+      return date.toISOString().slice(0,10);
+    }
+
+    function addDaysIso(iso,days){
+      const parts=String(iso||'').split('-').map(Number);
+      if(parts.length!==3||!parts.every(Number.isFinite)) return '';
+      const date=new Date(Date.UTC(parts[0],parts[1]-1,parts[2]));
+      date.setUTCDate(date.getUTCDate()+days);
+      return date.toISOString().slice(0,10);
+    }
+
+    function toWeekLabel(weekStartIso){
+      const endIso=addDaysIso(weekStartIso,6);
+      if(!weekStartIso||!endIso) return weekStartIso||'Week';
+      return weekStartIso.slice(5)+' - '+endIso.slice(5);
+    }
+
+    function average(values){
+      const valid=values.map(Number).filter(Number.isFinite);
+      if(!valid.length) return null;
+      return valid.reduce((total,value)=>total+value,0)/valid.length;
+    }
+
+    function buildThrWeeklySeries(sessions){
+      const weeklyMap=new Map();
+      (Array.isArray(sessions)?sessions:[]).forEach(session=>{
+        const weekStart=getWeekStartIso(session.date);
+        if(!weekStart) return;
+        const bucket=weeklyMap.get(weekStart)||{target:[],achieved:[],count:0};
+        bucket.target.push(Number(session.modeConfig?.targetHeartRateBpm));
+        bucket.achieved.push(Number(session.summary?.avgHeartRateBpm));
+        bucket.count+=1;
+        weeklyMap.set(weekStart,bucket);
+      });
+
+      let series=[...weeklyMap.entries()]
+        .sort((a,b)=>a[0].localeCompare(b[0]))
+        .map(([weekStart,bucket])=>({
+          weekStart,
+          label:toWeekLabel(weekStart),
+          target:average(bucket.target),
+          achieved:average(bucket.achieved),
+          count:bucket.count
+        }))
+        .filter(point=>Number.isFinite(point.target)||Number.isFinite(point.achieved));
+
+      if(series.length>thrTrendWindow){
+        series=series.slice(-thrTrendWindow);
+      }
+
+      return series;
+    }
+
+    function renderThrWeeklyTrendTable(series){
+      const body=document.getElementById('thr-weekly-trend-body');
+      const empty=document.getElementById('thr-weekly-trend-table-empty');
+      if(!body||!empty) return;
+
+      if(!Array.isArray(series)||!series.length){
+        body.innerHTML='';
+        empty.style.display='block';
+        return;
+      }
+
+      empty.style.display='none';
+      body.innerHTML=series.map(point=>{
+        return '<tr>'+
+          '<td>'+point.label+'</td>'+
+          '<td>'+point.count+'</td>'+
+          '<td>'+(Number.isFinite(point.target)?Math.round(point.target)+' bpm':'—')+'</td>'+
+          '<td>'+(Number.isFinite(point.achieved)?Math.round(point.achieved)+' bpm':'—')+'</td>'+
+        '</tr>';
+      }).join('');
+    }
+
+    function renderThrWeeklyTrend(sessions){
+      const svg=document.getElementById('thr-weekly-trend-svg');
+      const empty=document.getElementById('thr-weekly-trend-empty');
+      if(!svg||!empty) return;
+
+      const buttons=[...document.querySelectorAll('[data-thr-trend-window]')];
+      buttons.forEach(button=>{
+        const windowSize=Number(button.getAttribute('data-thr-trend-window'));
+        button.classList.toggle('primary',windowSize===thrTrendWindow);
+      });
+
+      if(!Array.isArray(sessions)||!sessions.length){
+        svg.innerHTML='';
+        empty.style.display='block';
+        renderThrWeeklyTrendTable([]);
+        return;
+      }
+
+      let series=buildThrWeeklySeries(sessions);
+
+      if(!series.length){
+        svg.innerHTML='';
+        empty.style.display='block';
+        renderThrWeeklyTrendTable([]);
+        return;
+      }
+
+      empty.style.display='none';
+      renderThrWeeklyTrendTable(series);
+
+      const width=760;
+      const height=260;
+      const pad={top:18,right:20,bottom:56,left:44};
+      const plotWidth=width-pad.left-pad.right;
+      const plotHeight=height-pad.top-pad.bottom;
+      const xStep=series.length>1?plotWidth/(series.length-1):0;
+
+      const hrValues=series.flatMap(point=>[point.target,point.achieved]).filter(Number.isFinite);
+      const minHr=Math.min(...hrValues)-5;
+      const maxHr=Math.max(...hrValues)+5;
+      const hrRange=Math.max(8,maxHr-minHr);
+
+      const xAt=index=>pad.left+(series.length===1?plotWidth/2:index*xStep);
+      const yHr=value=>pad.top+((maxHr-value)/hrRange)*plotHeight;
+
+      const yTicks=5;
+      let grid='';
+      for(let i=0;i<yTicks;i+=1){
+        const t=i/(yTicks-1);
+        const y=pad.top+t*plotHeight;
+        const val=Math.round(maxHr-(t*hrRange));
+        grid+='<line x1="'+pad.left+'" y1="'+y.toFixed(2)+'" x2="'+(width-pad.right)+'" y2="'+y.toFixed(2)+'" stroke="#e8f1ec" stroke-width="1" />';
+        grid+='<text x="'+(pad.left-8)+'" y="'+(y+3).toFixed(2)+'" text-anchor="end" font-size="10" fill="#6a8378">'+val+'</text>';
+      }
+
+      const pathFrom=(mapperY)=>{
+        return series.map((point,index)=>{
+          const x=xAt(index).toFixed(2);
+          const y=mapperY(point).toFixed(2);
+          return (index===0?'M':'L')+x+' '+y;
+        }).join(' ');
+      };
+
+      const targetPath=pathFrom(point=>yHr(point.target));
+      const achievedPath=pathFrom(point=>yHr(point.achieved));
+
+      let points='';
+      series.forEach((point,index)=>{
+        const x=xAt(index);
+        if(Number.isFinite(point.target)){
+          points+='<circle cx="'+x.toFixed(2)+'" cy="'+yHr(point.target).toFixed(2)+'" r="3" fill="#1f7a4f" />';
+        }
+        if(Number.isFinite(point.achieved)){
+          points+='<circle cx="'+x.toFixed(2)+'" cy="'+yHr(point.achieved).toFixed(2)+'" r="3" fill="#1f4a8f" />';
+        }
+      });
+
+      let labels='';
+      series.forEach((point,index)=>{
+        const x=xAt(index);
+        labels+='<text x="'+x.toFixed(2)+'" y="'+(height-26)+'" text-anchor="middle" font-size="10" fill="#5f7c70">'+point.label+'</text>';
+      });
+
+      svg.innerHTML=''
+        +'<rect x="0" y="0" width="'+width+'" height="'+height+'" fill="#ffffff" />'
+        +grid
+        +'<path d="'+targetPath+'" fill="none" stroke="#1f7a4f" stroke-width="2.2" />'
+        +'<path d="'+achievedPath+'" fill="none" stroke="#1f4a8f" stroke-width="2.2" />'
+        +points
+        +labels
+        +'<line x1="'+pad.left+'" y1="'+(pad.top+plotHeight).toFixed(2)+'" x2="'+(width-pad.right)+'" y2="'+(pad.top+plotHeight).toFixed(2)+'" stroke="#bcd1c6" />'
+        +'<text x="'+pad.left+'" y="14" font-size="11" fill="#1f7a4f">Target HR</text>'
+        +'<text x="'+(pad.left+88)+'" y="14" font-size="11" fill="#1f4a8f">Achieved HR</text>';
+    }
+
+    function thrSessionFingerprint(session){
+      return [
+        normalizeDate(session.date),
+        normalizeTime(session.time),
+        Number(session.modeConfig?.timeMin||0).toFixed(0),
+        Number(session.modeConfig?.targetHeartRateBpm||0).toFixed(0),
+        Number(session.modeConfig?.maxSpeedLimitMph||0).toFixed(1),
+        Number(session.summary?.totalDistanceMiles||0).toFixed(2),
+        Number(session.summary?.totalTimeMin||0).toFixed(0),
+        Number(session.summary?.totalCaloriesKcal||0).toFixed(0),
+        Number(session.summary?.completionPercent||0).toFixed(0),
+        Number(session.summary?.avgSpeedMph||0).toFixed(1),
+        Number(session.summary?.avgHeartRateBpm||0).toFixed(0)
+      ].join('|');
+    }
+
+    function buildThrExportPayload(sessions){
+      return {
+        version:THR_EXPORT_VERSION,
+        exportedAt:new Date().toISOString(),
+        storageKey:THR_STORAGE_KEY,
+        schemaVersion:THR_SCHEMA_VERSION,
+        sessions
+      };
+    }
+
+    function exportThrJson(){
+      const sessions=loadThrSessions();
+      if(!sessions.length){
+        showThrStatus('No THR sessions to export yet.');
+        return;
+      }
+      const payload=buildThrExportPayload(sessions);
+      const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8;'});
+      const url=URL.createObjectURL(blob);
+      const link=document.createElement('a');
+      link.href=url;
+      link.download='thr-cardio-backup-'+thrTodayISO()+'.json';
+      link.click();
+      URL.revokeObjectURL(url);
+      showThrStatus('THR JSON exported.');
+    }
+
+    function parseThrImportPayload(payload){
+      const source=Array.isArray(payload)
+        ? payload
+        : (payload&&typeof payload==='object'&&Array.isArray(payload.sessions)?payload.sessions:null);
+
+      if(!source){
+        return { rowsRead:0, validRows:0, duplicateRows:0, invalidRows:0, sessions:[] };
+      }
+
+      const normalized=source.map(normalizeThrSession).filter(Boolean);
+      const deduped=[];
+      const seenId=new Set();
+      const seenFingerprint=new Set();
+
+      normalized.forEach(session=>{
+        const fingerprint=thrSessionFingerprint(session);
+        if(seenId.has(session.id)||seenFingerprint.has(fingerprint)) return;
+        seenId.add(session.id);
+        seenFingerprint.add(fingerprint);
+        deduped.push(session);
+      });
+
+      return {
+        rowsRead:source.length,
+        validRows:normalized.length,
+        duplicateRows:normalized.length-deduped.length,
+        invalidRows:source.length-normalized.length,
+        sessions:deduped.sort((a,b)=>sessionSortKey(a).localeCompare(sessionSortKey(b)))
+      };
+    }
+
+    function toComparableThrSession(session){
+      const normalized=normalizeThrSession(session);
+      if(!normalized) return '';
+      return JSON.stringify({
+        date:normalized.date,
+        time:normalizeTime(normalized.time),
+        modeConfig:normalized.modeConfig,
+        summary:normalized.summary,
+        notes:normalized.notes
+      });
+    }
+
+    function getThrMergePreview(existingSessions,incomingSessions){
+      const existing=(Array.isArray(existingSessions)?existingSessions:[]).map(normalizeThrSession).filter(Boolean);
+      const incoming=(Array.isArray(incomingSessions)?incomingSessions:[]).map(normalizeThrSession).filter(Boolean);
+
+      const byId=new Map();
+      const byFingerprint=new Map();
+      existing.forEach(session=>{
+        byId.set(session.id,session);
+        byFingerprint.set(thrSessionFingerprint(session),session);
+      });
+
+      let newCount=0;
+      let replacedCount=0;
+      let unchangedCount=0;
+
+      incoming.forEach(session=>{
+        const idMatch=byId.get(session.id);
+        if(idMatch){
+          if(toComparableThrSession(idMatch)===toComparableThrSession(session)) unchangedCount+=1;
+          else replacedCount+=1;
+          return;
+        }
+        const fpMatch=byFingerprint.get(thrSessionFingerprint(session));
+        if(fpMatch){
+          if(toComparableThrSession(fpMatch)===toComparableThrSession(session)) unchangedCount+=1;
+          else replacedCount+=1;
+          return;
+        }
+        newCount+=1;
+      });
+
+      return {
+        newCount,
+        replacedCount,
+        unchangedCount,
+        mergeTotal:existing.length+newCount
+      };
+    }
+
+    function mergeThrSessions(existingSessions,incomingSessions){
+      const merged=(Array.isArray(existingSessions)?existingSessions:[]).map(normalizeThrSession).filter(Boolean);
+      const incoming=(Array.isArray(incomingSessions)?incomingSessions:[]).map(normalizeThrSession).filter(Boolean);
+
+      const indexById=new Map();
+      const indexByFingerprint=new Map();
+      merged.forEach((session,index)=>{
+        indexById.set(session.id,index);
+        indexByFingerprint.set(thrSessionFingerprint(session),index);
+      });
+
+      incoming.forEach(session=>{
+        const fingerprint=thrSessionFingerprint(session);
+        if(indexById.has(session.id)){
+          const idx=indexById.get(session.id);
+          merged[idx]=session;
+          indexByFingerprint.set(fingerprint,idx);
+          return;
+        }
+        if(indexByFingerprint.has(fingerprint)){
+          const idx=indexByFingerprint.get(fingerprint);
+          const preservedId=String(merged[idx]?.id||session.id);
+          merged[idx]={...session,id:preservedId};
+          indexById.set(preservedId,idx);
+          indexByFingerprint.set(fingerprint,idx);
+          return;
+        }
+        merged.push(session);
+        const idx=merged.length-1;
+        indexById.set(session.id,idx);
+        indexByFingerprint.set(fingerprint,idx);
+      });
+
+      return merged.sort((a,b)=>sessionSortKey(a).localeCompare(sessionSortKey(b)));
+    }
+
+    function closeThrImportModal(choice){
+      const overlay=document.getElementById('thr-import-overlay');
+      if(overlay){
+        overlay.classList.remove('visible');
+        overlay.setAttribute('aria-hidden','true');
+      }
+      if(thrImportModalResolver){
+        thrImportModalResolver(choice||'cancel');
+        thrImportModalResolver=null;
+      }
+    }
+
+    function showThrImportModal(parsedImport,mergePreview){
+      const overlay=document.getElementById('thr-import-overlay');
+      if(!overlay) return Promise.resolve('cancel');
+
+      const bind=(id,value)=>{
+        const el=document.getElementById(id);
+        if(el) el.textContent=String(value);
+      };
+
+      bind('thr-import-rows-read',parsedImport.rowsRead);
+      bind('thr-import-valid-rows',parsedImport.validRows);
+      bind('thr-import-invalid-rows',parsedImport.invalidRows);
+      bind('thr-import-duplicate-rows',parsedImport.duplicateRows);
+      bind('thr-import-new-count',mergePreview.newCount);
+      bind('thr-import-replaced-count',mergePreview.replacedCount);
+      bind('thr-import-unchanged-count',mergePreview.unchangedCount);
+      bind('thr-import-merge-total',mergePreview.mergeTotal);
+
+      overlay.classList.add('visible');
+      overlay.setAttribute('aria-hidden','false');
+
+      return new Promise(resolve=>{ thrImportModalResolver=resolve; });
+    }
+
+    async function importThrJsonFile(file){
+      if(!file) return;
+      const reader=new FileReader();
+      reader.onload=async event=>{
+        try{
+          const text=String(event.target?.result||'').trim();
+          if(!text){
+            showThrStatus('Import file is empty.');
+            return;
+          }
+
+          const parsed=JSON.parse(text);
+          const parsedImport=parseThrImportPayload(parsed);
+          if(!parsedImport.sessions.length){
+            showThrStatus('No valid THR sessions found in file.');
+            return;
+          }
+
+          const existing=loadThrSessions();
+          const preview=getThrMergePreview(existing,parsedImport.sessions);
+          let next=[];
+          let mode='imported';
+
+          if(!existing.length){
+            next=parsedImport.sessions;
+          }else{
+            const choice=await showThrImportModal(parsedImport,preview);
+            if(choice==='merge'){
+              next=mergeThrSessions(existing,parsedImport.sessions);
+              mode='merged';
+            }else if(choice==='replace'){
+              next=parsedImport.sessions.slice().sort((a,b)=>sessionSortKey(a).localeCompare(sessionSortKey(b)));
+              mode='replaced';
+            }else{
+              showThrStatus('Import cancelled.');
+              return;
+            }
+          }
+
+          saveThrSessions(next);
+          if(next.length){
+            const latest=next[next.length-1];
+            saveThrLastSettings({
+              timeMin:latest.modeConfig.timeMin,
+              targetHeartRateBpm:latest.modeConfig.targetHeartRateBpm,
+              maxSpeedLimitMph:latest.modeConfig.maxSpeedLimitMph,
+              updatedAt:new Date().toISOString()
+            });
+          }
+          clearThrForm();
+          renderSessionTable();
+          if(mode==='merged') showThrStatus('THR sessions imported and merged. Total: '+next.length+'.');
+          else if(mode==='replaced') showThrStatus('THR sessions replaced with '+next.length+' imported rows.');
+          else showThrStatus('THR sessions imported.');
+        }catch{
+          showThrStatus('Could not parse THR JSON file.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function upsertSession(){
+      const parsed=formToSession();
+      if(parsed.error){
+        showThrStatus(parsed.error);
+        return;
+      }
+
+      const session=parsed.value;
+      const sessions=loadThrSessions();
+      const idx=sessions.findIndex(item=>item.id===session.id);
+      if(idx>=0){
+        sessions[idx]=session;
+      }else{
+        sessions.push(session);
+      }
+      saveThrSessions(sessions);
+
+      saveThrLastSettings({
+        timeMin:session.modeConfig.timeMin,
+        targetHeartRateBpm:session.modeConfig.targetHeartRateBpm,
+        maxSpeedLimitMph:session.modeConfig.maxSpeedLimitMph,
+        updatedAt:new Date().toISOString()
+      });
+
+      const wasEditing=Boolean(thrEditingId);
+      clearThrForm();
+      renderSessionTable();
+      showThrStatus(wasEditing?'Session updated.':'Session saved.');
+    }
+
+    function initializeThrCardio(){
+      const dateEl=document.getElementById('thr-session-date');
+      if(dateEl && !dateEl.value) dateEl.value=thrTodayISO();
+
+      const saveBtn=document.getElementById('thr-save-btn');
+      if(saveBtn) saveBtn.addEventListener('click',upsertSession);
+
+      const clearBtn=document.getElementById('thr-clear-btn');
+      if(clearBtn) clearBtn.addEventListener('click',()=>{
+        clearThrForm();
+        showThrStatus('Form cleared.');
+      });
+
+      const cancelBtn=document.getElementById('thr-cancel-btn');
+      if(cancelBtn) cancelBtn.addEventListener('click',()=>{
+        clearThrForm();
+        showThrStatus('Edit cancelled.');
+      });
+
+      const exportJsonBtn=document.getElementById('thr-export-json-btn');
+      if(exportJsonBtn) exportJsonBtn.addEventListener('click',exportThrJson);
+
+      const importJsonBtn=document.getElementById('thr-import-json-btn');
+      const importJsonFile=document.getElementById('thr-import-json-file');
+      if(importJsonBtn && importJsonFile){
+        importJsonBtn.addEventListener('click',()=>importJsonFile.click());
+        importJsonFile.addEventListener('change',event=>{
+          const file=event.target?.files?.[0];
+          importThrJsonFile(file);
+          importJsonFile.value='';
+        });
+      }
+
+      const importOverlay=document.getElementById('thr-import-overlay');
+      if(importOverlay){
+        importOverlay.addEventListener('click',event=>{
+          if(event.target===importOverlay) closeThrImportModal('cancel');
+        });
+      }
+      const importMergeBtn=document.getElementById('thr-import-merge-btn');
+      if(importMergeBtn) importMergeBtn.addEventListener('click',()=>closeThrImportModal('merge'));
+      const importReplaceBtn=document.getElementById('thr-import-replace-btn');
+      if(importReplaceBtn) importReplaceBtn.addEventListener('click',()=>closeThrImportModal('replace'));
+      const importCancelBtn=document.getElementById('thr-import-cancel-btn');
+      if(importCancelBtn) importCancelBtn.addEventListener('click',()=>closeThrImportModal('cancel'));
+
+      document.addEventListener('keydown',event=>{
+        if(event.key==='Escape'){
+          const overlay=document.getElementById('thr-import-overlay');
+          if(overlay&&overlay.classList.contains('visible')) closeThrImportModal('cancel');
+        }
+      });
+
+      document.querySelectorAll('[data-thr-trend-window]').forEach(button=>{
+        button.addEventListener('click',()=>{
+          const size=Number(button.getAttribute('data-thr-trend-window'));
+          if(Number.isFinite(size)&&size>0){
+            thrTrendWindow=size;
+            renderThrKpis();
+          }
+        });
+      });
+
+      applyLastSettingsSuggestion();
+      renderSessionTable();
+      renderThrKpis();
+    }
+
+    initializeThrCardio();
+  </script>
+</body>
+</html>
