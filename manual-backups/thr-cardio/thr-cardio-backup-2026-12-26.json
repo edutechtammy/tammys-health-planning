@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "exportedAt": "2026-12-26T16:32:32.013Z",
+  "storageKey": "tammys_thr_cardio_sessions_v1",
+  "schemaVersion": "thr_cardio_v1",
+  "sessions": [
+    {
+      "id": "thr-1798298857392",
+      "schemaVersion": "thr_cardio_v1",
+      "date": "2026-12-26",
+      "time": "08:00",
+      "mode": "THR",
+      "modeConfig": {
+        "timeMin": 30,
+        "targetHeartRateBpm": 105,
+        "maxSpeedLimitMph": 2.6,
+        "warmupMin": 2,
+        "cooldownMin": 2,
+        "targetTimeMin": 26
+      },
+      "summary": {
+        "totalDistanceMiles": 1.1,
+        "totalTimeMin": 30,
+        "totalCaloriesKcal": 206,
+        "completionPercent": 100,
+        "avgSpeedMph": 2.2,
+        "avgHeartRateBpm": 102
+      },
+      "hrSources": {
+        "primary": "chest",
+        "secondary": "machine"
+      },
+      "notes": "",
+      "updatedAt": "2026-12-26T15:27:37.393Z"
+    },
+    {
+      "id": "thr-1798300828284",
+      "schemaVersion": "thr_cardio_v1",
+      "date": "2026-12-26",
+      "time": "09:30",
+      "mode": "THR",
+      "modeConfig": {
+        "timeMin": 30,
+        "targetHeartRateBpm": 105,
+        "maxSpeedLimitMph": 2.6,
+        "warmupMin": 2,
+        "cooldownMin": 2,
+        "targetTimeMin": 26
+      },
+      "summary": {
+        "totalDistanceMiles": 1,
+        "totalTimeMin": 30,
+        "totalCaloriesKcal": 192,
+        "completionPercent": 100,
+        "avgSpeedMph": 2,
+        "avgHeartRateBpm": 103
+      },
+      "hrSources": {
+        "primary": "chest",
+        "secondary": "machine"
+      },
+      "notes": "Incline between 11.0 aand 11.5 as needed to help with targeting heart rate",
+      "updatedAt": "2026-12-26T16:00:28.284Z"
+    }
+  ]
+}
