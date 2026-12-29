@@ -1,0 +1,1254 @@
+{
+  "version": 1,
+  "exportedAt": "2026-12-28T04:50:44.435Z",
+  "data": {
+    "trainingNotes": "Current routine: Goblet Swuate or Leg Press, Romanian Deadlift, Dumbbell Floor Press, Bent-Over Dumbell Row, and Monster Walk\n\nContinue the routine for 4 weeks. You will be ready for a refresh at the end of November.\n\nTo determine the appropriate dumbbell weight for your exercises, you want to find a load where you can perform your target rep range (typically 10–12 reps for your current routine) with a challenging, controlled effort while maintaining strict form.\n\nSpecifically, this relies on finding a weight that aligns with roughly 80% of your 1-Rep Max (1RM) capability, or more practically for home workouts, a weight where your last 2–3 reps in a set feel very difficult while keeping your technique clean. If you can easily complete more reps than your target range with good form, the weight is too light; if your form breaks down before hitting the minimum reps, it's too heavy.\n\nDone. When the vest is logged, a second gentle_walk_vest profile stacks on top of the base walk profile, adding:\n\nMuscle\tBase walk\t+ Vest boost\tCombined\nCalves\t6\t                  +3\t                   9\nQuads\t5\t                  +2\t                   7\nGlutes\t4\t                 +2\t                   6\nHip flexors\t3\t         +1\t                   4\nCore\t2\t                 +2\t                   4\nSpinal erectors\t—\t+2\t                   2\n\nThe erectors are a new addition — the vest sits on the torso and the postural muscles work harder to keep you upright under that extra load.\n\nGlutes Bridge\nGlute Bridges (Core & Posterior Chain Support)\nHow to do it: Lie on your back on the firm twin mattress with your knees bent and feet flat, arms resting by your sides. Squeeze your glutes and push through your heels to lift your hips toward the ceiling until your body forms a straight line from shoulders to knees. Hold for 2 seconds, then slowly lower.\n- Why it helps: It reinforces your glutes and lower back without straining your neck or putting pressure on your abdomen.\n\n2. Modified Bird-Dog (Deep Core & Spinal Stability)\nHow to do it: Start on your hands and knees on the mattress. Keeping your core braced and your back flat, slowly extend your right arm forward and your left leg straight back. Hold for a couple of seconds, return to the start, and switch sides.\n- Why it helps: This builds foundational core stability and protects your spine without requiring you to get down on a hard floor.\n\n3. Supine Dead Bugs (Low-Impact Core Control)\nHow to do it: Lie on your back with your knees bent at a 90-degree angle floating above your hips, and your arms extended straight up toward the ceiling. Slowly lower your right arm backward toward the mattress while straightening your left leg just above the surface (only go as low as you can without your lower back arching off the mattress). Return to the center and switch sides.\n- Why it helps: It safely teaches your core to brace while your limbs move, avoiding neck strain entirely.\n",
+    "dumbbellLoads": {
+      "goblet_squat": 22,
+      "dumbbell_floor_press": 15,
+      "romanian_deadlift": 30,
+      "bentover_dumbbell_row": 11,
+      "forearm_curl": 11,
+      "bicep_curl": 15,
+      "farmer_carry": 15,
+      "hammer_curl": 15,
+      "chair_squat": 20
+    },
+    "loadUnit": "lb",
+    "walkDistanceUnit": "mi",
+    "weeklyLog": {
+      "2026-W44": {
+        "mon": [],
+        "tue": [
+          {
+            "id": "1793145539032-eee043",
+            "exerciseId": "monster_walk",
+            "name": "Monster Walk",
+            "addedAt": "2026-10-27T23:58:59.032Z",
+            "affectsMuscleMap": true
+          },
+          {
+            "id": "1793152646197-f474f3",
+            "exerciseId": "goblet_squat",
+            "name": "Goblet Squat or Leg Press",
+            "load": 21,
+            "addedAt": "2026-10-28T01:57:26.197Z",
+            "affectsMuscleMap": true
+          },
+          {
+            "id": "1793153290702-e550a1",
+            "exerciseId": "dumbbell_floor_press",
+            "name": "Dumbbell Floor Press (or Push-ups)",
+            "load": 5.5,
+            "addedAt": "2026-10-28T02:08:10.702Z",
+            "affectsMuscleMap": true
+          },
+          {
+            "id": "1793153528126-aef638",
+            "exerciseId": "romanian_deadlift",
+            "name": "Romanian Deadlift",
+            "load": 11,
+            "addedAt": "2026-10-28T02:12:08.126Z",
+            "affectsMuscleMap": true
+          },
+          {
+            "id": "1793198935996-305f5d",
+            "exerciseId": "bentover_dumbbell_row",
+            "name": "Bent-Over Dumbbell Row (Dumbbells)",
+            "load": 11,
+            "addedAt": "2026-10-28T14:48:55.996Z",
+            "affectsMuscleMap": true
+          }
+        ],
+        "wed": [
+          {
+            "id": "1793197085112-e251d4",
+            "exerciseId": "gentle_walk",
+            "name": "Gentle Walk",
+            "load": 20,
+            "addedAt": "2026-10-28T14:18:05.112Z",
+            "distance": 2.5,
+            "distanceUnit": "mi",
+            "affectsMuscleMap": true
+          },
+          {
+            "id": "1793229920982-eebbca",
+            "exerciseId": "monster_walk",
+            "name": "Monster Walk",
+            "load": null,
+            "addedAt": "2026-10-28T23:25:20.982Z",
+            "affectsMuscleMap": true
+          },
+          {
+            "id": "1793230424991-400995",
+            "exerciseId": "goblet_squat",
+            "name": "Goblet Squat or Leg Press",
+            "load": 21,
+            "addedAt": "2026-10-28T23:33:44.991Z",
+            "affectsMuscleMap": true
+          },
+          {
+            "id": "1793231179429-dfd7cb",
+            "exerciseId": "dumbbell_floor_press",
+            "name": "Dumbbell Floor Press (or Push-ups)",
+            "load": 5.5,
+            "addedAt": "2026-10-28T23:46:19.430Z",
+            "affectsMuscleMap": true
+          },
+          {
+            "id": "1793242030817-83c2a7",
+            "exerciseId": "glute_bridge",
+            "name": "Glute Bridge",
+            "load": null,
+            "addedAt": "2026-10-29T02:47:10.817Z",
+            "affectsMuscleMap": true
+          },
+          {
+            "id": "1793242759094-6871ff",
+            "exerciseId": "dead_bug",
+            "name": "Dead Bug",
+            "load": null,
+            "addedAt": "2026-10-29T02:59:19.094Z",
+            "affectsMuscleMap": true
+          },
+          {
+            "id": "1793243320216-784fdc",
+            "exerciseId": "knee_marches",
+            "name": "Knee Marches",
+            "load": null,
+            "addedAt": "2026-10-29T03:08:40.216Z",
+            "affectsMuscleMap": true
+          }
+        ],
+        "thu": [
+          {
+            "id": "1793286229807-dfafee",
+            "exerciseId": "gentle_walk",
+            "name": "Gentle Walk",
+            "load": null,
+            "addedAt": "2026-10-29T15:03:49.807Z",
+            "distance": 1,
+            "distanceUnit": "mi",
+            "affectsMuscleMap": true
+          },
+          {
+            "id": "1793289711446-3bd695",
+            "exerciseId": "forearm_curl",
+            "name": "Dumbbell Forearm Curl",
+            "load": 5.5,
+            "addedAt": "2026-10-29T16:01:51.446Z",
+            "affectsMuscleMap": true
+          }
+        ],
+        "fri": [],
+        "sat": [],
+        "sun": []
+      },
+      "2026-W45": {
+        "mon": [
+          {
+            "id": "1793679116858-4fda98",
+            "exerciseId": "gentle_walk",
+            "name": "Gentle Walk",
+            "load": null,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-11-03T04:11:56.858Z",
+            "distance": 0.5,
+            "distanceUnit": "mi"
+          },
+          {
+            "id": "1793679634411-554404",
+            "exerciseId": "goblet_squat",
+            "name": "Goblet Squat or Leg Press",
+            "load": 21,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-11-03T04:20:34.411Z"
+          }
+        ],
+        "tue": [
+          {
+            "id": "1793721319443-28d8b0",
+            "exerciseId": "gentle_walk",
+            "name": "Gentle Walk",
+            "load": null,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-11-03T15:55:19.443Z",
+            "distance": 1.6,
+            "distanceUnit": "mi"
+          },
+          {
+            "id": "1793737899110-149d2a",
+            "exerciseId": "goblet_squat",
+            "name": "Goblet Squat or Leg Press",
+            "load": 21,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-11-03T20:31:39.110Z"
+          },
+          {
+            "id": "1793760196487-c344cd",
+            "exerciseId": "chair_squat",
+            "name": "Chair Squat",
+            "load": null,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-11-04T02:43:16.487Z"
+          }
+        ],
+        "wed": [
+          {
+            "id": "1793812205545-ce0490",
+            "exerciseId": "chair_squat",
+            "name": "Chair Squat",
+            "load": null,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-11-04T17:10:05.545Z"
+          },
+          {
+            "id": "1793931768338-145bbe",
+            "exerciseId": "gentle_walk",
+            "name": "Gentle Walk",
+            "load": null,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-11-06T02:22:48.338Z",
+            "distance": 2.5,
+            "distanceUnit": "mi"
+          }
+        ],
+        "thu": [
+          {
+            "id": "1793931745790-0cbeb2",
+            "exerciseId": "gentle_walk",
+            "name": "Gentle Walk",
+            "load": null,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-11-06T02:22:25.790Z",
+            "distance": 1.5,
+            "distanceUnit": "mi"
+          }
+        ],
+        "fri": [],
+        "sat": [],
+        "sun": []
+      },
+      "2026-W46": {
+        "mon": [],
+        "tue": [],
+        "wed": [],
+        "thu": [
+          {
+            "id": "1794530711419-a6ff1a",
+            "exerciseId": "monster_walk",
+            "name": "Monster Walk",
+            "load": null,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-11-13T00:45:11.419Z",
+            "sets": 3,
+            "reps": 10,
+            "rir": 0
+          },
+          {
+            "id": "1794532130798-cedcf7",
+            "exerciseId": "chair_squat",
+            "name": "Chair Squat",
+            "load": null,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-11-13T01:08:50.798Z",
+            "sets": 3,
+            "reps": 12,
+            "rir": 0
+          },
+          {
+            "id": "1794534372277-00832b",
+            "exerciseId": "step_up",
+            "name": "Step-Up",
+            "load": null,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-11-13T01:46:12.277Z",
+            "sets": 3,
+            "reps": 10,
+            "rir": 0
+          },
+          {
+            "id": "1794534747911-850800",
+            "exerciseId": "knee_marches",
+            "name": "Knee Marches",
+            "load": null,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-11-13T01:52:27.911Z",
+            "sets": 3,
+            "reps": 10,
+            "rir": 0
+          },
+          {
+            "id": "1794535573820-beb2bb",
+            "exerciseId": "forearm_curl",
+            "name": "Dumbbell Forearm Curl",
+            "load": 5.5,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-11-13T02:06:13.820Z",
+            "sets": 3,
+            "reps": 10,
+            "rir": 0
+          }
+        ],
+        "fri": [],
+        "sat": [],
+        "sun": []
+      },
+      "2026-W43": {
+        "mon": [],
+        "tue": [],
+        "wed": [],
+        "thu": [],
+        "fri": [],
+        "sat": [],
+        "sun": []
+      },
+      "2026-W47": {
+        "mon": [],
+        "tue": [],
+        "wed": [],
+        "thu": [
+          {
+            "id": "1795143782610-52735b",
+            "exerciseId": "chair_squat",
+            "name": "Chair Squat",
+            "load": null,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-11-20T03:03:02.610Z",
+            "sets": 3,
+            "reps": 12,
+            "rir": 0
+          },
+          {
+            "id": "1795144393353-a31a0c",
+            "exerciseId": "dumbbell_floor_press",
+            "name": "Dumbbell Floor Press (or Push-ups)",
+            "load": 5.5,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-11-20T03:13:13.354Z",
+            "sets": 4,
+            "reps": 16,
+            "rir": 0
+          }
+        ],
+        "fri": [],
+        "sat": [],
+        "sun": []
+      },
+      "2026-W48": {
+        "mon": [],
+        "tue": [],
+        "wed": [],
+        "thu": [
+          {
+            "id": "1795726392095-75972e",
+            "exerciseId": "chair_squat",
+            "name": "Chair Squat",
+            "load": null,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-11-26T20:53:12.095Z",
+            "sets": 3,
+            "reps": 12,
+            "rir": 0
+          }
+        ],
+        "fri": [],
+        "sat": [
+          {
+            "id": "1795914200439-eb9640",
+            "exerciseId": "chair_squat",
+            "name": "Chair Squat",
+            "load": null,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-11-29T01:03:20.439Z",
+            "sets": 3,
+            "reps": 12,
+            "rir": 0
+          },
+          {
+            "id": "1795914450460-745c37",
+            "exerciseId": "step_up",
+            "name": "Step-Up",
+            "load": null,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-11-29T01:07:30.460Z",
+            "sets": 3,
+            "reps": 10,
+            "rir": 0
+          }
+        ],
+        "sun": []
+      },
+      "2026-W49": {
+        "mon": [],
+        "tue": [
+          {
+            "id": "1796178896507-a1b870",
+            "exerciseId": "dumbbell_floor_press",
+            "name": "Dumbbell Floor Press (or Push-ups)",
+            "load": 5.5,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-02T02:34:56.507Z",
+            "sets": 3,
+            "reps": 32,
+            "rir": 0
+          },
+          {
+            "id": "1796179027577-d5b1bb",
+            "exerciseId": "chair_squat",
+            "name": "Chair Squat",
+            "load": null,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-02T02:37:07.577Z",
+            "sets": 3,
+            "reps": 12,
+            "rir": 0
+          },
+          {
+            "id": "1796179203408-f45b38",
+            "exerciseId": "knee_marches",
+            "name": "Knee Marches",
+            "load": null,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-02T02:40:03.408Z",
+            "sets": 3,
+            "reps": 12,
+            "rir": 0
+          }
+        ],
+        "wed": [
+          {
+            "id": "1796245265322-cb9f14",
+            "exerciseId": "chair_squat",
+            "name": "Chair Squat",
+            "load": null,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-02T21:01:05.322Z",
+            "sets": 3,
+            "reps": 30,
+            "rir": 0
+          },
+          {
+            "id": "1796248057265-24272a",
+            "exerciseId": "dumbbell_floor_press",
+            "name": "Dumbbell Floor Press (or Push-ups)",
+            "load": 11,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-02T21:47:37.265Z",
+            "sets": 3,
+            "reps": 32,
+            "rir": 0
+          }
+        ],
+        "thu": [],
+        "fri": [
+          {
+            "id": "1796429601982-7345f0",
+            "exerciseId": "bicep_curl",
+            "name": "Dumbbell Bicep Curl",
+            "load": 11,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-05T00:13:21.982Z",
+            "sets": 2,
+            "reps": 12,
+            "rir": 0
+          },
+          {
+            "id": "1796430041554-744ccf",
+            "exerciseId": "chair_squat",
+            "name": "Chair Squat",
+            "load": null,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-05T00:20:41.554Z",
+            "sets": 2,
+            "reps": 12,
+            "rir": 0
+          }
+        ],
+        "sat": [
+          {
+            "id": "1796512841199-178adc",
+            "exerciseId": "farmer_carry",
+            "name": "Farmer's Carry",
+            "load": 11,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-05T23:20:41.199Z",
+            "sets": 3,
+            "reps": 1,
+            "rir": 0
+          }
+        ],
+        "sun": []
+      },
+      "2026-W50": {
+        "mon": [
+          {
+            "id": "1796692637239-9dad82",
+            "exerciseId": "chair_squat",
+            "name": "Chair Squat",
+            "load": 20,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-08T01:17:17.239Z",
+            "sets": 3,
+            "reps": 13,
+            "rir": 0
+          },
+          {
+            "id": "1796693458003-257d18",
+            "exerciseId": "bicep_curl",
+            "name": "Dumbbell Bicep Curl",
+            "load": 11,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-08T01:30:58.003Z",
+            "sets": 3,
+            "reps": 10,
+            "rir": 0
+          },
+          {
+            "id": "1796693565332-64d6d8",
+            "exerciseId": "farmer_carry",
+            "name": "Farmer's Carry",
+            "load": 11,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-08T01:32:45.332Z",
+            "sets": 1,
+            "reps": 1,
+            "rir": 0
+          }
+        ],
+        "tue": [
+          {
+            "id": "1796749791885-a0977d",
+            "exerciseId": "bicep_curl",
+            "name": "Dumbbell Bicep Curl",
+            "load": 11,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-08T17:09:51.885Z",
+            "sets": 3,
+            "reps": 10,
+            "rir": 0
+          },
+          {
+            "id": "1796784881085-53d845",
+            "exerciseId": "bicep_curl",
+            "name": "Dumbbell Bicep Curl",
+            "load": 11,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-09T02:54:41.085Z",
+            "sets": 3,
+            "reps": 10,
+            "rir": 0
+          },
+          {
+            "id": "1796784892008-5c6865",
+            "exerciseId": "farmer_carry",
+            "name": "Farmer's Carry",
+            "load": 11,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-09T02:54:52.008Z",
+            "sets": 3,
+            "reps": 1,
+            "rir": 0
+          },
+          {
+            "id": "1796785379952-d86bdf",
+            "exerciseId": "chair_squat",
+            "name": "Chair Squat",
+            "load": 20,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-09T03:02:59.952Z",
+            "sets": 2,
+            "reps": 30,
+            "rir": 0
+          },
+          {
+            "id": "1796786152609-766aa7",
+            "exerciseId": "chair_squat",
+            "name": "Chair Squat",
+            "load": 20,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-09T03:15:52.609Z",
+            "sets": 3,
+            "reps": 30,
+            "rir": 0
+          }
+        ],
+        "wed": [
+          {
+            "id": "1796855790477-68560d",
+            "exerciseId": "chair_squat",
+            "name": "Chair Squat",
+            "load": 20,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-09T22:36:30.477Z",
+            "sets": 1,
+            "reps": 32,
+            "rir": 0
+          },
+          {
+            "id": "1796855846992-e55fb2",
+            "exerciseId": "bicep_curl",
+            "name": "Dumbbell Bicep Curl",
+            "load": 11,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-09T22:37:26.992Z",
+            "sets": 3,
+            "reps": 17,
+            "rir": 0
+          },
+          {
+            "id": "1796857912180-ceef53",
+            "exerciseId": "farmer_carry",
+            "name": "Farmer's Carry",
+            "load": 11,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-09T23:11:52.180Z",
+            "sets": 3,
+            "reps": 1,
+            "rir": 0
+          },
+          {
+            "id": "1796867298528-d1f0fa",
+            "exerciseId": "bicep_curl",
+            "name": "Dumbbell Bicep Curl",
+            "load": 11,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-10T01:48:18.528Z",
+            "sets": 3,
+            "reps": 10,
+            "rir": 0
+          }
+        ],
+        "thu": [
+          {
+            "id": "1796935927982-557b78",
+            "exerciseId": "bicep_curl",
+            "name": "Dumbbell Bicep Curl",
+            "load": 11,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-10T20:52:07.982Z",
+            "sets": 3,
+            "reps": 17,
+            "rir": 0
+          }
+        ],
+        "fri": [
+          {
+            "id": "1796997460104-08e6cf",
+            "exerciseId": "bicep_curl",
+            "name": "Dumbbell Bicep Curl",
+            "load": 11,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-11T13:57:40.104Z",
+            "sets": 1,
+            "reps": 17,
+            "rir": 0
+          },
+          {
+            "id": "1797006649537-30ecc0",
+            "exerciseId": "bicep_curl",
+            "name": "Dumbbell Bicep Curl",
+            "load": 11,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-11T16:30:49.537Z",
+            "sets": 2,
+            "reps": 17,
+            "rir": 0
+          },
+          {
+            "id": "1797042827574-aa9dd6",
+            "exerciseId": "bicep_curl",
+            "name": "Dumbbell Bicep Curl",
+            "load": 11,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-12T02:33:47.574Z",
+            "sets": 3,
+            "reps": 17,
+            "rir": 0
+          },
+          {
+            "id": "1797043633555-df86a9",
+            "exerciseId": "goblet_squat",
+            "name": "Goblet Squat or Leg Press",
+            "load": 22,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-12T02:47:13.555Z",
+            "sets": 2,
+            "reps": 12,
+            "rir": 0
+          }
+        ],
+        "sat": [
+          {
+            "id": "1797096927470-994ec5",
+            "exerciseId": "hammer_curl",
+            "name": "Dumbbell Hammer Curl",
+            "load": 11,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-12T17:35:27.470Z",
+            "sets": 3,
+            "reps": 17,
+            "rir": 0
+          }
+        ],
+        "sun": []
+      },
+      "2026-W42": {
+        "mon": [],
+        "tue": [],
+        "wed": [],
+        "thu": [],
+        "fri": [],
+        "sat": [],
+        "sun": []
+      },
+      "2026-W51": {
+        "mon": [
+          {
+            "id": "1797286260563-89e4a6",
+            "exerciseId": "hammer_curl",
+            "name": "Dumbbell Hammer Curl",
+            "load": 11,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-14T22:11:00.563Z",
+            "sets": 1,
+            "reps": 20,
+            "rir": 0
+          },
+          {
+            "id": "1797302019192-0bf06c",
+            "exerciseId": "chair_squat",
+            "name": "Chair Squat",
+            "load": 20,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-15T02:33:39.192Z",
+            "sets": 1,
+            "reps": 32,
+            "rir": 0
+          },
+          {
+            "id": "1797305644854-4005c9",
+            "exerciseId": "chair_squat",
+            "name": "Chair Squat",
+            "load": 20,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-15T03:34:04.854Z",
+            "sets": 2,
+            "reps": 32,
+            "rir": 0
+          },
+          {
+            "id": "1797357544843-b7c2b2",
+            "exerciseId": "hammer_curl",
+            "name": "Dumbbell Hammer Curl",
+            "load": 11,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-15T17:59:04.843Z",
+            "sets": 1,
+            "reps": 20,
+            "rir": 0
+          },
+          {
+            "id": "1797357547243-df3e53",
+            "exerciseId": "hammer_curl",
+            "name": "Dumbbell Hammer Curl",
+            "load": 11,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-15T17:59:07.243Z",
+            "sets": 1,
+            "reps": 20,
+            "rir": 0
+          }
+        ],
+        "tue": [
+          {
+            "id": "1797357461160-3684e3",
+            "exerciseId": "hammer_curl",
+            "name": "Dumbbell Hammer Curl",
+            "load": 11,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-15T17:57:41.160Z",
+            "sets": 1,
+            "reps": 20,
+            "rir": 0
+          },
+          {
+            "id": "1797357504175-1a5148",
+            "exerciseId": "hammer_curl",
+            "name": "Dumbbell Hammer Curl",
+            "load": 11,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-15T17:58:24.175Z",
+            "sets": 1,
+            "reps": 20,
+            "rir": 0
+          },
+          {
+            "id": "1797377995446-120bab",
+            "exerciseId": "chair_squat",
+            "name": "Chair Squat",
+            "load": null,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-15T23:39:55.446Z",
+            "sets": 1,
+            "reps": 10,
+            "rir": 0
+          }
+        ],
+        "wed": [],
+        "thu": [
+          {
+            "id": "1797533405972-d67896",
+            "exerciseId": "hammer_curl",
+            "name": "Dumbbell Hammer Curl",
+            "load": 11,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-17T18:50:05.972Z",
+            "sets": 1,
+            "reps": 20,
+            "rir": 0
+          },
+          {
+            "id": "1797541161592-76aaab",
+            "exerciseId": "hammer_curl",
+            "name": "Dumbbell Hammer Curl",
+            "load": 11,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-17T20:59:21.592Z",
+            "sets": 1,
+            "reps": 20,
+            "rir": 0
+          }
+        ],
+        "fri": [
+          {
+            "id": "1797605771203-3e7733",
+            "exerciseId": "hammer_curl",
+            "name": "Dumbbell Hammer Curl",
+            "load": 15,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-18T14:56:11.203Z",
+            "sets": 1,
+            "reps": 10,
+            "rir": 0
+          },
+          {
+            "id": "1797615805072-9e5f1d",
+            "exerciseId": "hammer_curl",
+            "name": "Dumbbell Hammer Curl",
+            "load": 15,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-18T17:43:25.072Z",
+            "sets": 1,
+            "reps": 10,
+            "rir": 0
+          },
+          {
+            "id": "1797616075045-52e5a7",
+            "exerciseId": "chair_squat",
+            "name": "Chair Squat",
+            "load": 20,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-18T17:47:55.045Z",
+            "sets": 1,
+            "reps": 30,
+            "rir": 0
+          },
+          {
+            "id": "1797619057839-d5eeb4",
+            "exerciseId": "straight_leg_situp",
+            "name": "Straight-Legged Sit-Up",
+            "load": null,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-18T18:37:37.839Z",
+            "sets": 1,
+            "reps": 10,
+            "rir": 0
+          },
+          {
+            "id": "1797619099350-1cfac5",
+            "exerciseId": "straight_leg_situp",
+            "name": "Straight-Legged Sit-Up",
+            "load": null,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-18T18:38:19.350Z",
+            "sets": 1,
+            "reps": 10,
+            "rir": 0
+          },
+          {
+            "id": "1797640201286-80673d",
+            "exerciseId": "hammer_curl",
+            "name": "Dumbbell Hammer Curl",
+            "load": 15,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-19T00:30:01.286Z",
+            "sets": 1,
+            "reps": 10,
+            "rir": 0
+          },
+          {
+            "id": "1797640573769-03dfc3",
+            "exerciseId": "dumbbell_floor_press",
+            "name": "Dumbbell Floor Press (or Push-ups)",
+            "load": 15,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-19T00:36:13.769Z",
+            "sets": 1,
+            "reps": 32,
+            "rir": 0
+          },
+          {
+            "id": "1797640599570-e7d4c6",
+            "exerciseId": "farmer_carry",
+            "name": "Farmer's Carry",
+            "load": 15,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-19T00:36:39.570Z",
+            "sets": 1,
+            "reps": 1,
+            "rir": 0
+          },
+          {
+            "id": "1797643576772-82d72f",
+            "exerciseId": "chair_squat",
+            "name": "Chair Squat",
+            "load": null,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-19T01:26:16.772Z",
+            "sets": 1,
+            "reps": 30,
+            "rir": 0
+          },
+          {
+            "id": "1797646362796-851f63",
+            "exerciseId": "monster_walk",
+            "name": "Monster Walk",
+            "load": null,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-19T02:12:42.797Z",
+            "sets": 3,
+            "reps": 10,
+            "rir": 0
+          }
+        ],
+        "sat": [
+          {
+            "id": "1797727372203-cdd785",
+            "exerciseId": "hammer_curl",
+            "name": "Dumbbell Hammer Curl",
+            "load": 15,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-20T00:42:52.203Z",
+            "sets": 1,
+            "reps": 10,
+            "rir": 0
+          }
+        ],
+        "sun": [
+          {
+            "id": "1797782927793-eb3c9b",
+            "exerciseId": "hammer_curl",
+            "name": "Dumbbell Hammer Curl",
+            "load": 15,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-20T16:08:47.793Z",
+            "sets": 1,
+            "reps": 10,
+            "rir": 0
+          }
+        ]
+      },
+      "2026-W52": {
+        "mon": [
+          {
+            "id": "1797872738813-753f32",
+            "exerciseId": "hammer_curl",
+            "name": "Dumbbell Hammer Curl",
+            "load": 15,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-21T17:05:38.813Z",
+            "sets": 1,
+            "reps": 10,
+            "rir": 0
+          },
+          {
+            "id": "1797880081042-0e5ad7",
+            "exerciseId": "hammer_curl",
+            "name": "Dumbbell Hammer Curl",
+            "load": 15,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-21T19:08:01.042Z",
+            "sets": 1,
+            "reps": 10,
+            "rir": 0
+          },
+          {
+            "id": "1797880522003-bef467",
+            "exerciseId": "chair_squat",
+            "name": "Chair Squat",
+            "load": 20,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-21T19:15:22.003Z",
+            "sets": 1,
+            "reps": 30,
+            "rir": 0
+          },
+          {
+            "id": "1797887649847-18672b",
+            "exerciseId": "straight_leg_situp",
+            "name": "Straight-Legged Sit-Up",
+            "load": null,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-21T21:14:09.847Z",
+            "sets": 3,
+            "reps": 10,
+            "rir": 0
+          },
+          {
+            "id": "1797887657795-453215",
+            "exerciseId": "farmer_carry",
+            "name": "Farmer's Carry",
+            "load": 15,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-21T21:14:17.795Z",
+            "sets": 1,
+            "reps": 1,
+            "rir": 0
+          },
+          {
+            "id": "1797887689611-be0362",
+            "exerciseId": "dumbbell_floor_press",
+            "name": "Dumbbell Floor Press (or Push-ups)",
+            "load": 15,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-21T21:14:49.611Z",
+            "sets": 1,
+            "reps": 20,
+            "rir": 0
+          },
+          {
+            "id": "1797897131801-394214",
+            "exerciseId": "romanian_deadlift",
+            "name": "Romanian Deadlift",
+            "load": 30,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-21T23:52:11.801Z",
+            "sets": 1,
+            "reps": 10,
+            "rir": 0
+          },
+          {
+            "id": "1797909310752-a3a751",
+            "exerciseId": "romanian_deadlift",
+            "name": "Romanian Deadlift",
+            "load": 30,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-22T03:15:10.752Z",
+            "sets": 1,
+            "reps": 10,
+            "rir": 0
+          }
+        ],
+        "tue": [
+          {
+            "id": "1797955503194-8a926a",
+            "exerciseId": "hammer_curl",
+            "name": "Dumbbell Hammer Curl",
+            "load": 15,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-22T16:05:03.194Z",
+            "sets": 1,
+            "reps": 12,
+            "rir": 0
+          },
+          {
+            "id": "1797956492978-75adfa",
+            "exerciseId": "hammer_curl",
+            "name": "Dumbbell Hammer Curl",
+            "load": 15,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-22T16:21:32.978Z",
+            "sets": 1,
+            "reps": 12,
+            "rir": 0
+          },
+          {
+            "id": "1797957665391-987dc2",
+            "exerciseId": "russian_twist",
+            "name": "Russian Twist",
+            "load": null,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-22T16:41:05.391Z",
+            "sets": 1,
+            "reps": 12,
+            "rir": 0
+          },
+          {
+            "id": "1797991948143-d1973e",
+            "exerciseId": "hammer_curl",
+            "name": "Dumbbell Hammer Curl",
+            "load": 15,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-23T02:12:28.143Z",
+            "sets": 1,
+            "reps": 12,
+            "rir": 0
+          }
+        ],
+        "wed": [
+          {
+            "id": "1798077546624-bb775f",
+            "exerciseId": "bicep_curl",
+            "name": "Dumbbell Bicep Curl",
+            "load": 15,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-24T01:59:06.624Z",
+            "sets": 1,
+            "reps": 15,
+            "rir": 0
+          }
+        ],
+        "thu": [
+          {
+            "id": "1798136356194-6ddb06",
+            "exerciseId": "hammer_curl",
+            "name": "Dumbbell Hammer Curl",
+            "load": 15,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-24T18:19:16.194Z",
+            "sets": 1,
+            "reps": 15,
+            "rir": 0
+          },
+          {
+            "id": "1798136358066-15d81c",
+            "exerciseId": "hammer_curl",
+            "name": "Dumbbell Hammer Curl",
+            "load": 15,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-24T18:19:18.066Z",
+            "sets": 1,
+            "reps": 15,
+            "rir": 0
+          },
+          {
+            "id": "1798148767649-56a10d",
+            "exerciseId": "hammer_curl",
+            "name": "Dumbbell Hammer Curl",
+            "load": 15,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-24T21:46:07.649Z",
+            "sets": 1,
+            "reps": 15,
+            "rir": 0
+          }
+        ],
+        "fri": [
+          {
+            "id": "1798210039742-d58a03",
+            "exerciseId": "chair_squat",
+            "name": "Chair Squat",
+            "load": 20,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-25T14:47:19.742Z",
+            "sets": 1,
+            "reps": 30,
+            "rir": 0
+          },
+          {
+            "id": "1798256773675-c81d14",
+            "exerciseId": "hammer_curl",
+            "name": "Dumbbell Hammer Curl",
+            "load": 15,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-26T03:46:13.675Z",
+            "sets": 1,
+            "reps": 15,
+            "rir": 0
+          }
+        ],
+        "sat": [
+          {
+            "id": "1798341773488-720b53",
+            "exerciseId": "hammer_curl",
+            "name": "Dumbbell Hammer Curl",
+            "load": 15,
+            "affectsMuscleMap": true,
+            "addedAt": "2026-12-27T03:22:53.489Z",
+            "sets": 1,
+            "reps": 15,
+            "rir": 0
+          }
+        ],
+        "sun": []
+      },
+      "2026-W53": {
+        "mon": [],
+        "tue": [],
+        "wed": [],
+        "thu": [],
+        "fri": [],
+        "sat": [],
+        "sun": []
+      },
+      "2027-W01": {
+        "mon": [],
+        "tue": [],
+        "wed": [],
+        "thu": [],
+        "fri": [],
+        "sat": [],
+        "sun": []
+      },
+      "2027-W02": {
+        "mon": [],
+        "tue": [],
+        "wed": [],
+        "thu": [],
+        "fri": [],
+        "sat": [],
+        "sun": []
+      },
+      "2027-W03": {
+        "mon": [],
+        "tue": [],
+        "wed": [],
+        "thu": [],
+        "fri": [],
+        "sat": [],
+        "sun": []
+      }
+    },
+    "muscleLoads": {
+      "front_delts": 46,
+      "rear_delts": 0,
+      "pecs": 20,
+      "biceps": 100,
+      "triceps": 16,
+      "forearm": 100,
+      "abs": 54,
+      "oblique": 18,
+      "hip_flexors": 10,
+      "hip-flexor-right": 0,
+      "hip-flexor-left": 0,
+      "quads": 36,
+      "adductors": 16,
+      "outer-hip-right": 6,
+      "outer-hip-left": 6,
+      "iliotibial-band-right": 4,
+      "iliotibial-band-left": 4,
+      "lower_back_right": 21,
+      "lower_back_left": 21,
+      "rhomboid-right": 0,
+      "rhomboid-left": 0,
+      "glutes": 60,
+      "hamstrings": 56,
+      "calves": 18,
+      "traps": 22,
+      "lats": 7,
+      "erectors": 44
+    },
+    "slideNotes": {}
+  }
+}
