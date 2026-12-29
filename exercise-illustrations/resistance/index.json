@@ -47,6 +47,10 @@
         {
             "file": "straight-leg-situp.png",
             "caption": "Straight-Legged Sit-Up"
+        },
+        {
+            "file": "wall-glute-bridge.png",
+            "caption": "Wall Glute Bridge"
         }
     ]
 }
