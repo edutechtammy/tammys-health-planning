@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Landscape and Garden</title>
+  <style>
+    :root {
+      --green-dark:#2d6a4f;--green-mid:#40916c;--green-light:#74c69d;--green-pale:#d8f3dc;
+      --amber:#e9c46a;--amber-dark:#f4a261;--sky:#90e0ef;--sky-dark:#0077b6;
+      --purple:#c77dff;--purple-dark:#7b2d8b;--red:#e63946;--red-pale:#fde8ea;
+      --border:#d1e8d5;--text:#1a1a2e;--muted:#6c757d;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f7f2;color:var(--text);line-height:1.6;font-size:17px}
+    nav{background:var(--green-dark);padding:.75rem 1.5rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+    nav a{color:#fff;text-decoration:none;font-weight:600;font-size:.9rem;opacity:.85;transition:opacity .2s;white-space:nowrap}
+    nav a:hover, nav a.active{opacity:1;text-decoration:underline}
+
+    header{background:linear-gradient(135deg,var(--green-dark),#0f766e);color:#fff;padding:2.1rem 1.5rem 1.6rem;text-align:center}
+    header h1{font-size:2rem;margin-bottom:.45rem}
+    header p{max-width:780px;margin:0 auto;font-size:1rem;opacity:.92}
+
+    main{max-width:980px;margin:0 auto;padding:2rem 1.2rem 4rem}
+
+    .panel{background:#fff;border:1px solid var(--border);border-radius:14px;padding:1.15rem 1.2rem;margin-bottom:1rem}
+    .panel h2{font-size:1.2rem;margin-bottom:.5rem;color:var(--green-dark)}
+    .panel p{font-size:.95rem;color:#2f3d48}
+
+    .callout{border-left:4px solid var(--green-mid);background:var(--green-pale);padding:.8rem .95rem;border-radius:10px;margin-top:.85rem}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.9rem;margin-top:.7rem}
+    .task-card{border:1px solid var(--border);border-radius:12px;padding:.85rem .9rem;background:#f8fcfa}
+    .task-card h3{font-size:1rem;color:#1f4a39;margin-bottom:.4rem}
+    .task-card p{font-size:.87rem;color:#425863}
+
+    .checklist{display:grid;gap:.45rem;margin-top:.6rem}
+    .checklist li{list-style:none;padding:.55rem .65rem;border:1px solid #dfece3;border-radius:9px;background:#fff}
+
+    .season-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.7rem;margin-top:.7rem}
+    .season{border:1px solid var(--border);border-radius:10px;padding:.7rem .75rem;background:#fff}
+    .season h3{font-size:.92rem;color:#234b3b;margin-bottom:.3rem}
+    .season p{font-size:.84rem;color:#506572}
+
+    .phase-grid{display:grid;grid-template-columns:1fr;gap:.8rem;margin-top:.7rem}
+    .phase-card{border:1px solid var(--border);border-radius:11px;padding:.8rem;background:#fff}
+    .phase-card h3{font-size:.95rem;color:#1f4a39;margin-bottom:.35rem}
+    .phase-card p{font-size:.86rem;color:#4a6170}
+
+    .mini-table{width:100%;border-collapse:collapse;margin-top:.7rem;font-size:.86rem}
+    .mini-table th,.mini-table td{border-bottom:1px solid #dfece3;padding:.5rem .55rem;text-align:left;vertical-align:top}
+    .mini-table th{background:#edf7f0;color:#315947;font-size:.78rem;text-transform:uppercase;letter-spacing:.03em}
+
+    .safety{border:1px solid #f1d4a8;background:#fff7e8;border-radius:10px;padding:.75rem .8rem;margin-top:.75rem}
+    .safety h3{font-size:.9rem;color:#7a4b00;margin-bottom:.35rem}
+    .safety p{font-size:.84rem;color:#6b4a13}
+
+    .project-image{margin-top:.85rem;border:1px solid var(--border);border-radius:12px;background:#f8fcfa;padding:.65rem}
+    .project-image img{display:block;width:100%;height:auto;border-radius:9px;border:1px solid #dfece3}
+    .project-image figcaption{font-size:.82rem;color:#546a77;margin-top:.45rem;line-height:1.45}
+
+    .btn-row{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:.85rem}
+    .btn{display:inline-block;padding:.56rem .9rem;border-radius:8px;border:1px solid var(--border);font-weight:700;font-size:.87rem;text-decoration:none;color:var(--green-dark);background:#fff}
+    .btn.primary{background:var(--green-mid);border-color:var(--green-mid);color:#fff}
+
+    footer{text-align:center;padding:1.6rem 1rem 2rem;color:var(--muted);font-size:.82rem}
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html">🏠 Home</a>
+    <a href="lab-tracker.html">🧪 Lab Results</a>
+    <a href="recipes.html">👩‍🍳 Recipes</a>
+    <a href="food-response-testing.html">🍽️ Food Testing</a>
+    <a href="genetics.html">🧬 Genetics</a>
+    <a href="health-reference.html">📋 Reference</a>
+    <a href="when-thin.html">🧴 When Thin</a>
+    <a href="supplement-timing.html">💊 Supplements</a>
+    <a href="cardio.html">🏃 Cardio</a>
+    <a href="thr-cardio.html">🎯 THR Cardio</a>
+    <a href="resistance.html">💪 Resistance</a>
+    <a href="cgm-journal.html">📡 CGM</a>
+    <a href="daily-weight-tracker.html">⚖️ Weight</a>
+    <a href="morning-bp-tracker.html">🩺 BP</a>
+    <a href="landscape-and-garden.html" class="active">🌿 Landscape & Garden</a>
+  </nav>
+
+  <header>
+    <h1>🌿 Landscape and Garden</h1>
+    <p>A purposeful retirement activity: steady movement, sunlight, and visible progress in your own outdoor space.</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>Why This Page Exists</h2>
+      <p>Landscape and garden work can become a practical daily fitness routine: walking, lifting, squatting, reaching, and carrying in short sessions that are easy to repeat. This page gives you a clear structure so your yard projects support both home improvement and long-term health.</p>
+      <div class="callout">
+        <strong>Simple weekly goal:</strong> 4 to 5 short sessions, 25 to 45 minutes each, with one intentional rest day after heavier work.
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Activity Blocks</h2>
+      <div class="grid">
+        <article class="task-card">
+          <h3>🪴 Planting and Bed Prep</h3>
+          <p>Light digging, compost mixing, edging, and transplanting. Great for core engagement and mobility.</p>
+        </article>
+        <article class="task-card">
+          <h3>🚶 Path and Border Work</h3>
+          <p>Raking, weeding, and reshaping paths adds moderate-intensity movement with frequent walking.</p>
+        </article>
+        <article class="task-card">
+          <h3>💧 Water and Maintenance</h3>
+          <p>Watering rounds, deadheading, pruning, and quick cleanup keep you active without overreaching.</p>
+        </article>
+        <article class="task-card">
+          <h3>🧱 Build Projects</h3>
+          <p>Raised beds, trellis updates, and container setup can be split into small strength-focused sessions.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Session Checklist</h2>
+      <ul class="checklist">
+        <li>Start with 5 minutes of easy walking and shoulder/hip mobility.</li>
+        <li>Choose 1 priority zone before starting so effort stays focused.</li>
+        <li>Use work/rest intervals (15 minutes work, 3 minutes hydrate/reset).</li>
+        <li>End with 5 minutes of cleanup and light stretching.</li>
+      </ul>
+      <div class="btn-row">
+        <a class="btn primary" href="daily-weight-tracker.html">Pair with Daily Tracker</a>
+        <a class="btn" href="cardio.html">Pair with Cardio Plan</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Project: Osage Orange Living Fence</h2>
+      <p>Primary goal for this winter: vegetatively propagate Osage orange from cuttings in January and February, then train plants into a woven living fence over the next 3 years.</p>
+
+      <figure class="project-image">
+        <img src="landscape-and-garden/osage-orange/fence-how-to.jpg" alt="Osage orange fenceline weaving and pleaching example" loading="lazy" />
+        <figcaption>Osage orange living-fence reference image for pleaching direction, weaving pattern, and desired density over time.</figcaption>
+      </figure>
+
+      <table class="mini-table" aria-label="Osage orange winter timeline">
+        <thead>
+          <tr>
+            <th>Window</th>
+            <th>Priority</th>
+            <th>Target Output</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>January</td>
+            <td>Collect dormant hardwood cuttings and start rooting trays.</td>
+            <td>Batch of labeled cuttings in humidity dome with bottom heat.</td>
+          </tr>
+          <tr>
+            <td>February</td>
+            <td>Continue warm rooting care; start root-cutting backup batch if needed.</td>
+            <td>Healthy callus/root initiation on strongest cuttings.</td>
+          </tr>
+          <tr>
+            <td>Spring</td>
+            <td>Harden off rooted starts and plant row in full sun.</td>
+            <td>Single dense row ready for Year 1 growth and training.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="phase-grid">
+        <article class="phase-card">
+          <h3>Phase 1: Rooting (Jan-Feb)</h3>
+          <ul class="checklist">
+            <li>Cut pencil-thick dormant stems into 6 to 8 inch sections.</li>
+            <li>Use straight basal cut and slanted top cut to keep orientation clear.</li>
+            <li>Dip basal inch in high-strength IBA rooting hormone (about 5,000-10,000 ppm equivalent).</li>
+            <li>Stick in fast-draining medium (coarse sand plus perlite or peat blend).</li>
+            <li>Maintain bottom heat near 68-72 F and high humidity for 6 to 12 weeks.</li>
+          </ul>
+        </article>
+
+        <article class="phase-card">
+          <h3>Phase 1 Backup: Root Cuttings</h3>
+          <ul class="checklist">
+            <li>If stem cuttings lag, take 2 to 3 inch root sections in late winter.</li>
+            <li>Use thumb-thick roots when available from established stock.</li>
+            <li>Lay root pieces horizontally about 1/2 inch deep in potting mix.</li>
+            <li>Keep warm and evenly moist until shoots emerge.</li>
+          </ul>
+        </article>
+
+        <article class="phase-card">
+          <h3>Phase 2: Planting and Pleaching (Years 1-3)</h3>
+          <ul class="checklist">
+            <li>Plant rooted starts 12 to 18 inches apart in a weed-free, full-sun row.</li>
+            <li>Water consistently in first summer while roots establish.</li>
+            <li>When trunks reach thumb thickness, partially cut and bend stems 30-45 degrees in one direction.</li>
+            <li>Weave new vertical shoots through neighboring plants to build interlock.</li>
+          </ul>
+        </article>
+
+        <article class="phase-card">
+          <h3>Phase 3: Maintenance (Year 3+)</h3>
+          <ul class="checklist">
+            <li>Top and side-prune yearly to hold fence height and density.</li>
+            <li>Do major structure cuts in late winter; light trim in summer if needed.</li>
+            <li>Control suckers along both sides of fence line each growing season.</li>
+            <li>Keep hedge trained so it stays a barrier, not a tree row.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="safety">
+        <h3>Safety Protocol</h3>
+        <p>Use heavy leather gauntlet gloves, long sleeves, eye protection, and sturdy boots. Osage orange thorns are severe and sap can irritate skin. Keep a dedicated pruning/cleanup container so thorn debris does not end up in walk paths.</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Season Focus</h2>
+      <div class="season-grid">
+        <article class="season">
+          <h3>Spring</h3>
+          <p>Soil prep, bed design, seed starts, and foundational planting.</p>
+        </article>
+        <article class="season">
+          <h3>Summer</h3>
+          <p>Steady maintenance, irrigation tuning, harvesting, and heat-aware pacing.</p>
+        </article>
+        <article class="season">
+          <h3>Fall</h3>
+          <p>Pruning, composting, bulb planting, and cleanup for winter protection.</p>
+        </article>
+        <article class="season">
+          <h3>Winter</h3>
+          <p>Layout planning, tool reset, and small indoor container projects.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Purposeful movement in retirement can be calm, useful, and sustainable.
+  </footer>
+</body>
+</html>
